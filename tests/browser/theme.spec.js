@@ -883,8 +883,8 @@ test("release notes are ordered newest first in every language", async ({ page }
     const releases = await page.locator(".example-changelog h2").allTextContents();
     expect(releases.slice(0, 8).map((title) => title.trim().slice(0, 6)))
       .toEqual([
-        "v0.4.1", "v0.4.0", "v0.3.6", "v0.3.5", "v0.3.4", "v0.3.3", "v0.3.2",
-        "v0.3.1",
+        "v0.5.0", "v0.4.1", "v0.4.0", "v0.3.6", "v0.3.5", "v0.3.4", "v0.3.3",
+        "v0.3.2",
       ]);
     await expect(page.locator(".timeline")).toBeVisible();
   }
