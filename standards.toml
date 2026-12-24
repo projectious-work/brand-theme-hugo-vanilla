@@ -1,0 +1,52 @@
+schema = 1
+
+[repository]
+profiles = ["library", "documentation"]
+overlays = ["host-gated-release"]
+languages = ["shell", "typescript"]
+classification = "public"
+
+# An agent proposed these exceptions; the owner approves them by merging the
+# pull request that adds them (PRF-006).
+[[repository.exceptions]]
+rule = "LNG-010"
+reason = "The theme ships plain browser JavaScript that Hugo bundles without a compile step. ESLint runs in the gate; Prettier and tsc do not yet."
+approved_by = "Bernhard, by merging the pull request that adds this entry"
+expires = "2027-06-30"
+
+[[repository.exceptions]]
+rule = "LNG-TS-003"
+reason = "Consumers and the release scripts use npm and package-lock.json. A move to pnpm changes the documented installation."
+approved_by = "Bernhard, by merging the pull request that adds this entry"
+expires = "2027-06-30"
+
+[[repository.exceptions]]
+rule = "LNG-TS-019"
+reason = "The existing theme code, scripts and tests are JavaScript, and small additions follow them."
+approved_by = "Bernhard, by merging the pull request that adds this entry"
+expires = "2027-06-30"
+
+[[repository.exceptions]]
+rule = "LNG-SH-015"
+reason = "scripts/verify.sh and scripts/release.sh are longer than 100 lines. They are flat lists of checks and steps; a rewrite is separate work."
+approved_by = "Bernhard, by merging the pull request that adds this entry"
+expires = "2027-06-30"
+
+[[repository.exceptions]]
+rule = "SSC-013"
+reason = "Releases have a checksum and an SBOM, but no signature or attestation: no signing identity exists yet."
+approved_by = "Bernhard, by merging the pull request that adds this entry"
+expires = "2027-06-30"
+
+[writing]
+language = "en"
+
+[approval]
+mode = "owner"
+
+[tickets]
+system = "github-issues"
+
+[agents]
+models = { default = "claude-opus-5-6" }
+ai_services = ["Anthropic API (Claude Code)"]
