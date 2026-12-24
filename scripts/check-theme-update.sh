@@ -24,10 +24,10 @@ current="$(hugo mod graph | awk -v module="$MODULE" '$2 ~ ("^" module "@") { sub
   exit 2
 }
 
-latest="$(git ls-remote --tags --refs "https://$MODULE.git" 'v*' \
-  | sed 's#.*refs/tags/##' \
-  | sort -V \
-  | tail -1)"
+latest="$(git ls-remote --tags --refs "https://$MODULE.git" 'v*' |
+  sed 's#.*refs/tags/##' |
+  sort -V |
+  tail -1)"
 [[ -n "$latest" ]] || {
   echo "error: no upstream release tags were returned" >&2
   exit 2

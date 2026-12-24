@@ -13,8 +13,7 @@
       html.setAttribute('data-theme', darkScheme.matches ? 'dark' : 'light');
     }
     else { html.setAttribute('data-theme', 'dark'); }
-    if (mode === 'dark') { html.removeAttribute('data-surface'); }
-    else { html.setAttribute('data-surface', 'navy'); }
+    html.setAttribute('data-surface', mode === 'dark' ? 'deep' : 'navy');
     html.setAttribute('data-mode-pref', mode);
   }
   var stored = null;

@@ -1,7 +1,7 @@
 +++
 title = "Thème Hugo projectious.work"
 eyebrow = "Système de design de marque projectious.work"
-tagline = "Un thème Hugo prêt pour la production, destiné à la documentation, aux notes de version et aux pages produit — accessible, recherchable et multilingue."
+tagline = "Un thème Hugo destiné à la documentation, aux notes de version et aux pages produit — accessible, recherchable et multilingue."
 [[cta]]
   label = "Bien démarrer"
   href = "/docs/getting-started/"
@@ -28,7 +28,7 @@ Le thème combine une lecture calme avec la recherche, le choix de langue,
 l'impression et l'amélioration progressive. Hugo gère le contenu et les formats;
 de petits modules JavaScript ajoutent les interactions.
 
-![Documentation sur ordinateur](img/documentation-desktop.png "Navigation générée et cartes de fonctionnalités")
+![Documentation sur ordinateur](/img/documentation-desktop.png "Navigation générée et cartes de fonctionnalités")
 
 Commencez par **[Bien démarrer](docs/getting-started.md)**, puis consultez la
 **[liste complète des fonctionnalités](docs/features/_index.md)**.

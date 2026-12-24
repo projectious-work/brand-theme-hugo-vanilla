@@ -12,7 +12,8 @@
   if (!casts.length || typeof AsciinemaPlayer === 'undefined') return;
 
   function isDark() {
-    return root.getAttribute('data-theme') === 'dark'
+    return root.getAttribute('data-code') === 'dark'
+      || root.getAttribute('data-theme') === 'dark'
       || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
   }
 
@@ -45,13 +46,13 @@
     d.addEventListener('pw:mode', function () {
       if (o.theme !== 'auto') return;
       var wanted = paletteFor(isDark());
-      if (target.dataset.palette === wanted) return;
-      target.dataset.palette = wanted;
+      if (target.dataset.castPalette === wanted) return;
+      target.dataset.castPalette = wanted;
       try { player.dispose(); } catch (e) {}
       target.innerHTML = '';
       player = build();
     });
-    target.dataset.palette = o.theme === 'auto' ? paletteFor(isDark()) : o.theme;
+    target.dataset.castPalette = o.theme === 'auto' ? paletteFor(isDark()) : o.theme;
   }
 
   casts.forEach(mount);

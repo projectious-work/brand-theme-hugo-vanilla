@@ -41,6 +41,27 @@ slots and light/dark syntax roles. Prefer semantic tokens such as
 `--color-text-primary`, `--color-surface`, `--color-border`, `--space-5`,
 `--radius-lg` and `--type-body-size` over raw palette steps.
 
-The implementation follows the [projectious.work brand design system](https://github.com/projectious-work/brand).
+The implementation follows the
+[projectious.work brand design system](https://github.com/projectious-work/brand)
+v4.0.0. `scripts/check-brand-tokens.mjs` compares every token with the brand's
+export for light, navy and deep and fails on a difference that is not reviewed.
+The brand's App design system is a separate system for applications; this theme
+does not include it.
+
+### Dark appearances
+
+Dark has two surfaces. Navy is the default, and `data-surface="deep"` on `<html>`
+selects the deeper one. Semantic tokens follow the active appearance. To show one
+appearance regardless of the mode, use a pinned name:
+
+| Role | Pinned names |
+|---|---|
+| Page and surface | `--color-bg-*`, `--color-surface-*`, `--color-border-*` |
+| Text | `--color-text-primary-*`, `--color-text-secondary-*`, `--color-text-muted-*` |
+| Tags | `--tag-bg-*`, `--tag-text-*`, `--tag-bg-accent-*`, `--tag-text-accent-*` |
+| Focus ring | `--focus-ring-strong-*` |
+
+Replace `*` with `light`, `navy` or `deep`.
+
 Set `params.build.tailwind = false` only when site templates contain no Tailwind
 utilities; the theme's component CSS and tokens still render.

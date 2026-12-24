@@ -8,14 +8,14 @@
 {{- $icon := .Get "icon" }}{{ $image := .Get "image" }}{{ $title := .Get "title" }}{{ $sub := .Get "subtitle" -}}
 {{- if $link -}}
 <a class="card" href="{{ partial "url.html" (dict "url" $link "page" .Page) }}">
-  {{ with $image }}<div class="card__media"><img src="{{ partial "url.html" . }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy"></div>{{ end }}
+  {{ with $image }}<div class="card__media"><img src="{{ partial "asset-url.html" . }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy"></div>{{ end }}
   {{ with $icon }}<div class="card__icon">{{ partial "icon.html" (dict "name" . "class" "ico--lg") }}</div>{{ end }}
   {{ with $title }}<div class="card__title">{{ . }}</div>{{ end }}
   {{ with $sub }}<p class="card__text">{{ . | $.Page.RenderString }}</p>{{ end }}
 </a>
 {{- else -}}
 <div class="card">
-  {{ with $image }}<div class="card__media"><img src="{{ partial "url.html" . }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy"></div>{{ end }}
+  {{ with $image }}<div class="card__media"><img src="{{ partial "asset-url.html" . }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy"></div>{{ end }}
   {{ with $icon }}<div class="card__icon">{{ partial "icon.html" (dict "name" . "class" "ico--lg") }}</div>{{ end }}
   {{ with $title }}<div class="card__title">{{ . }}</div>{{ end }}
   {{ with $sub }}<p class="card__text">{{ . | $.Page.RenderString }}</p>{{ end }}

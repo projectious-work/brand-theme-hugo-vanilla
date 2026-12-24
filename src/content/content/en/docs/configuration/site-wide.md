@@ -193,7 +193,7 @@ pages.
 | `sidebarSections` | string array, `["docs"]` | Putting the sidebar on other sections | [Header and navigation](../features/header-navigation.md) |
 | `sidebarOpenDepth` | integer, `0` | Changing initially expanded levels | [Header and navigation](../features/header-navigation.md) |
 | `codeTheme` | `adaptive` or `dark`, `adaptive` | Forcing code and terminal panels dark | [Tailwind and design tokens](../features/tailwind.md) |
-| `darkSurface` | `navy`, unset | Making navy the initial dark surface | [Accessibility](../features/accessibility.md) |
+| `darkSurface` | `navy` or `deep`, `navy` | Choosing the dark surface for readers without JavaScript; the mode menu decides otherwise | [Tailwind and design tokens](../features/tailwind.md) |
 | `announcement` | table, unset | Showing a dismissible notice | [Header and navigation](../features/header-navigation.md) |
 | `feedbackEndpoint` | URL, unset | Sending page votes to a service | [Editing and feedback](../features/editing-feedback.md) |
 | `selfHostAssets` | boolean, `false` | Replacing public CDN URLs | [Dependencies](../dependencies.md) |
@@ -232,6 +232,17 @@ pip install -r scripts/requirements.txt
 It writes shared Markdown below `content/_notebooks/` and images below
 `static/notebooks/`. The shortcode checks a page resource first, then the shared
 path. Notebook basenames must be unique.
+
+## Content Security Policy
+
+The theme has no inline scripts, so a site can forbid them. The theme sets no
+policy itself. This site adds one through the `hooks/styles-end.html` partial,
+because GitHub Pages cannot send headers. Copy
+[the partial](https://github.com/projectious-work/brand-theme-hugo-vanilla/blob/main/src/content/layouts/partials/hooks/styles-end.html)
+as a starting point; it allows the site itself and the packages pinned in
+`data/cdn.yaml`. Keep `'unsafe-inline'` for styles, which the graphics libraries
+need, and `'wasm-unsafe-eval'` for terminal recordings. On a server you control,
+send the policy as a header instead.
 
 ## Search engines and llms.txt
 

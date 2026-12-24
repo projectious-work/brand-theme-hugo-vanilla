@@ -12,6 +12,8 @@
   {{- with $res -}}
     {{- $url = .RelPermalink -}}
     {{- if reflect.IsImageResourceWithMeta . }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+  {{- else -}}
+    {{- if hasPrefix $src "/" }}{{ $url = partial "asset-url.html" $src }}{{ end -}}
   {{- end -}}
   {{- $ext := path.Ext $src -}}
   {{- $darkPath := printf "%s-dark%s" (strings.TrimSuffix $ext $src) $ext -}}

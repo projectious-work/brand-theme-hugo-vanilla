@@ -1,7 +1,7 @@
 +++
 title = "projectious.work Hugo theme"
 eyebrow = "projectious.work brand design system"
-tagline = "A production-ready Hugo theme for documentation, release notes and product pages — accessible, searchable, multilingual and built on the projectious.work brand system."
+tagline = "A Hugo theme for documentation, release notes and product pages — accessible, searchable, multilingual and built on the projectious.work brand system."
 [[cta]]
   label = "Getting started"
   href = "/docs/getting-started/"
@@ -29,7 +29,7 @@ from a modern technical publication. It ships without an application framework,
 analytics service or hosted search dependency. Hugo owns the content model and
 output formats; small JavaScript modules add progressive enhancement.
 
-![Documentation page on desktop](img/documentation-desktop.png "Generated navigation, page tools and feature cards")
+![Documentation page on desktop](/img/documentation-desktop.png "Generated navigation, page tools and feature cards")
 
 ## Responsive from the same content
 
@@ -37,7 +37,7 @@ Navigation becomes an accessible drawer on smaller screens, cards collapse to on
 column, tables scroll, and the mobile table of contents remains available without
 duplicating Markdown.
 
-![Documentation page on mobile](img/documentation-mobile.png "The same documentation on a narrow viewport")
+![Documentation page on mobile](/img/documentation-mobile.png "The same documentation on a narrow viewport")
 
 ## Start with Hugo conventions
 

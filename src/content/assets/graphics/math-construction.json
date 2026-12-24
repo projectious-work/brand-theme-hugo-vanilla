@@ -1,6 +1,7 @@
 {
   "boundingBox": [-1.5, 5, 6, -1.5],
   "axis": true,
+  "board": {"keepaspectratio": true},
   "elements": [
     {"id": "a", "type": "point", "parents": [0, 0], "attributes": {"name": "A", "size": 5, "fillColor": "#ffffff", "strokeColor": "#174a72", "strokeWidth": 3}},
     {"id": "b", "type": "point", "parents": [4, 0], "attributes": {"name": "B", "size": 5, "fillColor": "#ffffff", "strokeColor": "#174a72", "strokeWidth": 3}},

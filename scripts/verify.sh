@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Run every check of the release gate: standards, linting, security, builds,
+# contract and browser tests. It needs uv, npm, Hugo extended and ripgrep.
+#
+#   ./scripts/verify.sh
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -6,7 +10,14 @@ VERIFY_DIR="$(mktemp -d /tmp/brand-theme-v030-verify.XXXXXX)"
 trap 'rm -rf "$VERIFY_DIR"' EXIT
 
 cd "$ROOT_DIR"
-if [[ -d "$ROOT_DIR/.github/workflows" ]] && \
+python3 .standards/standards.py check
+node scripts/check-brand-tokens.mjs
+node_modules/.bin/eslint .
+uvx -q --from shfmt-py==3.12.0.2 shfmt -i 2 -ci -d scripts/*.sh
+uvx -q --from shellcheck-py==0.11.0.1 shellcheck scripts/*.sh
+./scripts/security-scan.sh
+
+if [[ -d "$ROOT_DIR/.github/workflows" ]] &&
   find "$ROOT_DIR/.github/workflows" -type f -print -quit | rg -q .; then
   echo "error: GitHub workflow files are prohibited; use local scripts" >&2
   exit 1
@@ -222,12 +233,12 @@ rg -q 'v0\.3\.2/[^>]*role=menuitemradio[^>]*>v0\.3\.2' \
 [[ -s "$VERIFY_DIR/archive-v0.4.0/docs/features/versioning/index.html" ]]
 
 hash_tree() {
-  find "$1" -type f -print0 \
-    | sort -z \
-    | xargs -0 sha256sum \
-    | sed "s#$1/##" \
-    | sha256sum \
-    | cut -d' ' -f1
+  find "$1" -type f -print0 |
+    sort -z |
+    xargs -0 sha256sum |
+    sed "s#$1/##" |
+    sha256sum |
+    cut -d' ' -f1
 }
 
 HASH_A="$(hash_tree "$VERIFY_DIR/build-a")"

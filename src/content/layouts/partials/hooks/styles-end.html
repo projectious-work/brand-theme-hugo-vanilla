@@ -1,3 +1,10 @@
+{{- /* GitHub Pages sends no security headers, so the policy is in the page. Scripts
+       come from this site and from the packages that data/cdn.yaml pins. Style
+       attributes are allowed because the graphics libraries set them. */ -}}
+{{- $cdn := slice -}}
+{{- range hugo.Data.cdn }}{{ $cdn = $cdn | append (printf "%s/" .base) }}{{ end -}}
+{{- $cdn = delimit $cdn " " -}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' {{ $cdn }}; style-src 'self' 'unsafe-inline' {{ $cdn }}; font-src 'self' data: {{ $cdn }}; img-src 'self' data:; connect-src 'self' data:; worker-src 'self' blob:; base-uri 'none'; form-action 'self'">
 {{- with resources.Get "scss/site.scss" -}}
   {{- $built := . | css.Sass (dict "targetPath" "css/site.css") | minify | fingerprint "sha384" -}}
   <link rel="stylesheet" href="{{ $built.RelPermalink }}" integrity="{{ $built.Data.Integrity }}" crossorigin="anonymous">

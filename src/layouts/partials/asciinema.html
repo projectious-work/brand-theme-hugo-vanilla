@@ -2,7 +2,7 @@
        options. The shortcode delegates here so both APIs stay identical. */ -}}
 {{- $page := .page -}}
 {{- $src := .src -}}
-{{- with $page.Resources.GetMatch $src }}{{ $src = .RelPermalink }}{{ else }}{{ $src = partial "url.html" $src }}{{ end -}}
+{{- with $page.Resources.GetMatch $src }}{{ $src = .RelPermalink }}{{ else }}{{ $src = partial "asset-url.html" $src }}{{ end -}}
 {{- if not ($page.Store.Get "castLoaded") }}{{ $page.Store.Set "castLoaded" true -}}
 <link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "asciinema" "file" "css") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}>
 <script src="{{ partial "cdn-url.html" (dict "pkg" "asciinema" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>

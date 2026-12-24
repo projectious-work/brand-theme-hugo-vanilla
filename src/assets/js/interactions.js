@@ -293,7 +293,7 @@
       box.dataset.open = 'true';
       box.querySelector('button').focus();
     };
-    var close = function () {
+    var closeBox = function () {
       box.dataset.open = 'false';
       lock(false);
       if (opener) opener.focus();
@@ -305,8 +305,8 @@
       i.addEventListener('click', function () { open(i); });
       i.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
     });
-    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-lightbox-close]')) close(); });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.dataset.open === 'true') close(); });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-lightbox-close]')) closeBox(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.dataset.open === 'true') closeBox(); });
   }
 
   /* ── Feedback widget ─────────────────────────────────────────────── */

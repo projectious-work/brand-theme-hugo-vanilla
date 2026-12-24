@@ -2,6 +2,39 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Implemented the projectious.work brand v4.0.0: tag pairs, pinned `-light`,
+  `-navy` and `-deep` token names, and the remaining typography, syntax and
+  terminal roles. `scripts/check-brand-tokens.mjs` compares the theme with the
+  brand export.
+- Added a kitchen sink page in English, German and French. It shows every
+  component on one page and all three appearances side by side.
+- Added a Content Security Policy to the documentation site. The theme no longer
+  has inline scripts, so other sites can use one too.
+- Added linting, a security scan and a licence check to `scripts/verify.sh`, and
+  a software bill of materials to the release archive.
+
+### Changed
+
+- Navy is now the dark appearance without JavaScript. `darkSurface = "deep"`
+  selects the darker one.
+- The default focus ring has the brand's colour and shape in every mode.
+- Adopted the projectious.work company standards v4.2.0. `standards.toml`
+  declares the profiles and the open exceptions.
+- Updated nbconvert to 7.18.0 and mistune to 3.4.0, which fixes known
+  vulnerabilities in the optional notebook conversion.
+
+### Fixed
+
+- Images and recordings on German and French pages pointed to missing files.
+- The command palette did not work on pages with a terminal recording.
+- Terminal recordings had a black background instead of the brand palette.
+- Molecules, algorithm rules and JSXGraph labels were hard to see in dark mode.
+- Timing diagrams were wider than a narrow screen.
+
 ## [v0.4.1] — 2026-12-24
 
 ### Changed

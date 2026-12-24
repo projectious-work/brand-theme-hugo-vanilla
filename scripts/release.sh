@@ -42,7 +42,7 @@ awk -v version="$VERSION" '
   $0 ~ "^## \\[" version "\\]" { found=1; next }
   found && /^## \[/ { exit }
   found { print }
-' CHANGELOG.md > "$NOTES"
+' CHANGELOG.md >"$NOTES"
 [[ -s "$NOTES" ]] || {
   echo "error: extracted release notes are empty" >&2
   exit 1
@@ -60,6 +60,7 @@ git push "$REMOTE" main
 git push "$REMOTE" "refs/tags/$VERSION"
 if ! gh release view "$VERSION" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$VERSION" "$ARCHIVE" "$ARCHIVE.sha256" \
+    "$ARCHIVE.cdx.json" \
     --repo "$REPO" \
     --title "$VERSION" \
     --notes-file "$NOTES" \

@@ -9,6 +9,31 @@
     }
   }
 
+  // WaveDrom.eva() evaluates its source as code, which a Content Security
+  // Policy forbids. Rewrite JSON5 as JSON instead: drop comments and trailing
+  // commas, and put keys and single-quoted strings in double quotes.
+  function parseJSON5(source) {
+    const token = /"(?:\\[^]|[^"\\])*"|'(?:\\[^]|[^'\\])*'|\/\/.*|\/\*[^]*?\*\/|,(?=(?:\s|\/\/.*|\/\*[^]*?\*\/)*[}\]])|[A-Za-z_$][\w$]*(?=\s*:)/g;
+    return JSON.parse(source.replace(token, (match) => {
+      if (match[0] === '"') return match;
+      if (match[0] === "'") {
+        const body = match.slice(1, -1).replace(/\\[^]|"/g, (part) =>
+          part === "\\'" ? "'" : part === '"' ? '\\"' : part);
+        return `"${body}"`;
+      }
+      return match[0] === "/" || match[0] === "," ? "" : `"${match}"`;
+    }));
+  }
+
+  function waveSource(source) {
+    try {
+      return parseJSON5(source.textContent);
+    } catch {
+      // Other JavaScript, for example an expression, still needs WaveDrom.
+      return WaveDrom.eva(source.id);
+    }
+  }
+
   function renderJSXGraph(figure) {
     const host = figure.querySelector(".jxgbox");
     const config = JSON.parse(sourceText(
@@ -35,14 +60,21 @@
     });
   }
 
+  function isDark() {
+    const mode = document.documentElement.dataset.theme;
+    return mode ? mode === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
   function renderSmiles(figure) {
     const svg = figure.querySelector("svg");
+    svg.replaceChildren();
     const width = Math.max(320, figure.clientWidth || 640);
     svg.setAttribute("width", width);
     svg.setAttribute("height", figure.dataset.height || "320");
     SmilesDrawer.parse(figure.dataset.smiles, (tree) => {
       const drawer = new SmilesDrawer.SvgDrawer({ width, height: 320 });
-      drawer.draw(tree, svg, "light", false);
+      drawer.draw(tree, svg, isDark() ? "dark" : "light", false);
     }, (error) => {
       figure.dataset.renderError = error.message;
       console.error("SMILES rendering failed", error);
@@ -63,13 +95,15 @@
         source.before(display);
         WaveDrom.RenderWaveForm(
           index,
-          WaveDrom.eva(source.id),
+          waveSource(source),
           "WaveDrom_Display_",
           false,
         );
       });
   }
-  document.querySelectorAll("[data-smiles]").forEach(renderSmiles);
+  const molecules = document.querySelectorAll("[data-smiles]");
+  molecules.forEach(renderSmiles);
+  document.addEventListener("pw:mode", () => molecules.forEach(renderSmiles));
   document.querySelectorAll("[data-pseudocode]").forEach((figure) => {
     const source = figure.querySelector(".domain-graphic__source");
     source.textContent = sourceText(source);
