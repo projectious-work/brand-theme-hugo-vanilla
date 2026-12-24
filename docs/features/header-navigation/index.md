@@ -5,8 +5,8 @@
 
 The header contains the brand link, primary menu, search, version and language
 menus, accessibility and colour controls, and an optional repository link. On wide
-screens it aligns with the documentation shell; on narrow screens documentation
-navigation moves into a drawer.
+screens it aligns with the documentation shell. Below 1024px the primary menu and
+the documentation navigation move into a drawer behind the menu button.
 
 ## Primary links
 
@@ -40,6 +40,18 @@ prevents a direct shortcut and its parent section from both appearing active:
 
 Below 30rem the wordmark collapses automatically while the linked brand mark and
 accessible name remain available.
+
+## Navigation on small screens
+
+Below 1024px the header hides the primary links and shows a menu button on every
+page that has a primary menu or a sidebar. The drawer lists the `menus.main`
+entries first; on documentation pages the section navigation follows them. `Esc`
+closes the drawer and returns focus to the button. Nothing needs configuring.
+
+If your site replaces `partials/sidebar.html`, include
+`{{ partial "drawer-menu.html" . }}` at its top to keep the primary links in the
+drawer. A site that replaces `_default/baseof.html` includes
+`{{ partial "nav-drawer.html" . }}` after the header.
 
 ## Sidebar groups
 

@@ -4,6 +4,7 @@
 
 
 
+- [v0.4.1 — Hauptmenü auf dem Smartphone und Fokusring der Marke](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-4-1/index.md) — Alle Einträge des Hauptmenüs sind auf kleinen Bildschirmen erreichbar, die Kopfleiste passt bis 320px, und der starke Fokusring folgt der Marke.
 - [v0.4.0 — datengesteuerte Komponenten und integrierte Grafiken](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-4-0/index.md) — Datenkomponenten und Diagramme aus Inline-Quellen, lokalen Dateien oder freigegebenen URLs sowie ein neues Erscheinungsbild.
 - [v0.3.6 — konfigurierbares Branding und wiederverwendbare Komposition](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-3-6/index.md) — Produktidentität, Zeitleisten und Terminal-Aufzeichnungen lassen sich ohne kopierte Theme-Templates konfigurieren.
 - [v0.3.5 — lesbare Auswahl und solide Navigation](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-3-5/index.md) — Dunkle Oberflächen verwenden barrierefreie Auswahlfarben, und der fixierte Header bleibt klar vom scrollenden Inhalt getrennt.

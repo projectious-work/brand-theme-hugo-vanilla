@@ -13,7 +13,7 @@ The accessibility menu stores preferences locally:
 
 - text sizes from 112% to 200%;
 - high contrast;
-- a deliberately prominent three-pixel **Strong focus ring**;
+- a **Strong focus ring** that also covers the search fields;
 - underlined prose links;
 - reduced motion; and
 - expanded text spacing.
@@ -27,8 +27,10 @@ readers can enable either treatment or combine both.
 
 To see **Strong focus ring**, enable it, then press `Tab` rather than clicking.
 Keyboard focus around the search field, menu buttons, links and form controls
-changes to a three-pixel orange outline with a three-pixel gap. Browsers normally
-hide `:focus-visible` for pointer clicks, so clicking a control is not a reliable
+is a solid two-pixel outline with a two-pixel gap: `midnight-9` in light mode and
+`midnight-12` in both dark modes, as the brand specifies. The accent colour is not
+used, because it already marks the active state. Browsers normally hide
+`:focus-visible` for pointer clicks, so clicking a control is not a reliable
 demonstration. The preference persists in local storage for this site origin.
 
 ## Author responsibilities

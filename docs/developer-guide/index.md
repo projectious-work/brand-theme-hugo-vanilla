@@ -137,7 +137,7 @@ new files.
 
 Create a short-lived branch from `main`, use Conventional Commits, add tests for
 behavior changes, run verification locally and open a pull request referencing its
-work item. Do not add GitHub Actions: this repository's release policy is explicitly
+issue. Do not add GitHub Actions: this repository's release policy is explicitly
 local-only. See the root `CONTRIBUTING.md` for the complete workflow.
 
 
