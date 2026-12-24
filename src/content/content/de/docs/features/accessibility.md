@@ -7,7 +7,7 @@ icon = "accessible"
 
 Das Theme bietet Sprunglink, sichtbaren Fokus, semantische Bereiche, skalierbare
 Schrift, reduzierte Bewegung und kontrastreiche Bedienelemente. Das Menü speichert
-Textgröße, hohen Kontrast, einen besonders starken Drei-Pixel-Fokusring,
+Textgröße, hohen Kontrast, einen starken Fokusring in der Markenfarbe Midnight,
 Link-Unterstreichung, reduzierte Bewegung und Textabstände lokal.
 
 Autoren benötigen sinnvolle Alternativtexte, geordnete Überschriften und Labels

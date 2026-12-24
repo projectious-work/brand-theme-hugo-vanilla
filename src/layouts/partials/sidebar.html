@@ -1,6 +1,7 @@
 {{ $root := .FirstSection }}
 <nav class="sidebar" aria-label="{{ i18n "docsNav" }}" data-open="false"
   data-sidebar-state-key="pw:sidebar:{{ site.Home.RelPermalink }}">
+  {{ partial "drawer-menu.html" . }}
   {{ if ne site.Params.sidebarFilter false }}
   <label class="sidebar__filter">
     {{ partial "icon.html" (dict "name" "search" "class" "ico--sm") }}

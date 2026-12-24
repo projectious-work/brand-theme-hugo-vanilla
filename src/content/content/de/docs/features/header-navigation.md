@@ -12,6 +12,14 @@ Weitere Symbole werden als SVG unter `assets/icons/` abgelegt und über
 `partials/icon.html` eingebunden. Links mit Symbol benötigen ein `aria-label` und
 eine ausreichend große Zielfläche.
 
+## Navigation auf kleinen Bildschirmen
+
+Unter 1024px ersetzt eine Menü-Schaltfläche die primären Links. Sie öffnet auf
+jeder Seite einen Bereich, der zuerst die Einträge aus `menus.main` und auf
+Dokumentationsseiten danach die Seitenleiste zeigt. `Esc` schließt ihn. Wer
+`partials/sidebar.html` ersetzt, bindet darin `drawer-menu.html` ein; wer
+`_default/baseof.html` ersetzt, bindet `nav-drawer.html` nach der Kopfleiste ein.
+
 ## Gruppen in der Seitenleiste
 
 Beim ersten Besuch sind alle Gruppen geschlossen. Unter `[params]` steuert

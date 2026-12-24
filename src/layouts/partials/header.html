@@ -1,5 +1,5 @@
 <header class="header">
-  {{ if partial "has-sidebar.html" . }}
+  {{ if or site.Menus.main (partial "has-sidebar.html" .) }}
   <button class="iconbtn target header__burger" type="button" data-sidebar-toggle aria-expanded="false" aria-label="{{ i18n "menu" }}">
     {{ partial "icon.html" (dict "name" "menu-2" "class" "ico--sm") }}
   </button>
@@ -13,7 +13,7 @@
     {{ partial "a11y-menu.html" . }}
     {{ partial "mode-menu.html" . }}
     {{ with site.Params.github }}
-    <a class="iconbtn target" href="{{ . }}" aria-label="GitHub">{{ partial "icon.html" (dict "name" "brand-github" "class" "ico--sm") }}</a>
+    <a class="iconbtn target header__github" href="{{ . }}" aria-label="GitHub">{{ partial "icon.html" (dict "name" "brand-github" "class" "ico--sm") }}</a>
     {{ end }}
   </div>
 </header>

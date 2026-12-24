@@ -450,7 +450,7 @@ test("sidebar, table of contents and all three colour modes keep their contracts
   await tocLinks.nth(1).click();
   await expect(tocLinks.nth(1)).toHaveAttribute("aria-current", "true");
   await expect(page.locator('.sidebar a[aria-current="page"]')).toHaveAttribute("href", currentHref);
-  await expect(page.locator('.sidebar a[aria-current="true"]')).toHaveCount(0);
+  await expect(page.locator('.sidebar a[aria-current="true"]:not(.drawer__main a)')).toHaveCount(0);
   await expect(page.locator('[aria-current="false"]')).toHaveCount(0);
 
   const resolved = async () => page.locator("html").evaluate(() => {
@@ -795,13 +795,32 @@ test("strong focus is visibly distinct", async ({ page }, testInfo) => {
   await page.goto("docs/getting-started/");
   await page.getByLabel("Accessibility options").click();
   await page.getByRole("menuitemcheckbox", { name: "Strong focus" }).click();
-  await page.locator(".searchbox input").focus();
   await expect(page.locator("html")).toHaveAttribute("data-focus", "strong");
-  const style = await page.locator(".searchbox input").evaluate((node) => {
-    const computed = getComputedStyle(node);
-    return { width: computed.outlineWidth, offset: computed.outlineOffset };
-  });
-  expect(style).toEqual({ width: "3px", offset: "3px" });
+  // The brand's ring: midnight-9 in light, midnight-12 in dark, never the accent.
+  for (const [mode, color] of [
+    ["light", "rgb(29, 51, 82)"],
+    ["dark", "rgb(197, 218, 240)"],
+    ["navy", "rgb(197, 218, 240)"],
+  ]) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    for (const selector of [".searchbox input", ".sidebar__filter input", ".header__brand"]) {
+      const target = page.locator(selector);
+      await target.focus();
+      await page.keyboard.press("Shift");
+      expect(await target.evaluate((node) => {
+        const computed = getComputedStyle(node);
+        return {
+          color: computed.outlineColor,
+          style: computed.outlineStyle,
+          width: computed.outlineWidth,
+          offset: computed.outlineOffset,
+        };
+      }), `${mode} ${selector}`).toEqual({
+        color, style: "solid", width: "2px", offset: "2px",
+      });
+    }
+  }
+  await page.evaluate(() => window.pwTheme.set("light"));
 
   await page.evaluate(() => window.pwTheme.setA11y("data-contrast", "high"));
   const decoration = await page.locator("article.prose a").first().evaluate((node) =>
@@ -874,4 +893,107 @@ test("mobile navigation opens and closes", async ({ page }, testInfo) => {
     fullPage: false,
     animations: "disabled",
   });
+});
+
+test("accent tags meet AA contrast in every colour mode", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  await page.goto("docs/features/buttons-badges/");
+  for (const mode of ["light", "dark", "navy"]) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    const colors = await page.locator(".badge--accent").first().evaluate((node) => {
+      const computed = getComputedStyle(node);
+      return [computed.color, computed.backgroundColor];
+    });
+    expect(contrast(...colors), mode).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+test("main menu is reachable from the header at 390px on every page", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("mobile"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of [
+    "./", "changelog/", "search/", "docs/getting-started/", "docs/examples/article/", "de/",
+  ]) {
+    await page.goto(path);
+    const toggle = page.locator("[data-sidebar-toggle]");
+    const menu = page.locator(".drawer__main");
+    const expected = await page.locator(".header__nav a").evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")));
+    expect(expected.length, path).toBeGreaterThan(1);
+    await expect(menu, path).toHaveCount(1);
+    await expect(menu, path).toBeHidden();
+
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(toggle, path).toHaveAttribute("aria-expanded", "true");
+    await expect(menu, path).toBeVisible();
+    await expect(menu.locator(".drawer__github"), path).toBeVisible();
+    // The drawer never covers the button that closes it.
+    expect(await page.evaluate(() => {
+      const button = document.querySelector("[data-sidebar-toggle]");
+      const box = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(
+        box.x + box.width / 2, box.y + box.height / 2));
+    }), path).toBe(true);
+    const links = menu.locator("a:not(.drawer__github)");
+    expect(await links.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("href"))), path).toEqual(expected);
+    for (const box of await links.evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect().height))) {
+      expect(box, path).toBeGreaterThanOrEqual(44);
+    }
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Escape");
+    await expect(menu, path).toBeHidden();
+    await expect(toggle, path).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle, path).toBeFocused();
+    expect(await page.evaluate(() =>
+      document.documentElement.scrollWidth <= window.innerWidth), path).toBe(true);
+  }
+
+  await page.goto("./");
+  await page.locator("[data-sidebar-toggle]").tap();
+  await page.locator(".drawer__main a").first().tap();
+  await expect(page).toHaveURL(/\/docs\/$/);
+});
+
+test("header controls fit narrow screens", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("mobile"));
+  for (const width of [320, 360, 390, 500, 640, 768, 1000]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./");
+    for (const box of await page.locator(
+      ".header > *:visible, .header__tools > *:visible, .header .ico:visible, .header__brand img:visible",
+    ).evaluateAll((nodes) => nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, width: rect.width };
+    }))) {
+      expect(box.width, `${width}px`).toBeGreaterThan(12);
+      expect(box.left, `${width}px`).toBeGreaterThanOrEqual(0);
+      expect(box.right, `${width}px`).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test("the sidebar filter leaves the main menu in the drawer alone", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("mobile"));
+  await page.goto("docs/getting-started/");
+  await page.locator("[data-sidebar-toggle]").click();
+  const filter = page.locator("[data-sidebar-filter]");
+  await filter.fill("no such page");
+  await expect(page.locator("[data-sidebar-empty]")).toBeVisible();
+  await expect(page.locator(".drawer__main a").first()).toBeVisible();
+  await filter.press("Escape");
+  await expect(filter).toHaveValue("");
+  await expect(page.locator(".sidebar")).toBeVisible();
+});
+
+test("wide screens keep the drawer menu out of the page", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  for (const path of ["./", "docs/getting-started/"]) {
+    await page.goto(path);
+    await expect(page.locator(".header__nav")).toBeVisible();
+    await expect(page.locator(".drawer__main")).toBeHidden();
+    await expect(page.locator("[data-sidebar-toggle]")).toBeHidden();
+  }
 });
