@@ -15,4 +15,5 @@
 <link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "css") }}"{{ with $cross }} crossorigin="{{ . }}"{{ end }}>
 <script defer src="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "js") }}"{{ with $cross }} crossorigin="{{ . }}"{{ end }}></script>
 <script id="katex-options" type="application/json">{{ $opts | jsonify | safeJS }}</script>
-<script defer src="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "autorender") }}"{{ with $cross }} crossorigin="{{ . }}"{{ end }} onload="renderMathInElement(document.body, JSON.parse(document.getElementById('katex-options').textContent))"></script>
+<script defer src="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "autorender") }}"{{ with $cross }} crossorigin="{{ . }}"{{ end }}></script>
+{{ partial "script.html" (dict "src" "math.js" "defer" true) }}

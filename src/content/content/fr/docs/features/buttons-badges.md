@@ -20,3 +20,17 @@ icon = "badge"
 {{</* badge "v0.3" */>}}
 {{</* badge label="actuel" variant="accent" */>}}
 ```
+
+### Couleurs des étiquettes
+
+La marque définit le fond et le texte comme une paire. Un fond s'emploie
+uniquement avec le texte de la même paire. Le jeton suit le mode de couleur ;
+ajoutez `-light`, `-navy` ou `-deep` à son nom pour fixer une apparence.
+
+| Paire | Jetons | Clair | Sombre navy | Sombre profond |
+|---|---|---:|---:|---:|
+| Neutre | `--tag-bg`, `--tag-text` | 9,75:1 | 8,74:1 | 10,05:1 |
+| Accent | `--tag-bg-accent`, `--tag-text-accent` | 8,56:1 | 6,79:1 | 6,79:1 |
+
+Toutes les paires dépassent les 4,5:1 exigés par WCAG 2.2 AA pour le texte. Le
+[kitchen sink](../examples/kitchen-sink.md) les montre côte à côte.

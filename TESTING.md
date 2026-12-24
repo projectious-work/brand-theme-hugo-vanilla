@@ -67,7 +67,7 @@ Manual passes that axe cannot make:
 
 ## Known gaps
 
-- No CI harness ships with the theme; the above is a checklist, not a suite
+- There is no CI; `scripts/verify.sh` runs the automated checks locally
 - Print output is verified in Chromium only — `@page` running elements are not
   universally supported, and the folio degrades to nothing where they are absent
 - The feedback endpoint contract is documented but has no reference server
@@ -79,7 +79,7 @@ The browser and build suites must cover these formerly shipped defects:
 - generated token pages contain no `ZgotmplZ`, render non-empty rows and work
   at arbitrary content paths;
 - fallback and mounted Tabler icons inline without a literal closing SVG tag;
-- strong focus computes to a 3px outline with a 3px offset in every palette;
+- strong focus computes to a 2px outline with a 2px offset in every palette;
 - sidebar selection survives scrolling and TOC selection follows clicks and
   scrolling without either navigation overwriting the other's state;
 - fragments survive ordinary, `ref` and `relref` resolution under language and

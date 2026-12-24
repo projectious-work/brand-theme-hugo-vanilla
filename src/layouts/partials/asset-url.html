@@ -1,0 +1,9 @@
+{{- /* Base-path-safe URL of a file under static/, such as an image or a
+       recording. Static files exist once for all languages, so unlike url.html
+       this never adds a language prefix. Accepts a string. */ -}}
+{{- $u := string . -}}
+{{- if or (urls.Parse $u).IsAbs (hasPrefix $u "//") -}}
+  {{- $u -}}
+{{- else -}}
+  {{- strings.TrimPrefix "/" $u | relURL -}}
+{{- end -}}

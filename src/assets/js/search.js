@@ -105,11 +105,6 @@
   if (box) {
     var input = box.querySelector('input'), results = box.querySelector('.results');
     var empty = box.dataset.empty || 'No results';
-    var run = function () {
-      var q = input.value.trim();
-      if (!q) { results.dataset.open = 'false'; return; }
-      load().then(function () { render(results, query(q), q); results.dataset.open = 'true'; });
-    };
     input.addEventListener('focus', load);
     input.addEventListener('input', debounce(function () {
       var q = input.value.trim();

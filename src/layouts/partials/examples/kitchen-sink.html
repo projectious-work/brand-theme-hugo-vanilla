@@ -1,0 +1,24 @@
+{{- /* Every component of the theme on one page. The components come from the page's
+       Markdown, so they use the public shortcodes. The first section shows all
+       three appearances side by side with the pinned brand tokens. */ -}}
+<section class="example-stage" aria-labelledby="example-title">
+  <header class="example-hero">
+    <h1 id="example-title">{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  <div class="example-appearances">
+    {{- $labels := dict "light" (i18n "light") "navy" (i18n "darkNavy") "deep" (i18n "darkDeep") }}
+    {{- range $key := slice "light" "navy" "deep" }}
+    <article class="example-appearance" data-appearance="{{ $key }}" style="{{ range slice "color-bg" "color-surface" "color-border" "color-text-primary" "color-text-secondary" "tag-bg" "tag-text" "tag-bg-accent" "tag-text-accent" "focus-ring-strong" }}--sample-{{ . }}:var(--{{ . }}-{{ $key }});{{ end }}">
+      <h2>{{ index $labels $key }}</h2>
+      <p>data-theme="{{ if eq $key "light" }}light{{ else }}dark{{ end }}"{{ if ne $key "light" }} data-surface="{{ $key }}"{{ end }}</p>
+      <div>
+        <span class="example-appearance__tag">tag</span>
+        <span class="example-appearance__tag example-appearance__tag--accent">accent</span>
+        <span class="example-appearance__focus">focus-ring</span>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  <div class="prose example-sink">{{ .Content }}</div>
+</section>

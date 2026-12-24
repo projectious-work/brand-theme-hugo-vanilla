@@ -31,7 +31,9 @@ and will not be renamed without a major.
 | `--code-panel-surface`, `--code-panel-border`, `--code-panel-foreground` | Code panel tokens |
 | `--code-panel-selection-{bg,fg}`, `--code-panel-light-selection-{bg,fg}` | Readable code selection |
 | `--terminal-surface`, `--terminal-border`, `--terminal-light-surface` | Terminal output tokens |
-| `--color-tag-{bg,fg}` | Neutral tag/badge pair |
+| `--tag-bg`, `--tag-text` | Neutral tag/badge pair; `--color-tag-{bg,fg}` are the older names |
+| `--tag-bg-accent`, `--tag-text-accent` | Accent tag/badge pair |
+| `--color-{bg,surface,border}-*`, `--color-text-{primary,secondary,muted}-*`, `--tag-*-*`, `--focus-ring-strong-*` | The same role pinned to one appearance: `light`, `navy` or `deep` |
 | `--elevated-1..3` | Elevation surfaces paired with `--shadow-1..3` |
 | `--focus-ring-strong`, `--focus-ring-strong-width`, `--focus-ring-strong-offset` | Strong focus ring: colour, width and offset |
 | `--hero-title-size`, `--hero-lede-size`, `--hero-pad-block` | Landing hero roles |
@@ -54,8 +56,8 @@ Declared in `assets/css/theme-layer.css` and stable:
 
 ## Public — template interfaces
 
-- **Partials**: `icon.html`, `url.html`, `cdn-url.html`, `script.html`,
-  `child-cards.html`, `taglist.html`, `breadcrumbs.html`, `toc.html`,
+- **Partials**: `icon.html`, `url.html`, `asset-url.html`, `cdn-url.html`,
+  `script.html`, `child-cards.html`, `taglist.html`, `breadcrumbs.html`, `toc.html`,
   `page-tools.html`, `menu-url.html`, `menu-links.html`, `drawer-menu.html`,
   `nav-drawer.html`, `is-listed.html`. Argument shapes are
   documented in each file's header comment.

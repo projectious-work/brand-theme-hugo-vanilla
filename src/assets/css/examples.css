@@ -32,4 +32,15 @@
 @media (max-width:900px){.example-kpis{grid-template-columns:1fr 1fr}.example-split,.example-state-grid,.example-article{grid-template-columns:1fr}.example-article aside{display:none}.example-pricing{grid-template-columns:1fr}}
 @media (max-width:800px){.example-app{display:block;width:100vw;max-width:100vw;overflow:hidden}.example-app__sidebar{display:block;padding:10px 16px;border-right:0;border-bottom:1px solid var(--color-border);overflow-x:auto}.example-app__brand,.example-app__navgroup>span,.example-app__environment{display:none}.example-app__sidebar nav,.example-app__navgroup{display:flex;gap:6px;width:max-content}.example-app__navgroup a{white-space:nowrap}.example-app__navgroup a[aria-current="page"]{box-shadow:inset 0 -3px var(--color-accent)}}
 @media (max-width:600px){.example-stage{padding:28px 16px 52px}.example-page__bar{padding-inline:16px}.example-hero--compact{align-items:start;flex-direction:column}.example-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}.example-kpis{grid-template-columns:1fr}.example-run-steps{grid-template-columns:1fr 1fr}.timeline article,.example-changelog article{grid-template-columns:1fr;gap:5px}.timeline time,.example-changelog time{text-align:left}.example-table th,.example-table td{padding:10px}}
+/* Kitchen sink. The sample properties hold the pinned tokens of one appearance. */
+.example-appearances{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:48px}
+.example-appearance{display:grid;gap:12px;padding:22px;border:1px solid var(--sample-color-border);border-radius:var(--radius-lg);background:var(--sample-color-bg);color:var(--sample-color-text-primary)}
+.example-appearance h2{margin:0;font-size:var(--type-h4-size);color:inherit}
+.example-appearance p{margin:0;font-family:var(--font-code);font-size:var(--type-caption-size);color:var(--sample-color-text-secondary);overflow-wrap:anywhere}
+.example-appearance>div{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px;border-radius:var(--radius-md);background:var(--sample-color-surface)}
+.example-appearance__tag,.example-appearance__focus{padding:3px 9px;font-size:var(--type-caption-size)}
+.example-appearance__tag{border-radius:999px;background:var(--sample-tag-bg);color:var(--sample-tag-text)}
+.example-appearance__tag--accent{background:var(--sample-tag-bg-accent);color:var(--sample-tag-text-accent)}
+.example-appearance__focus{border-radius:var(--radius-sm);outline:var(--focus-ring-strong-width) solid var(--sample-focus-ring-strong);outline-offset:var(--focus-ring-strong-offset)}
+.example-sink{max-width:none}
 @media (prefers-reduced-motion:reduce){.example-spinner{animation:none}}

@@ -1,8 +1,8 @@
 /* projectious.work — Colors & Typography
- * Synced from projectious-work/brand @ v2.1.1 — brand/tokens/variables.css
+ * Synced from projectious-work/brand @ v4.0.0 — downloads/tokens/variables.css
  * Upstream is GENERATED from src/data/brand.yaml. Treat this file as a mirror:
  * change values upstream, then re-sync. Base element styles below are local.
- * Self-contained: includes Google Font @import for the three brand families. */
+ * scripts/check-brand-tokens.mjs compares it with the pinned brand export. */
 
 /* Font @import removed: fonts are bundled locally — see fonts.css. */
 
@@ -102,6 +102,20 @@
   --color-text-muted-light:#5c6f82;     --color-text-muted-dark:#97a8b8;
   --color-border-light:#cdd0d5;         --color-border-dark:#263f5a;
 
+  /* The same roles pinned per appearance. "deep" replaces the older "-dark"
+     names above, which stay for compatibility. */
+  --color-bg-navy:#132440;              --color-bg-deep:#0e1720;
+  --color-surface-navy:#1a2b3e;         --color-surface-deep:#131e2b;
+  --color-text-primary-navy:#c5daf0;    --color-text-primary-deep:#c5daf0;
+  --color-text-secondary-navy:#97a8b8;  --color-text-secondary-deep:#97a8b8;
+  --color-text-muted-navy:#97a8b8;      --color-text-muted-deep:#97a8b8;
+  --color-border-navy:#2e4b68;          --color-border-deep:#263f5a;
+  --tag-bg-light:#dae2ec;           --tag-bg-navy:#20354d;           --tag-bg-deep:#1a2b3e;
+  --tag-text-light:#1d3352;         --tag-text-navy:#c5daf0;         --tag-text-deep:#c5daf0;
+  --tag-bg-accent-light:#fde0d5;    --tag-bg-accent-navy:#3d1e13;    --tag-bg-accent-deep:#3d1e13;
+  --tag-text-accent-light:#6e2714;  --tag-text-accent-navy:#f09878;  --tag-text-accent-deep:#f09878;
+  --focus-ring-strong-light:#1d3352; --focus-ring-strong-navy:#c5daf0; --focus-ring-strong-deep:#c5daf0;
+
   /* ── Short aliases used across this project's artifacts ─────────────── */
   --bg:            var(--color-bg);
   --surface:       var(--color-surface);
@@ -112,9 +126,9 @@
   --fg-2:          var(--color-text-secondary);
   --fg-3:          var(--color-text-muted);
 
-  /* Tag / badge tints */
-  --tag-bg:          #dae2ec;  --tag-text:        #1d3352;
-  --tag-bg-accent:   #fde0d5;  --tag-text-accent: #6e2714;  /* orange-12 on orange-3 — 8.54:1 */
+  /* Tag pairs. Use a background only with the text of the same pair. */
+  --tag-bg:          #dae2ec;  --tag-text:        #1d3352;  /* 9.75:1 */
+  --tag-bg-accent:   #fde0d5;  --tag-text-accent: #6e2714;  /* 8.56:1 */
 
   /* ── Typography ─────────────────────────────────────────────────────── */
   --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;  /* Conviction */
@@ -122,11 +136,7 @@
   --font-code:    'IBM Plex Mono',     ui-monospace, monospace; /* Precision */
 
   /* --font-scale multiplies every size below — see the Accessibility section.
-     Reset to 1 by default; data-font-size on <html> changes it, nothing else.
-     LOCAL DIVERGENCE from upstream brand.yaml: the readable band (body,
-     body-l, caption, overline, code, h5, h4, h3) was lifted one step for
-     legibility. Display/H1/H2 are unchanged, so the display hierarchy and
-     the 1280×720 slide layouts still hold. */
+     Reset to 1 by default; data-font-size on <html> changes it, nothing else. */
   --font-scale: 1;
   --type-display-size: calc(48px * var(--font-scale));  --type-display-weight: 800;  --type-display-lh: 1.1;
   --type-h1-size: calc(36px * var(--font-scale));       --type-h1-weight: 700;       --type-h1-lh: 1.15;
@@ -135,7 +145,7 @@
   --type-h4-size: calc(20px * var(--font-scale));       --type-h4-weight: 600;       --type-h4-lh: 1.3;
   --type-h5-size: calc(17px * var(--font-scale));       --type-h5-weight: 600;       --type-h5-lh: 1.35;
   --type-body-l-size: calc(18px * var(--font-scale));   --type-body-l-weight: 400;   --type-body-l-lh: 1.65;
-  --type-body-size:   calc(16px * var(--font-scale));   --type-body-lh:   1.6;
+  --type-body-size:   calc(16px * var(--font-scale));   --type-body-weight: 400;   --type-body-lh:   1.6;
   --type-caption-size: calc(13px * var(--font-scale));  --type-caption-weight: 400;  --type-caption-lh: 1.5;
   --type-overline-size: calc(12px * var(--font-scale)); --type-overline-weight: 600; --type-overline-lh: 1.3; --type-overline-tracking: 0.08em;
   --type-code-size:   calc(14px * var(--font-scale));   --type-code-weight: 400;     --type-code-lh:   1.6;
@@ -193,8 +203,9 @@
   --focus-ring-strong: var(--midnight-9);
   --focus-ring-strong-width: 2px;
   --focus-ring-strong-offset: 2px;
-  --color-tag-bg: var(--midnight-2);
-  --color-tag-fg: var(--color-text-secondary);
+  /* Older names of the neutral tag pair. */
+  --color-tag-bg: var(--tag-bg);
+  --color-tag-fg: var(--tag-text);
   /* ── Overlays, tints and fixed values ───────────────────────────────
         Named tokens, never literals repeated through component CSS. The
         --fixed-* values deliberately do NOT follow the theme: white on a
@@ -303,6 +314,7 @@
   /* ── Syntax roles — on light. Optional companion set: same ten roles,
         darkened for a light panel (~4.7:1+ on white). Nothing switches to
         these automatically — a component opts in by using the token. ──── */
+  --syntax-light-surface:    #f4f5f7;
   --syntax-plain-light:      #0f1c2e;
   --syntax-operator-light:   #54697f;
   --syntax-comment-light:    #5e7082;
@@ -349,18 +361,20 @@
   --terminal-light-dim-comment: #5c6f82;
   --terminal-light-status-bar-surface: #e6e8eb;
   --terminal-light-status-bar-text: #142438;
-  --terminal-light-inactive-tab-and-pane-label: #5c6f82;
+  --terminal-light-inactive-tab-and-pane-label: #4a5e74;
   --terminal-light-active-tab-fill: #e05232;
+  --terminal-light-active-tab-text: #0e1720;
   --terminal-light-active-pane-border: #e05232;
   --terminal-light-inactive-pane-border: #adb2ba;
 }
 
 /* ── Dark mode. Scales, semantics and surface aliases have a dark variant;
-      everything else is mode-independent. Step 9 is constant by design. ── */
+      everything else is mode-independent. Step 9 is constant by design.
+      Navy is the default dark appearance; "deep" below lowers it. ─────── */
 @media (prefers-color-scheme: dark) {
   :root {
-    --midnight-1:#0e1720; --midnight-2:#131e2b; --midnight-3:#1a2b3e;
-    --midnight-4:#20354d; --midnight-5:#263f5a; --midnight-6:#2e4b68;
+    --midnight-1:#132440; --midnight-2:#1a2b3e; --midnight-3:#20354d;
+    --midnight-4:#263f5a; --midnight-5:#2e4b68; --midnight-6:#2e4b68;
     --midnight-7:#3a5c7e; --midnight-8:#4d7098; --midnight-9:#1d3352;
     --midnight-10:#2b4d78;--midnight-11:#8aacc8;--midnight-12:#c5daf0;
     --orange-1:#1c110d; --orange-2:#271610; --orange-3:#3d1e13;
@@ -375,19 +389,19 @@
     --color-warning:#eda44a; --color-warning-bg:#3a2611; --color-warning-fg:#eda44a;
     --color-danger: #f08b80; --color-danger-bg: #3a1c19; --color-danger-fg: #f08b80;
     --color-info:   #8aacc8; --color-info-bg:   #1a2b3e; --color-info-fg:   #8aacc8;
-    --color-bg:#0e1720; --color-surface:#131e2b;
+    --color-bg:#132440; --color-surface:#1a2b3e;
     --color-text-primary:#c5daf0; --color-text-secondary:#97a8b8;
-    --color-text-muted:#97a8b8;   --color-border:#263f5a;
-    --surface-2: #1a2b3e;
-    --border-strong: #3a5c7e;
-    --tag-bg:#1a2b3e; --tag-text:#c5daf0;
+    --color-text-muted:#97a8b8;   --color-border:#2e4b68;
+    --surface-2: #20354d;
+    --border-strong: #4d7098;
+    --tag-bg:#20354d; --tag-text:#c5daf0;
     --tag-bg-accent:#3d1e13; --tag-text-accent:#f09878;
     --focus-ring-strong:var(--midnight-12);
     --shadow-1:0 1px 3px rgba(0,0,0,0.40);
     --shadow-2:0 4px 12px rgba(0,0,0,0.50);
     --shadow-3:0 8px 24px rgba(0,0,0,0.60);
-    --elevated-0:var(--midnight-1); --elevated-1:var(--midnight-3);
-    --elevated-2:var(--midnight-5); --elevated-3:var(--midnight-7);
+    --elevated-0:#132440; --elevated-1:#1a2b3e;
+    --elevated-2:#263f5a; --elevated-3:#2e4b68;
     --rim-1:inset 0 1px 0 rgba(255,255,255,0.05);
     --rim-2:inset 0 1px 0 rgba(255,255,255,0.09);
     --rim-3:inset 0 1px 0 rgba(255,255,255,0.14);
@@ -439,8 +453,8 @@ html[data-theme="light"] {
 }
 
 [data-theme="dark"] {
-  --midnight-1:#0e1720; --midnight-2:#131e2b; --midnight-3:#1a2b3e;
-  --midnight-4:#20354d; --midnight-5:#263f5a; --midnight-6:#2e4b68;
+  --midnight-1:#132440; --midnight-2:#1a2b3e; --midnight-3:#20354d;
+  --midnight-4:#263f5a; --midnight-5:#2e4b68; --midnight-6:#2e4b68;
   --midnight-7:#3a5c7e; --midnight-8:#4d7098; --midnight-9:#1d3352;
   --midnight-10:#2b4d78;--midnight-11:#8aacc8;--midnight-12:#c5daf0;
   --orange-1:#1c110d; --orange-2:#271610; --orange-3:#3d1e13;
@@ -455,19 +469,19 @@ html[data-theme="light"] {
   --color-warning:#eda44a; --color-warning-bg:#3a2611; --color-warning-fg:#eda44a;
   --color-danger: #f08b80; --color-danger-bg: #3a1c19; --color-danger-fg: #f08b80;
   --color-info:   #8aacc8; --color-info-bg:   #1a2b3e; --color-info-fg:   #8aacc8;
-  --color-bg:#0e1720; --color-surface:#131e2b;
+  --color-bg:#132440; --color-surface:#1a2b3e;
   --color-text-primary:#c5daf0; --color-text-secondary:#97a8b8;
-  --color-text-muted:#97a8b8;   --color-border:#263f5a;
-  --surface-2: #1a2b3e;
-  --border-strong: #3a5c7e;
-  --tag-bg:#1a2b3e; --tag-text:#c5daf0;
+  --color-text-muted:#97a8b8;   --color-border:#2e4b68;
+  --surface-2: #20354d;
+  --border-strong: #4d7098;
+  --tag-bg:#20354d; --tag-text:#c5daf0;
   --tag-bg-accent:#3d1e13; --tag-text-accent:#f09878;
   --focus-ring-strong:var(--midnight-12);
   --shadow-1:0 1px 3px rgba(0,0,0,0.40);
   --shadow-2:0 4px 12px rgba(0,0,0,0.50);
   --shadow-3:0 8px 24px rgba(0,0,0,0.60);
-  --elevated-0:var(--midnight-1); --elevated-1:var(--midnight-3);
-  --elevated-2:var(--midnight-5); --elevated-3:var(--midnight-7);
+  --elevated-0:#132440; --elevated-1:#1a2b3e;
+  --elevated-2:#263f5a; --elevated-3:#2e4b68;
   --rim-1:inset 0 1px 0 rgba(255,255,255,0.05);
   --rim-2:inset 0 1px 0 rgba(255,255,255,0.09);
   --rim-3:inset 0 1px 0 rgba(255,255,255,0.14);
@@ -479,6 +493,31 @@ html[data-theme="light"] {
   --hero-bg:var(--color-surface); --hero-fg:var(--color-text-primary);
   --hero-title:var(--midnight-12); --hero-eyebrow:var(--orange-11);
   --hero-body:var(--color-text-secondary);
+}
+
+/* ── Deep dark overrides exactly the low midnight ramp and the aliases that
+      come from it. Everything else is shared with navy. ──────────────── */
+[data-theme="dark"][data-surface="deep"] {
+  --midnight-1:#0e1720; --midnight-2:#131e2b; --midnight-3:#1a2b3e;
+  --midnight-4:#20354d; --midnight-5:#263f5a;
+  --color-bg:#0e1720; --color-surface:#131e2b; --color-border:#263f5a;
+  --surface-2: #1a2b3e;
+  --border-strong: #3a5c7e;
+  --tag-bg:#1a2b3e;
+  --elevated-0:#0e1720; --elevated-1:#131e2b;
+  --elevated-2:#20354d; --elevated-3:#2e4b68;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-surface="deep"]:not([data-theme="light"]) {
+    --midnight-1:#0e1720; --midnight-2:#131e2b; --midnight-3:#1a2b3e;
+    --midnight-4:#20354d; --midnight-5:#263f5a;
+    --color-bg:#0e1720; --color-surface:#131e2b; --color-border:#263f5a;
+    --surface-2: #1a2b3e;
+    --border-strong: #3a5c7e;
+    --tag-bg:#1a2b3e;
+    --elevated-0:#0e1720; --elevated-1:#131e2b;
+    --elevated-2:#20354d; --elevated-3:#2e4b68;
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────

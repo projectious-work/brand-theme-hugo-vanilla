@@ -29,3 +29,17 @@ Tabler icon name.
 ```
 
 Badges label compact metadata; use a button or ordinary link for an action.
+
+### Tag colours
+
+The brand defines a background and a text colour as one pair. Use a background
+only with the text of the same pair. The token follows the colour mode; add
+`-light`, `-navy` or `-deep` to its name to pin one appearance.
+
+| Pair | Tokens | Light | Dark navy | Dark deep |
+|---|---|---:|---:|---:|
+| Neutral | `--tag-bg`, `--tag-text` | 9.75:1 | 8.74:1 | 10.05:1 |
+| Accent | `--tag-bg-accent`, `--tag-text-accent` | 8.56:1 | 6.79:1 | 6.79:1 |
+
+All pairs exceed the 4.5:1 that WCAG 2.2 AA requires for text. The
+[kitchen sink](../examples/kitchen-sink.md) shows them side by side.

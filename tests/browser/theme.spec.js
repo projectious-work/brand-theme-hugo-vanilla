@@ -21,6 +21,13 @@ test("landing page matches the approved theme", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("main")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-site-hook", "ready");
+  // Lazy images below the fold would make the full-page image depend on timing.
+  await page.locator("main img").evaluateAll((images) => Promise.all(
+    images.map((image) => {
+      image.loading = "eager";
+      return image.decode();
+    }),
+  ));
   await expect(page).toHaveScreenshot("landing.png", {
     fullPage: true,
     animations: "disabled",
@@ -539,11 +546,12 @@ test("Examples use the showcase layouts without a Shortcodes section", async (
 
   await page.goto("docs/examples/");
   const cards = page.locator(".docs__main > .cards .card");
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(8);
   const paths = await cards.evaluateAll((links) => links.map((link) => (
     new URL(link.href).pathname
   )));
   expect(paths).toEqual([
+    "/brand-theme-hugo-vanilla/docs/examples/kitchen-sink/",
     "/brand-theme-hugo-vanilla/docs/examples/admin/",
     "/brand-theme-hugo-vanilla/docs/examples/dashboard/",
     "/brand-theme-hugo-vanilla/docs/examples/settings/",
@@ -997,3 +1005,117 @@ test("wide screens keep the drawer menu out of the page", async ({ page }, testI
     await expect(page.locator("[data-sidebar-toggle]")).toBeHidden();
   }
 });
+
+test("neutral tags use the brand pair in every colour mode", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  await page.goto("docs/features/buttons-badges/");
+  for (const [mode, surface, foreground, background] of [
+    ["light", "navy", "rgb(29, 51, 82)", "rgb(218, 226, 236)"],
+    ["navy", "navy", "rgb(197, 218, 240)", "rgb(32, 53, 77)"],
+    ["dark", "deep", "rgb(197, 218, 240)", "rgb(26, 43, 62)"],
+  ]) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    await expect(page.locator("html")).toHaveAttribute("data-surface", surface);
+    const badge = page.locator(".badge:not(.badge--accent)").first();
+    await expect(badge).toHaveCSS("color", foreground);
+    await expect(badge).toHaveCSS("background-color", background);
+  }
+});
+
+test("the default focus ring uses the brand ring", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  await page.goto("docs/getting-started/");
+  for (const [mode, color] of [
+    ["light", "rgb(29, 51, 82)"],
+    ["navy", "rgb(197, 218, 240)"],
+    ["dark", "rgb(197, 218, 240)"],
+  ]) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    const brand = page.locator(".header__brand");
+    await brand.focus();
+    await page.keyboard.press("Shift");
+    await expect(brand).toHaveCSS("outline", `2px solid ${color}`);
+    await expect(brand).toHaveCSS("outline-offset", "2px");
+  }
+});
+
+test("dark appearances work without JavaScript", async ({ browser }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  const context = await browser.newContext({
+    baseURL: testInfo.project.use.baseURL,
+    colorScheme: "dark",
+    javaScriptEnabled: false,
+  });
+  const page = await context.newPage();
+  await page.goto("docs/");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(19, 36, 64)");
+  await context.close();
+});
+
+test("images and recordings resolve in every language", async ({ page, request }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  for (const language of ["", "de/", "fr/"]) {
+    for (const path of ["", "docs/features/images/", "docs/features/terminal-recordings/"]) {
+      await page.goto(`${language}${path}`);
+      const sources = await page.evaluate(() => [
+        ...[...document.querySelectorAll("main img")].map((image) => image.src),
+        ...[...document.querySelectorAll("[data-cast-options]")].map((node) =>
+          new URL(JSON.parse(node.textContent).src, location.href).href),
+      ]);
+      for (const source of new Set(sources)) {
+        expect((await request.get(source)).status(), `${language}${path} ${source}`).toBe(200);
+      }
+    }
+  }
+});
+
+test("the command palette opens on a page with a recording", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  await page.goto("docs/features/terminal-recordings/");
+  await expect(page.locator(".cast .ap-player")).toBeVisible();
+  await expect(page.locator(".cast .ap-player"))
+    .toHaveCSS("background-color", "rgb(244, 245, 247)");
+  await page.keyboard.press("Control+k");
+  await expect(page.locator(".palette")).toHaveAttribute("data-open", "true");
+});
+
+for (const mode of ["light", "navy", "dark"]) {
+  test(`kitchen sink renders every component in ${mode} under the policy`, async ({ page }) => {
+    // pseudocode.js asks another host for a KaTeX style sheet that this page
+    // already has from the pinned package.
+    const violations = [];
+    page.on("console", (message) => {
+      if (message.type() === "error" && !message.text().includes("cdnjs.cloudflare.com")) {
+        violations.push(message.text());
+      }
+    });
+    page.on("pageerror", (error) => violations.push(error.message));
+    await page.addInitScript(() => document.addEventListener(
+      "securitypolicyviolation",
+      (event) => {
+        if (!event.blockedURI.includes("cdnjs.cloudflare.com")) {
+          console.error(`${event.violatedDirective} ${event.blockedURI}`);
+        }
+      },
+    ));
+    await page.goto("docs/examples/kitchen-sink/");
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
+    expect(await page.locator(".example-appearance").evaluateAll((nodes) =>
+      nodes.map((node) => getComputedStyle(node).backgroundColor)))
+      .toEqual(["rgb(248, 249, 251)", "rgb(19, 36, 64)", "rgb(14, 23, 32)"]);
+    for (const selector of [
+      ".btn", ".badge", ".callout", ".card", ".tabs", ".steps", "details",
+      ".filetree", ".chroma", ".terminal", ".ap-player", ".data-table", ".chart",
+      ".plot svg", ".mermaid svg", ".graphic svg", ".katex", ".molecule svg text",
+      ".jxgbox svg", ".ps-algorithm",
+    ]) {
+      await expect(page.locator(`.example-sink ${selector}`).first(), selector).toBeVisible();
+    }
+    // The timing diagram has four signals; an error message has none.
+    await expect(page.locator(".wavedrom svg g[id^='wavelane_draw']")).toHaveCount(4);
+    expect(await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    expect(violations).toEqual([]);
+  });
+}

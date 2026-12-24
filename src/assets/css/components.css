@@ -173,7 +173,6 @@ h2:hover .heading-anchor,h3:hover .heading-anchor,h4:hover .heading-anchor{opaci
 
 /* ── Wide tables scroll rather than overflow ────────────────────────── */
 .tablewrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius-md)}
-.tablewrap:focus-visible{outline:2px solid var(--midnight-9);outline-offset:2px}
 .tablewrap table{margin:0}
 .data-table__controls{display:flex;align-items:end;flex-wrap:wrap;gap:var(--space-3);margin:20px 0 10px;padding:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--elevated-0)}
 .data-table__controls label,.data-table__filter{display:grid;gap:4px;margin:0;color:var(--color-text-secondary);font-size:calc(12px * var(--font-scale));font-weight:600}
@@ -359,7 +358,7 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .code *::selection{backgro
 .filetree details>summary::-webkit-details-marker{display:none}
 .term{border-bottom:1px dashed var(--color-text-secondary);cursor:help}
 .token-swatch{display:inline-block;width:28px;height:16px;border:1px solid var(--color-border);border-radius:var(--radius-sm)}
-.badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-code);font-size:calc(11px * var(--font-scale));font-weight:500;padding:2px 8px;border-radius:var(--radius-sm);background:var(--color-tag-bg);color:var(--color-tag-fg);border:0}
+.badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-code);font-size:calc(11px * var(--font-scale));font-weight:500;padding:2px 8px;border-radius:var(--radius-sm);background:var(--tag-bg);color:var(--tag-text);border:0}
 .badge--accent{background:var(--tag-bg-accent);color:var(--tag-text-accent)}
 .changelog__badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .btn{min-height:var(--touch-target);display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-weight:500;font-size:var(--type-caption-size);padding:8px 18px;border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer}
@@ -652,17 +651,15 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .notebook pre:not(.mermaid
 
 /* The base focus ring is ~1.2:1 by design upstream, so that adopting the token
    sheet changes nothing visually. A documentation theme cannot rely on the
-   reader opting in, so the conforming ring is the default here: 2px solid
-   midnight-9, 8.59:1, with an offset that keeps it clear of the control. */
+   reader opting in, so the brand's strong ring is the default here. It measures
+   12.10:1 on the light page, 10.83:1 on navy and 12.62:1 on deep. */
 :focus-visible {
-  outline: 2px solid var(--midnight-9);
-  outline-offset: 2px;
+  outline: var(--focus-ring-strong-width) solid var(--focus-ring-strong);
+  outline-offset: var(--focus-ring-strong-offset);
   box-shadow: none;
 }
-[data-theme="dark"] :focus-visible { outline-color: var(--midnight-dark-11); }
 .skip-link:focus-visible { outline-offset: 0; }
-/* The strong ring takes its colour, width and offset from the brand tokens.
-   The two search fields draw their own quiet halo, so they are named here. */
+/* The two search fields draw their own quiet halo, so the setting names them. */
 html[data-focus="strong"] :focus-visible,
 html[data-focus="strong"] .searchbox input:focus-visible,
 html[data-focus="strong"] .sidebar__filter input:focus-visible {
@@ -695,42 +692,6 @@ html[data-focus="strong"] .sidebar__filter input:focus-visible {
 [dir="rtl"] .sidebar summary svg { transform: rotate(180deg); }
 [dir="rtl"] .sidebar details[open] > summary svg { transform: rotate(90deg); }
 
-/* ── Optional navy dark surface ──────────────────────────────────────────
-   The default dark mode paints page and cards on the terminal surface
-   (#0e1720), which reads near-black. This variant moves them up the midnight
-   scale — page --color-primary-dark, cards midnight-dark-3, borders
-   midnight-dark-5/6 — while code panels stay on the terminal surface, so a
-   listing still sits deeper than the page around it. No new colours: every
-   value is a step already in brand-tokens.css.
-   Opt in with params.darkSurface = "navy" (sets data-surface on <html>). */
-[data-theme="dark"][data-surface="navy"] {
-  --color-bg: #132440;
-  --color-surface: #1a2b3e;
-  --surface-2: #20354d;
-  --color-border: #2e4b68;
-  --border-strong: #4d7098;
-  --midnight-1: #132440;
-  --midnight-2: #1a2b3e;
-  --midnight-3: #20354d;
-  --midnight-4: #263f5a;
-  --midnight-5: #2e4b68;
-  --tag-bg: #20354d;
-}
-@media (prefers-color-scheme: dark) {
-  html[data-surface="navy"]:not([data-theme="light"]) {
-    --color-bg: #132440;
-    --color-surface: #1a2b3e;
-    --surface-2: #20354d;
-    --color-border: #2e4b68;
-    --border-strong: #4d7098;
-    --midnight-1: #132440;
-    --midnight-2: #1a2b3e;
-    --midnight-3: #20354d;
-    --midnight-4: #263f5a;
-    --midnight-5: #2e4b68;
-    --tag-bg: #20354d;
-  }
-}
 /* Domain graphics share one responsive, print-friendly presentation contract. */
 .graphic__media--inline,
 .domain-graphic__viewport {
@@ -740,7 +701,7 @@ html[data-focus="strong"] .sidebar__filter input:focus-visible {
 }
 
 .graphic__media--inline > svg,
-.wavedrom > svg,
+.wavedrom svg,
 .molecule > svg {
   display: block;
   width: 100%;
@@ -749,12 +710,43 @@ html[data-focus="strong"] .sidebar__filter input:focus-visible {
 }
 
 .domain-graphic .jxgbox {
+  max-width: 46rem;
+  margin-inline: auto;
   min-height: 28rem;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
 }
 
+/* These runtimes write black into the page; the text must follow the mode. */
+.jxgbox .JXGtext {
+  color: var(--color-text-primary) !important;
+  fill: var(--color-text-primary) !important;
+}
+
+.algorithm .ps-root .ps-algorithm,
+.algorithm .ps-root .ps-algorithm.with-caption > .ps-line:first-child {
+  border-color: currentColor;
+}
+
 .algorithm .domain-graphic__source {
   overflow-x: auto;
   color: var(--color-text-primary);
+}
+
+/* Recordings use the brand terminal palettes; assets/js/asciinema.js picks one. */
+.ap-player.asciinema-player-theme-projectious{
+  --term-color-background:var(--terminal-background);
+  --term-color-foreground:var(--terminal-foreground);
+  --term-color-0:var(--terminal-ansi-0); --term-color-1:var(--terminal-ansi-1); --term-color-2:var(--terminal-ansi-2); --term-color-3:var(--terminal-ansi-3);
+  --term-color-4:var(--terminal-ansi-4); --term-color-5:var(--terminal-ansi-5); --term-color-6:var(--terminal-ansi-6); --term-color-7:var(--terminal-ansi-7);
+  --term-color-8:var(--terminal-ansi-8); --term-color-9:var(--terminal-ansi-9); --term-color-10:var(--terminal-ansi-10); --term-color-11:var(--terminal-ansi-11);
+  --term-color-12:var(--terminal-ansi-12); --term-color-13:var(--terminal-ansi-13); --term-color-14:var(--terminal-ansi-14); --term-color-15:var(--terminal-ansi-15);
+}
+.ap-player.asciinema-player-theme-projectious-light{
+  --term-color-background:var(--terminal-light-background);
+  --term-color-foreground:var(--terminal-light-foreground);
+  --term-color-0:var(--terminal-light-ansi-0); --term-color-1:var(--terminal-light-ansi-1); --term-color-2:var(--terminal-light-ansi-2); --term-color-3:var(--terminal-light-ansi-3);
+  --term-color-4:var(--terminal-light-ansi-4); --term-color-5:var(--terminal-light-ansi-5); --term-color-6:var(--terminal-light-ansi-6); --term-color-7:var(--terminal-light-ansi-7);
+  --term-color-8:var(--terminal-light-ansi-8); --term-color-9:var(--terminal-light-ansi-9); --term-color-10:var(--terminal-light-ansi-10); --term-color-11:var(--terminal-light-ansi-11);
+  --term-color-12:var(--terminal-light-ansi-12); --term-color-13:var(--terminal-light-ansi-13); --term-color-14:var(--terminal-light-ansi-14); --term-color-15:var(--terminal-light-ansi-15);
 }

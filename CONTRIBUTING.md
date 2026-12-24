@@ -45,8 +45,48 @@ The repository follows *GitHub Flow* with *Conventional Commits*, as defined in
 the generated `gh-pages` branch. Existing user changes in a working tree must be
 preserved.
 
-A feature that needs a contract starts with a specification in `spec/<slug>/v1/`,
+A feature that needs a contract starts with a specification in `docs/specs/<slug>/v1/`,
 as `.standards/specification-layout-and-lifecycle.md` describes. A fix does not.
+
+## Verification
+
+`./scripts/verify.sh` is the only gate. It runs these checks:
+
+| Check | Tool | Alone |
+|---|---|---|
+| Company standards and `standards.toml` | `standards.py` | `python3 .standards/standards.py check` |
+| Tokens against the brand export | `check-brand-tokens.mjs` | `node scripts/check-brand-tokens.mjs` |
+| JavaScript lint and static security analysis | ESLint | `npx eslint .` |
+| Shell format and lint | shfmt, ShellCheck | see `scripts/verify.sh` |
+| Secrets, vulnerabilities, licences | detect-secrets, npm audit, pip-audit | `./scripts/security-scan.sh` |
+| Builds, version archives, output contract | Hugo, ripgrep | `./scripts/build.sh` |
+| Behaviour, accessibility and visual baselines | Playwright | `npm run test:browser` |
+
+The browser tests load the pinned runtimes from jsDelivr, so they need the network.
+
+### Security test plan
+
+A vulnerability of severity high or above blocks a release.
+
+| Class | Method | Tool | Gate |
+|---|---|---|---|
+| Output encoding, cross-site scripting | Rules against code built from strings; Hugo escapes templates; a Content Security Policy without inline scripts | ESLint, Playwright | every pull request |
+| Headers | Policy in a `meta` element, because GitHub Pages sets no headers | Playwright | every pull request |
+| Secrets | Scan of all tracked files | detect-secrets | every pull request |
+| Dependencies and licences | Advisory and licence scan | npm audit, pip-audit, `check-licences.mjs` | every pull request |
+
+These classes do not apply:
+
+- Request forgery, authorization, tokens, request limits and error exposure of a
+  service: the theme has no server. `CONTRACT-feedback.md` names the duties of a
+  service that receives feedback.
+- Cross-site request forgery and open redirects: the site is static and has no
+  session.
+- Injection into commands and queries, and parsers of untrusted input: the scripts
+  read only files of this repository.
+- Cryptography: none is used, apart from integrity hashes.
+- Containers: `.devcontainer/` is a development environment and is not published.
+- Agent tool abuse: the theme exposes no tools.
 
 ## Visual changes
 
@@ -82,7 +122,7 @@ has two steps:
    ./scripts/release.sh vX.Y.Z
    ```
 
-The script verifies deterministic output and browser baselines, packages the theme,
-tags the squash commit with an annotated tag, publishes the GitHub release and
-deploys that tagged commit to GitHub Pages. `--allow-untagged` is not part of the
-normal release process.
+The script verifies deterministic output and browser baselines, packages the theme
+with its software bill of materials, tags the squash commit with an annotated tag,
+publishes the GitHub release and deploys that tagged commit to GitHub Pages.
+`--allow-untagged` is not part of the normal release process.

@@ -49,10 +49,10 @@ fi
 while IFS= read -r version; do
   [[ -z "$version" || "$version" == \#* ]] && continue
   "$ROOT_DIR/scripts/archive-docs-version.sh" "$version" "$BUILD_DIR/$version"
-done < "$ROOT_DIR/scripts/docs-archives.txt"
+done <"$ROOT_DIR/scripts/docs-archives.txt"
 
-ARTIFACT_SHA="$(find "$BUILD_DIR" -type f -print0 \
-  | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+ARTIFACT_SHA="$(find "$BUILD_DIR" -type f -print0 |
+  sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
 
 mkdir -p "$(dirname "$WORKTREE_DIR")"
 git fetch "$REMOTE" "$BRANCH"

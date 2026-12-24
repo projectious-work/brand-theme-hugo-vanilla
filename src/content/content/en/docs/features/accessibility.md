@@ -35,6 +35,10 @@ used, because it already marks the active state. Browsers normally hide
 `:focus-visible` for pointer clicks, so clicking a control is not a reliable
 demonstration. The preference persists in local storage for this site origin.
 
+The ring has the same colour without the preference. Its contrast against the
+page is 12.10:1 in light mode, 10.83:1 on navy and 12.62:1 on deep. A pinned
+name, for example `--focus-ring-strong-navy`, gives the colour of one appearance.
+
 ## Author responsibilities
 
 Supply meaningful image alternatives, use headings in order, label icon-only
