@@ -8,6 +8,9 @@ All notable changes to this project are documented in this file.
 
 - Removed processkit from the repository. Its records are archived in
   `archive/processkit/`. The theme itself is unaffected ([#78]).
+- Adopted the projectious.work company standards v2.3.0: *GitHub Flow* branches,
+  the specification layout and declared application profiles ([#76], [#77],
+  [#78]).
 
 ### Fixed
 
@@ -350,6 +353,8 @@ All notable changes to this project are documented in this file.
 [#70]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/70
 [#72]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/72
 [#73]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/73
+[#76]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/76
+[#77]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/77
 [#78]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/78
 [#79]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/79
 [#80]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/80
