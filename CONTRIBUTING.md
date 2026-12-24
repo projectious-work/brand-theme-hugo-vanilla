@@ -25,16 +25,28 @@ The example site is available at
 
 ## Branch and pull-request workflow
 
-1. Synchronize `main` and create a short-lived branch.
-2. Make focused changes using Conventional Commits.
-3. Add or update tests and documentation in the same branch.
-4. Run `./scripts/verify.sh` and relevant security checks.
-5. Open a pull request linked to its issue.
-6. Address review feedback and squash-merge after approval.
+The repository follows *GitHub Flow* with *Conventional Commits*, as defined in
+[`.standards/git-branching-and-releases.md`](.standards/git-branching-and-releases.md).
+
+1. Synchronize `main` and create a short-lived branch named
+   `<prefix>/[<issue>-]<slug>`, at most 40 characters after the prefix:
+   - `feat/` for a feature;
+   - `fix/` for a bug fix;
+   - `chore/` for refactoring, documentation, tests, build and dependencies;
+   - `spec/` for a specification.
+2. Make focused changes. Add or update tests and documentation in the same branch.
+3. Run `./scripts/verify.sh` and put the result in the pull request.
+4. Open a pull request linked to its issue. Its title becomes the squash commit,
+   so it is a Conventional Commit of at most 72 characters whose type matches the
+   branch prefix.
+5. After the owner approves, squash-merge and delete the branch.
 
 `main` is protected. Do not push directly, bypass hooks, use `--no-verify`, or edit
 the generated `gh-pages` branch. Existing user changes in a working tree must be
 preserved.
+
+A feature that needs a contract starts with a specification in `spec/<slug>/v1/`,
+as `.standards/specification-layout-and-lifecycle.md` describes. A fix does not.
 
 ## Visual changes
 
@@ -58,14 +70,19 @@ Hard-wrap prose at 80 columns, except tables, URLs and code blocks.
 
 ## Local release chain
 
-This repository intentionally has no GitHub Actions or workflow files. After the
-release pull request is merged, run from a clean, synchronized `main`:
+This repository intentionally has no GitHub Actions or workflow files. A release
+has two steps:
 
-```sh
-./scripts/release.sh vX.Y.Z
-```
+1. Create `release/vX.Y.Z` from `main`. It holds one commit,
+   `chore(release): vX.Y.Z`, with the changelog, version metadata and release
+   pages. Squash-merge it after the owner approves.
+2. From a clean, synchronized `main`, run:
+
+   ```sh
+   ./scripts/release.sh vX.Y.Z
+   ```
 
 The script verifies deterministic output and browser baselines, packages the theme,
-creates and pushes an annotated tag, publishes the GitHub release and deploys that
-tagged commit to GitHub Pages. `--allow-untagged` is not part of the normal release
-process.
+tags the squash commit with an annotated tag, publishes the GitHub release and
+deploys that tagged commit to GitHub Pages. `--allow-untagged` is not part of the
+normal release process.
