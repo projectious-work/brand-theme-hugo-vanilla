@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Removed processkit from the repository. Its records are archived in
+  `archive/processkit/`. The theme itself is unaffected ([#78]).
+
 ### Fixed
 
 - Made every `menus.main` entry reachable below 1024px: all pages with a main
@@ -345,6 +350,7 @@ All notable changes to this project are documented in this file.
 [#70]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/70
 [#72]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/72
 [#73]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/73
+[#78]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/78
 [#79]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/79
 [#80]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/80
 [v0.3.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.2.4...v0.3.0

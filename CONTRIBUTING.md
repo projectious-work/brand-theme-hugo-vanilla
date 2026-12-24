@@ -29,7 +29,7 @@ The example site is available at
 2. Make focused changes using Conventional Commits.
 3. Add or update tests and documentation in the same branch.
 4. Run `./scripts/verify.sh` and relevant security checks.
-5. Open a pull request linked to its WorkItem or issue.
+5. Open a pull request linked to its issue.
 6. Address review feedback and squash-merge after approval.
 
 `main` is protected. Do not push directly, bypass hooks, use `--no-verify`, or edit
