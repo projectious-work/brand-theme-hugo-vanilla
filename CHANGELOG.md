@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Made every `menus.main` entry reachable below 1024px: all pages with a main
+  menu now show the menu button, and the drawer lists the main menu first, on
+  pages with and without a sidebar ([#79]).
+- Kept every header control on screen down to 320px: labels become icons and the
+  repository link moves into the drawer ([#79]).
+- Opened the drawer below the header while an announcement is visible, so it no
+  longer covers the button that closes it ([#79]).
+- Drew the strong focus ring as the brand defines it: a 2px `midnight-9`
+  (light) or `midnight-12` (dark) outline at 2px offset instead of a 3px accent
+  outline ([#80]).
+- Raised the light accent tag from 4.10:1 to 8.54:1 by moving its text to
+  `orange-12`, matching the brand
+  ([brand#15](https://github.com/projectious-work/brand/issues/15)).
+
 ## [v0.4.0] — 2026-08-26
 
 ### Added
@@ -327,4 +345,6 @@ All notable changes to this project are documented in this file.
 [#70]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/70
 [#72]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/72
 [#73]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/73
+[#79]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/79
+[#80]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/80
 [v0.3.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.2.4...v0.3.0

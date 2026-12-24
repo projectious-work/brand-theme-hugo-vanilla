@@ -1,0 +1,11 @@
+{{- /* The main menu inside the mobile drawer. CSS shows it only below 1024px,
+       where the header navigation is hidden. The repository link joins it below
+       640px, where the header has no room for it. */ -}}
+{{ if or site.Menus.main site.Params.github }}
+<nav class="drawer__main" aria-label="{{ i18n "mainNav" }}">
+  {{ partial "menu-links.html" . }}
+  {{ with site.Params.github }}
+  <a class="drawer__github" href="{{ . }}">{{ partial "icon.html" (dict "name" "brand-github" "class" "ico--sm") }}GitHub</a>
+  {{ end }}
+</nav>
+{{ end }}

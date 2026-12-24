@@ -48,13 +48,28 @@
     });
   });
 
-  /* ── Mobile sidebar ──────────────────────────────────────────────── */
+  /* ── Mobile drawer: the docs sidebar, or the main menu without one ── */
   var burger = d.querySelector('[data-sidebar-toggle]'), sidebar = d.querySelector('.sidebar');
-  if (burger && sidebar) burger.addEventListener('click', function () {
-    var open = sidebar.dataset.open === 'true';
-    sidebar.dataset.open = open ? 'false' : 'true';
-    burger.setAttribute('aria-expanded', open ? 'false' : 'true');
-  });
+  var drawer = sidebar || d.querySelector('.navdrawer');
+  if (burger && drawer) {
+    var header = d.querySelector('.header');
+    var setDrawer = function (open) {
+      /* Start below the header even while an announcement pushes it down. */
+      if (open && header) {
+        drawer.style.setProperty('--drawer-top', header.getBoundingClientRect().bottom + 'px');
+      }
+      drawer.dataset.open = String(open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    burger.addEventListener('click', function () {
+      setDrawer(drawer.dataset.open !== 'true');
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || drawer.dataset.open !== 'true') return;
+      setDrawer(false);
+      burger.focus();
+    });
+  }
 
   /* ── Persistent sidebar groups ──────────────────────────────────── */
   if (sidebar) {
@@ -179,7 +194,8 @@
   var filter = d.querySelector('[data-sidebar-filter]');
   if (filter) {
     var sb = d.querySelector('.sidebar');
-    const sidebarLinks = Array.prototype.slice.call(sb.querySelectorAll('a'));
+    const sidebarLinks = Array.prototype.slice.call(sb.querySelectorAll('a'))
+      .filter(function (a) { return !a.closest('.drawer__main'); });
     var groups = Array.prototype.slice.call(sb.querySelectorAll('details'));
     var empty = sb.querySelector('[data-sidebar-empty]');
     /* Filtering force-opens groups to reveal matches. The reader's own open/closed
@@ -207,6 +223,7 @@
     });
     filter.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && filter.value) {
+        e.preventDefault(); /* Clear the filter first; keep the drawer open. */
         filter.value = '';
         filter.dispatchEvent(new Event('input'));
       }

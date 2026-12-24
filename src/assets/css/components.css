@@ -61,6 +61,13 @@ code, kbd, pre, samp { font-family: var(--font-code); }
 .iconbtn:hover{border-color:var(--midnight-7)}
 .header__burger{display:none}
 
+/* Main menu inside the mobile drawer. Hidden while the header shows it. */
+.navdrawer{display:none}
+.drawer__main{display:none}
+.drawer__main a[href]{display:flex;align-items:center;gap:8px;min-height:var(--touch-target);padding:6px 10px;border-radius:var(--radius-md);font-size:calc(15px * var(--font-scale));color:var(--color-text-primary)}
+.drawer__main a[href]:hover{background:var(--midnight-2)}
+.drawer__main a[href][aria-current="true"]{background:var(--midnight-3);font-weight:600}
+
 /* ── Search ─────────────────────────────────────────────────────────── */
 .searchbox{flex:0 1 300px;position:relative;display:flex;align-items:center}
 .searchbox .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--color-text-secondary);pointer-events:none}
@@ -487,8 +494,11 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .cast{background:var(--ter
 @media (max-width:1279px){ .docs{grid-template-columns:var(--sidebar-w) minmax(0,1fr)} .toc{display:none} }
 @media (max-width:1023px){
   .docs{grid-template-columns:minmax(0,1fr)}
-  .sidebar{display:none;position:fixed;inset:var(--header-h) auto 0 0;width:min(320px,86vw);background:var(--color-surface);z-index:45;max-height:none;height:calc(100vh - var(--header-h))}
-  .sidebar[data-open="true"]{display:block}
+  .sidebar,.navdrawer{display:none;position:fixed;inset:var(--drawer-top,var(--header-h)) auto 0 0;width:min(320px,86vw);background:var(--color-surface);z-index:45;max-height:none;height:auto;align-self:auto}
+  .navdrawer{padding:16px 12px 64px;overflow-y:auto;border-right:1px solid var(--color-border)}
+  .sidebar[data-open="true"],.navdrawer[data-open="true"]{display:block}
+  .drawer__main{display:block}
+  .sidebar .drawer__main{margin:-8px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--color-border)}
   .header__burger{display:inline-flex}
   .docs__main{padding:24px 20px 64px}
   .header__nav{display:none}
@@ -496,7 +506,14 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .cast{background:var(--ter
   .hero h1{font-size:calc(40px * var(--font-scale))}
 }
 @media (max-width:639px){
-  .searchbox{max-width:none} .searchbox kbd{display:none} .cards{grid-template-columns:1fr}
+  /* Every header control stays on screen at 320px: labels become icons, and
+     the repository link moves into the drawer. */
+  .header{gap:6px;padding-inline:16px}
+  .header__brand{flex:none}
+  .header__tools{gap:4px}
+  .header__tools .chipbtn>span:not(.ico){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .header__burger ~ .header__tools .header__github{display:none}
+  .searchbox{max-width:none;min-width:0} .searchbox kbd{display:none} .cards{grid-template-columns:1fr}
   .postlist__item--cover{grid-template-columns:minmax(0,1fr)}
   .announce{padding:9px 16px;font-size:calc(13px * var(--font-scale))}
   .lightbox{padding:16px}
@@ -504,10 +521,17 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .cast{background:var(--ter
 @media (max-width:30rem){
   .header__brand>span{display:none}
 }
+@media (max-width:359px){
+  .header{padding-inline:12px}
+  .header .target{min-width:36px}
+}
+@media (min-width:640px){
+  .drawer__main .drawer__github{display:none}
+}
 
 /* ── Print: whole documentation section ─────────────────────────────── */
 @media print{
-  .header,.sidebar,.toc,.toc-mobile,.pagefoot,.footer,.skip-link,.code__copy,.pagination,.announce,.totop,.lightbox,.palette,.pagetools,.filters{display:none!important}
+  .header,.sidebar,.navdrawer,.toc,.toc-mobile,.pagefoot,.footer,.skip-link,.code__copy,.pagination,.announce,.totop,.lightbox,.palette,.pagetools,.filters{display:none!important}
   .imgswap__dark{display:none!important}
   .tablewrap{overflow:visible}
   body{background:var(--fixed-print-page)}
@@ -637,26 +661,20 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .notebook pre:not(.mermaid
 }
 [data-theme="dark"] :focus-visible { outline-color: var(--midnight-dark-11); }
 .skip-link:focus-visible { outline-offset: 0; }
-html[data-focus="strong"] :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 1px var(--color-surface);
-}
+/* The strong ring takes its colour, width and offset from the brand tokens.
+   The two search fields draw their own quiet halo, so they are named here. */
+html[data-focus="strong"] :focus-visible,
 html[data-focus="strong"] .searchbox input:focus-visible,
 html[data-focus="strong"] .sidebar__filter input:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 1px var(--color-surface);
-}
-html[data-focus="strong"][data-theme="dark"] :focus-visible,
-html[data-focus="strong"] [data-theme="dark"] :focus-visible {
-  outline-color: var(--orange-9);
+  outline: var(--focus-ring-strong-width) solid var(--focus-ring-strong);
+  outline-offset: var(--focus-ring-strong-offset);
+  box-shadow: none;
 }
 
 /* ── Right-to-left ──────────────────────────────────────────────────────
    Logical properties handle most of the flip; these are the rules that name a
    physical side because the design does (the sidebar rail, the accent edge). */
-[dir="rtl"] .sidebar { border-right: 0; border-left: 1px solid var(--color-border); }
+[dir="rtl"] .sidebar, [dir="rtl"] .navdrawer { border-right: 0; border-left: 1px solid var(--color-border); }
 [dir="rtl"] .sidebar a { border-left: 0; border-right: 2px solid transparent; }
 [dir="rtl"] .sidebar a[aria-current="page"] { border-right-color: var(--color-accent); padding-left: 10px; padding-right: 8px; }
 [dir="rtl"] .sidebar details > div { border-left: 0; border-right: 1px solid var(--color-border); margin-left: 0; margin-right: 14px; padding-left: 0; padding-right: 12px; }

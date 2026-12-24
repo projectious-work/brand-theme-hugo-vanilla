@@ -11,6 +11,14 @@ et `url` pour une destination externe. `params.github` ajoute l'icône GitHub.
 Pour un autre service, ajoutez un SVG dans `assets/icons/` et un lien `.iconbtn`
 avec un `aria-label` dans `partials/header.html`.
 
+## Navigation sur petit écran
+
+Sous 1024px, un bouton de menu remplace les liens principaux. Sur chaque page, il
+ouvre un panneau qui affiche d'abord les entrées de `menus.main`, puis la barre
+latérale sur les pages de documentation. `Esc` le ferme. Si votre site remplace
+`partials/sidebar.html`, incluez-y `drawer-menu.html` ; s'il remplace
+`_default/baseof.html`, incluez `nav-drawer.html` après l'en-tête.
+
 ## Groupes de la barre latérale
 
 Lors de la première visite, tous les groupes sont fermés. Sous `[params]`,

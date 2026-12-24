@@ -1,0 +1,7 @@
+{{- /* Mobile drawer for pages without a docs sidebar. Docs pages list the main
+       menu at the top of the sidebar instead; see drawer-menu.html. */ -}}
+{{ if and site.Menus.main (not (partial "has-sidebar.html" .)) }}
+<div class="navdrawer" data-open="false">
+  {{ partial "drawer-menu.html" . }}
+</div>
+{{ end }}

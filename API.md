@@ -33,7 +33,7 @@ and will not be renamed without a major.
 | `--terminal-surface`, `--terminal-border`, `--terminal-light-surface` | Terminal output tokens |
 | `--color-tag-{bg,fg}` | Neutral tag/badge pair |
 | `--elevated-1..3` | Elevation surfaces paired with `--shadow-1..3` |
-| `--focus-ring-strong` | Strong focus-ring colour |
+| `--focus-ring-strong`, `--focus-ring-strong-width`, `--focus-ring-strong-offset` | Strong focus ring: colour, width and offset |
 | `--hero-title-size`, `--hero-lede-size`, `--hero-pad-block` | Landing hero roles |
 | `--syntax-<role>`, `--syntax-<role>-light` | Ten syntax roles, both modes |
 | `--rail-max`, `--rail-gutter`, `--rail-inset` | Shared header, sidebar and content rail |
@@ -56,7 +56,8 @@ Declared in `assets/css/theme-layer.css` and stable:
 
 - **Partials**: `icon.html`, `url.html`, `cdn-url.html`, `script.html`,
   `child-cards.html`, `taglist.html`, `breadcrumbs.html`, `toc.html`,
-  `page-tools.html`, `menu-url.html`, `is-listed.html`. Argument shapes are
+  `page-tools.html`, `menu-url.html`, `menu-links.html`, `drawer-menu.html`,
+  `nav-drawer.html`, `is-listed.html`. Argument shapes are
   documented in each file's header comment.
 - **Asset append hooks**: `hooks/styles-end.html` and
   `hooks/scripts-end.html`. Both are empty by default, receive the current page
