@@ -2,14 +2,6 @@
 cli_version = "0.34.7"
 synced_at = "2026-08-20T18:10:33.616492+00:00"
 
-[processkit]
-source = "https://github.com/projectious-work/processkit.git"
-version = "v0.28.8"
-src_path = "src"
-release_asset_sha256 = "3f09f503c25143c2d9ad98c9cc80cfb8ba98b2548eae4ce162d150e88b62acb9"
-installed_at = "2026-08-20T18:10:33.616492+00:00"
-processkit_install_hash = "v2:023ad3abc7a4ee98c7c372f9d444519405840a3cff551024c2cf2bd4141288d0"
-
 [addons]
 resolved_at = "2026-08-09T18:18:19Z"
 
