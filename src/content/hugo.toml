@@ -106,7 +106,7 @@ enableGitInfo = true
     default = "https://github.com/projectious-work/brand-theme-hugo-vanilla/edit/main/src/content/content/en/"
     de = "https://github.com/projectious-work/brand-theme-hugo-vanilla/edit/main/src/content/content/de/"
     fr = "https://github.com/projectious-work/brand-theme-hugo-vanilla/edit/main/src/content/content/fr/"
-  version = "v0.4.0"
+  version = "v0.4.1"
   darkSurface = "navy"   # navy dark mode; remove for the default terminal-surface dark
   codeTheme = "adaptive" # default; use "dark" for intentionally always-dark panels
   sidebarOpenDepth = 0   # collapsed initially; readers' choices then persist
@@ -120,9 +120,9 @@ enableGitInfo = true
   # math = true               # loads KaTeX on every page
 
   [params.announcement]
-    id = "v040"
-    text = "v0.4.0 is out — data-driven components and integrated graphics."
-    href = "/changelog/release-v0-4-0/"
+    id = "v041"
+    text = "v0.4.1 is out — the main menu on phones and the brand focus ring."
+    href = "/changelog/release-v0-4-1/"
     label = "Read the notes"
 
   # Third-party runtime assets come from exact pinned CDN versions — see
@@ -134,9 +134,12 @@ enableGitInfo = true
     tailwind = true
 
   [[params.versions]]
-    label = "v0.4.0"
+    label = "v0.4.1"
     url = "/"
     note = "latest"
+  [[params.versions]]
+    label = "v0.4.0"
+    url = "v0.4.0/"
   [[params.versions]]
     label = "v0.3.6"
     url = "v0.3.6/"
