@@ -12,9 +12,15 @@ trap 'rm -rf "$VERIFY_DIR"' EXIT
 cd "$ROOT_DIR"
 python3 .standards/standards.py check
 node scripts/check-brand-tokens.mjs
-node_modules/.bin/eslint .
-uvx -q --from shfmt-py==3.12.0.2 shfmt -i 2 -ci -d scripts/*.sh
-uvx -q --from shellcheck-py==0.11.0.1 shellcheck scripts/*.sh
+node scripts/lint.mjs
+# Python tools resolve only packages that are at least 7 days old (SSC-031).
+UV_EXCLUDE_NEWER="$(python3 -c 'from datetime import datetime, timedelta, timezone
+print((datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT00:00:00Z"))')"
+export UV_EXCLUDE_NEWER
+SHELL_SCRIPTS=(scripts/*.sh)
+uvx -q --from shfmt-py==3.12.0.2 shfmt -i 2 -ci -d "${SHELL_SCRIPTS[@]}"
+uvx -q --from shellcheck-py==0.11.0.1 shellcheck "${SHELL_SCRIPTS[@]}"
+echo "${#SHELL_SCRIPTS[@]} shell scripts checked"
 ./scripts/security-scan.sh
 
 if [[ -d "$ROOT_DIR/.github/workflows" ]] &&
@@ -47,6 +53,12 @@ if rg -n 'static/vendor|scripts/vendor\.sh|@latest|mermaid@11/dist' \
 fi
 "$ROOT_DIR/scripts/build.sh" "$VERIFY_DIR/build-a"
 "$ROOT_DIR/scripts/build.sh" "$VERIFY_DIR/build-b"
+PAGES="$(find "$VERIFY_DIR/build-a" -name '*.html' | wc -l)"
+[[ "$PAGES" -gt 0 ]] || {
+  echo "error: the build has no pages" >&2
+  exit 1
+}
+echo "$((PAGES)) pages built"
 "$ROOT_DIR/scripts/archive-docs-version.sh" v0.4.1 "$VERIFY_DIR/archive-v0.4.1"
 "$ROOT_DIR/scripts/archive-docs-version.sh" v0.4.0 "$VERIFY_DIR/archive-v0.4.0"
 "$ROOT_DIR/scripts/archive-docs-version.sh" v0.3.6 "$VERIFY_DIR/archive-v0.3.6"
