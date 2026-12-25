@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- The licence files of Source Sans 3 and IBM Plex Mono carry the copyright notices
+  of Adobe and IBM with their reserved font names. The first one named Google.
+
 ## [v0.5.0] — 2026-12-25
 
 ### Added
