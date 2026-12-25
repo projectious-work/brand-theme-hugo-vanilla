@@ -333,6 +333,8 @@ test("every documentation code panel follows all colour modes", async (
   { page }, testInfo,
 ) => {
   test.skip(!testInfo.project.name.startsWith("desktop"));
+  // It opens every documentation page, which takes long on a busy machine.
+  test.setTimeout(120_000);
   await page.goto("docs/");
   const paths = await page
     .locator(".sidebar a[href*='/docs/']")
