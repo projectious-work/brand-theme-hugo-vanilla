@@ -54,6 +54,12 @@ test("landing page matches the approved theme", async ({ page }) => {
 test("documentation page matches the approved theme", async ({ page }) => {
   await page.goto("docs/");
   await expect(page.locator("main")).toBeVisible();
+  // The bundled fonts have no arrow, so its shape depends on the host's fonts.
+  const sections = page.locator("main .card__title", { hasText: "→" });
+  await expect(sections).toHaveCount(4);
+  await sections.evaluateAll((titles) => titles.forEach((title) => {
+    title.textContent = title.textContent.replace("→", "");
+  }));
   await expect(page).toHaveScreenshot("docs.png", {
     fullPage: true,
     animations: "disabled",
@@ -519,6 +525,13 @@ test("sidebar groups default closed and persist reader state", async ({ page }, 
     ".sidebar details[data-sidebar-group][open]",
   )).toHaveCount(0);
 
+  // The state is stored in the asynchronous toggle event, so wait for it before
+  // leaving the page.
+  const expectStored = (keys) => expect.poll(() => page.evaluate(() => {
+    const { sidebarStateKey } = document.querySelector(".sidebar").dataset;
+    return JSON.parse(localStorage.getItem(sidebarStateKey));
+  })).toEqual(keys);
+
   const toggle = page.locator("[data-sidebar-groups-toggle]");
   await expect(toggle).toHaveAttribute("aria-label", "Expand all");
   await toggle.click();
@@ -532,6 +545,7 @@ test("sidebar groups default closed and persist reader state", async ({ page }, 
     key: item.dataset.sidebarGroup,
     open: item.open,
   })));
+  await expectStored(before.filter(({ open }) => open).map(({ key }) => key));
   await page.goto("docs/getting-started/");
   const after = await page
     .locator(".sidebar details[data-sidebar-group]")
@@ -546,6 +560,7 @@ test("sidebar groups default closed and persist reader state", async ({ page }, 
   await expect(restoredToggle).toHaveAttribute("aria-label", "Collapse all");
   await restoredToggle.click();
   expect(await page.locator(".sidebar details[open]").count()).toBe(0);
+  await expectStored([]);
   await page.reload();
   expect(await page.locator(".sidebar details[open]").count()).toBe(0);
 });
