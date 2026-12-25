@@ -100,12 +100,6 @@ npx playwright test --update-snapshots
 Commit a new baseline only when the visual change is intentional and reviewed at
 desktop and mobile widths.
 
-The baselines are only valid for the Chromium version that the locked Playwright
-release pins, because other versions break lines differently. Install it with
-`npx playwright install chromium-headless-shell`. If you set
-`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, point it to the same major version; a test
-fails otherwise. After a Playwright update, review and renew the baselines.
-
 ## Documentation and translations
 
 Use plain, professional English and define unfamiliar terms. Keep English, German
