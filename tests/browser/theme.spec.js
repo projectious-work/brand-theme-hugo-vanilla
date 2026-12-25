@@ -931,6 +931,52 @@ test("accent tags meet AA contrast in every colour mode", async ({ page }, testI
   }
 });
 
+test("links, accent and status text use the brand's text colours", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  await page.goto("docs/examples/kitchen-sink/");
+  const link = page.locator(".example-sink p > a:not([class])").first();
+  const button = page.locator("a.btn--primary").first();
+  const dark = {
+    link: "rgb(147, 191, 228)", accent: "rgb(251, 163, 124)",
+    success: "rgb(126, 200, 157)", warning: "rgb(238, 171, 87)",
+    error: "rgb(251, 160, 160)", info: "rgb(147, 191, 228)",
+  };
+  for (const [mode, expected] of Object.entries({
+    light: {
+      link: "rgb(58, 90, 130)", accent: "rgb(192, 68, 36)",
+      success: "rgb(23, 115, 76)", warning: "rgb(179, 82, 12)",
+      error: "rgb(179, 38, 30)", info: "rgb(47, 95, 168)",
+    },
+    navy: dark,
+    dark,
+  })) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    await page.mouse.move(0, 0);
+    await expect(link, mode).toHaveCSS("color", expected.link);
+    await link.hover();
+    await expect(link, mode).toHaveCSS("color", expected.accent);
+    for (const status of ["success", "warning", "error", "info"]) {
+      await expect(page.locator(`.callout--${status}`).first(), `${mode} ${status}`)
+        .toHaveCSS("color", expected[status]);
+    }
+    await button.hover();
+    await expect(button, mode).toHaveCSS("color", "rgb(255, 255, 255)");
+  }
+
+  // High contrast has its own, stronger values.
+  await page.evaluate(() => window.pwTheme.setA11y("data-contrast", "high"));
+  await page.mouse.move(0, 0);
+  await expect(link).toHaveCSS("color", "rgb(197, 218, 240)");
+  await page.evaluate(() => window.pwTheme.setA11y("data-contrast", null));
+
+  await page.goto("docs/getting-started/");
+  for (const mode of ["navy", "dark"]) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    await expect(page.locator('.sidebar a[aria-current="page"]'), mode)
+      .toHaveCSS("color", dark.accent);
+  }
+});
+
 test("main menu is reachable from the header at 390px on every page", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith("mobile"));
   await page.setViewportSize({ width: 390, height: 844 });

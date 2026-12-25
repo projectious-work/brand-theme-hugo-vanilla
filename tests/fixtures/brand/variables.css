@@ -134,18 +134,20 @@
   --slate-dark-11: #97a8b8;
   --slate-dark-12: #d5dee8;
   --color-success-light: #17945f;  --color-success-light-bg: #d1ebe0;  --color-success-light-fg: #17734c;
-  --color-success-dark: #6cc090;  --color-success-dark-bg: #16302a;  --color-success-dark-fg: #6cc090;
+  --color-success-dark: #6cc090;  --color-success-dark-bg: #16302a;  --color-success-dark-fg: #7ec89d;
   --color-warning-light: #ef8b0b;  --color-warning-light-bg: #fff1e0;  --color-warning-light-fg: #b3520c;
-  --color-warning-dark: #eda44a;  --color-warning-dark-bg: #3a2611;  --color-warning-dark-fg: #eda44a;
+  --color-warning-dark: #eda44a;  --color-warning-dark-bg: #3a2611;  --color-warning-dark-fg: #eeab57;
   --color-danger-light: #d92d20;  --color-danger-light-bg: #fce8e8;  --color-danger-light-fg: #b3261e;
-  --color-danger-dark: #f08b80;  --color-danger-dark-bg: #3a1c19;  --color-danger-dark-fg: #f08b80;
+  --color-danger-dark: #f08b80;  --color-danger-dark-bg: #3a1c19;  --color-danger-dark-fg: #fba0a0;
   --color-info-light: #2563c9;  --color-info-light-bg: #dae2ec;  --color-info-light-fg: #2f5fa8;
-  --color-info-dark: #8aacc8;  --color-info-dark-bg: #1a2b3e;  --color-info-dark-fg: #8aacc8;
+  --color-info-dark: #8aacc8;  --color-info-dark-bg: #1a2b3e;  --color-info-dark-fg: #93bfe4;
   --color-bg-light: #f8f9fb;  --color-bg-navy: #132440;  --color-bg-deep: #0e1720;
   --color-surface-light: #ffffff;  --color-surface-navy: #1a2b3e;  --color-surface-deep: #131e2b;
   --color-text-primary-light: #142438;  --color-text-primary-navy: #c5daf0;  --color-text-primary-deep: #c5daf0;
-  --color-text-secondary-light: #546a82;  --color-text-secondary-navy: #97a8b8;  --color-text-secondary-deep: #97a8b8;
-  --color-text-muted-light: #5c6f82;  --color-text-muted-navy: #97a8b8;  --color-text-muted-deep: #97a8b8;
+  --color-text-secondary-light: #546a82;  --color-text-secondary-navy: #acbac6;  --color-text-secondary-deep: #acbac6;
+  --color-text-muted-light: #5c6f82;  --color-text-muted-navy: #acbac6;  --color-text-muted-deep: #acbac6;
+  --color-text-link-light: #3a5a82;  --color-text-link-navy: #93bfe4;  --color-text-link-deep: #93bfe4;
+  --color-text-accent-light: #c04424;  --color-text-accent-navy: #fba37c;  --color-text-accent-deep: #fba37c;
   --color-border-light: #cdd0d5;  --color-border-navy: #2e4b68;  --color-border-deep: #263f5a;
   --tag-bg-light: #dae2ec;  --tag-bg-navy: #20354d;  --tag-bg-deep: #1a2b3e;
   --tag-text-light: #1d3352;  --tag-text-navy: #c5daf0;  --tag-text-deep: #c5daf0;
@@ -153,20 +155,20 @@
   --tag-text-accent-light: #6e2714;  --tag-text-accent-navy: #f09878;  --tag-text-accent-deep: #f09878;
   --focus-ring-strong-light: #1d3352;  --focus-ring-strong-navy: #c5daf0;  --focus-ring-strong-deep: #c5daf0;
 
-  /* Semantic colours. `-fg` is the foreground for the matching tint,
-     where the solid value does not clear AA against it. */
+  /* Semantic colours. `-fg` is the status text: it clears AA on the
+     matching tint and on every elevation surface. */
   --color-success: #17945f;
   --color-success-bg: #d1ebe0;
-  --color-success-fg: #17734c;   /* 5.03:1 on the tint */
+  --color-success-fg: #17734c;   /* 4.64:1 on the tint */
   --color-warning: #ef8b0b;
   --color-warning-bg: #fff1e0;
-  --color-warning-fg: #b3520c;   /* 5.01:1 on the tint */
+  --color-warning-fg: #b3520c;   /* 4.58:1 on the tint */
   --color-danger: #d92d20;
   --color-danger-bg: #fce8e8;
-  --color-danger-fg: #b3261e;   /* 5.32:1 on the tint */
+  --color-danger-fg: #b3261e;   /* 5.56:1 on the tint */
   --color-info: #2563c9;
   --color-info-bg: #dae2ec;
-  --color-info-fg: #2f5fa8;   /* 4.73:1 on the tint */
+  --color-info-fg: #2f5fa8;   /* 4.84:1 on the tint */
 
   /* App surfaces and text */
   --color-bg: #f8f9fb;
@@ -174,6 +176,8 @@
   --color-text-primary: #142438;   /* 14.89:1 */
   --color-text-secondary: #546a82;   /* 5.30:1 */
   --color-text-muted: #5c6f82;   /* 4.92:1 */
+  --color-text-link: #3a5a82;   /* 6.72:1 */
+  --color-text-accent: #c04424;   /* 4.87:1 */
   --color-border: #cdd0d5;
 
   /* Tag pairs and the strong focus ring */
@@ -377,22 +381,24 @@
 
     --color-success: #6cc090;
     --color-success-bg: #16302a;
-    --color-success-fg: #6cc090;   /* 6.43:1 on the tint */
+    --color-success-fg: #7ec89d;   /* 7.14:1 on the tint */
     --color-warning: #eda44a;
     --color-warning-bg: #3a2611;
-    --color-warning-fg: #eda44a;   /* 6.81:1 on the tint */
+    --color-warning-fg: #eeab57;   /* 7.23:1 on the tint */
     --color-danger: #f08b80;
     --color-danger-bg: #3a1c19;
-    --color-danger-fg: #f08b80;   /* 6.40:1 on the tint */
+    --color-danger-fg: #fba0a0;   /* 7.82:1 on the tint */
     --color-info: #8aacc8;
     --color-info-bg: #1a2b3e;
-    --color-info-fg: #8aacc8;   /* 6.04:1 on the tint */
+    --color-info-fg: #93bfe4;   /* 7.41:1 on the tint */
 
     --color-bg: #132440;
     --color-surface: #1a2b3e;
     --color-text-primary: #c5daf0;   /* 12.62:1 */
-    --color-text-secondary: #97a8b8;   /* 7.41:1 */
-    --color-text-muted: #97a8b8;   /* 7.41:1 */
+    --color-text-secondary: #acbac6;   /* 9.12:1 */
+    --color-text-muted: #acbac6;   /* 9.12:1 */
+    --color-text-link: #93bfe4;   /* 9.30:1 */
+    --color-text-accent: #fba37c;   /* 9.15:1 */
     --color-border: #2e4b68;
     --surface-2: #20354d;
     --border-strong: #4d7098;
@@ -452,22 +458,24 @@
 
   --color-success: #6cc090;
   --color-success-bg: #16302a;
-  --color-success-fg: #6cc090;   /* 6.43:1 on the tint */
+  --color-success-fg: #7ec89d;   /* 7.14:1 on the tint */
   --color-warning: #eda44a;
   --color-warning-bg: #3a2611;
-  --color-warning-fg: #eda44a;   /* 6.81:1 on the tint */
+  --color-warning-fg: #eeab57;   /* 7.23:1 on the tint */
   --color-danger: #f08b80;
   --color-danger-bg: #3a1c19;
-  --color-danger-fg: #f08b80;   /* 6.40:1 on the tint */
+  --color-danger-fg: #fba0a0;   /* 7.82:1 on the tint */
   --color-info: #8aacc8;
   --color-info-bg: #1a2b3e;
-  --color-info-fg: #8aacc8;   /* 6.04:1 on the tint */
+  --color-info-fg: #93bfe4;   /* 7.41:1 on the tint */
 
   --color-bg: #132440;
   --color-surface: #1a2b3e;
   --color-text-primary: #c5daf0;   /* 12.62:1 */
-  --color-text-secondary: #97a8b8;   /* 7.41:1 */
-  --color-text-muted: #97a8b8;   /* 7.41:1 */
+  --color-text-secondary: #acbac6;   /* 9.12:1 */
+  --color-text-muted: #acbac6;   /* 9.12:1 */
+  --color-text-link: #93bfe4;   /* 9.30:1 */
+  --color-text-accent: #fba37c;   /* 9.15:1 */
   --color-border: #2e4b68;
   --surface-2: #20354d;
   --border-strong: #4d7098;

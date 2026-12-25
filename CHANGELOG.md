@@ -4,10 +4,31 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `--color-text-link` and `--color-text-accent` from brand v4.2.0, also with
+  `-light`, `-navy` and `-deep`. High contrast mode has its own values for both.
+
+### Changed
+
+- The theme implements brand v4.2.0. In navy and deep, secondary and muted text is
+  `#acbac6`, and the status texts are lighter: success `#7ec89d`, warning `#eeab57`,
+  danger `#fba0a0`, info `#93bfe4`. All clear 4.5:1 on every elevation surface.
+- Links and accent text use the two new tokens. They are lighter in navy and deep.
+  In light, the hover colour of links is `#c04424` instead of `#cc4528`.
+- The Tailwind utility `text-accent` resolves to `--color-text-accent`, because the
+  identity accent is not a text colour. `bg-accent` and `border-accent` stay.
+- Source Sans 3 is one variable file. The three files with fixed weights are gone.
+
 ### Fixed
 
-- The licence files of Source Sans 3 and IBM Plex Mono carry the copyright notices
-  of Adobe and IBM with their reserved font names. The first one named Google.
+- Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM instead
+  of Latin subsets, because a subset may not carry their reserved font names. They
+  are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
+- The licence files of both fonts are the ones of Adobe and IBM. The one of Source
+  Sans 3 named Google.
+- `scripts/vendor-fonts.sh` pins every font file by version and hash.
+- The label of a primary button that is a link stays white on hover in dark.
 
 ## [v0.5.0] — 2026-12-25
 

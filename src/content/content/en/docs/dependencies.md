@@ -19,7 +19,9 @@ build-time tools, browser-loaded libraries and bundled assets.
 | ESLint, `@eslint/js` | 10.17.0, 10.0.1 locked | npm development dependency | Linting and static security analysis of the scripts | MIT |
 | `globals` | 17.15.1 locked | npm development dependency | Names of browser and Node.js globals for ESLint | MIT |
 | Tabler Icons | 3.31.0 locked | npm development dependency mounted into Hugo assets | Complete outline icon catalogue | MIT |
-| IBM Plex Mono font package | 5.3.0 locked | npm development source for bundled WOFF2 cuts | Code and syntax typography | SIL OFL 1.1 |
+| Plus Jakarta Sans | Fontsource 5.3.0 | Bundled WOFF2, Latin subset | Headings | SIL OFL 1.1 |
+| Source Sans 3 | 3.052R | Bundled WOFF2, unchanged file of Adobe | Body text | SIL OFL 1.1 |
+| IBM Plex Mono | 2.5.0 | Bundled WOFF2, unchanged files of IBM | Code and syntax typography | SIL OFL 1.1 |
 | FlexSearch | 0.8.143 | Bundled browser asset | Local full-text search | Apache-2.0 |
 | [KaTeX](https://katex.org/docs/) | 0.18.4 | Pinned CDN or self-hosted | Mathematics rendering | MIT |
 | [Mermaid](https://mermaid.js.org/intro/) | 11.16.1 | Pinned CDN or self-hosted | Diagram rendering | MIT |
@@ -53,6 +55,11 @@ Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono are bundled as WOFF2 under th
 SIL Open Font License 1.1. IBM Plex Mono includes normal and italic cuts at 400,
 500, 600 and 700 so syntax roles use real faces rather than browser-synthesized
 weight or oblique. Licence texts ship under `src/static/fonts/licenses/`.
+
+Do not subset Source Sans 3 or IBM Plex Mono. "Source" and "Plex" are reserved font
+names, and a subset is a modified font that may not carry them.
+`scripts/vendor-fonts.sh` checks every font file against its pinned hash.
+
 The theme's fallback SVG set follows Tabler geometry. The exact Tabler dependency
 is mounted from `node_modules` during the example build; consuming sites may use
 the same mount or rely on the fallback set. See

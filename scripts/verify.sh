@@ -23,6 +23,8 @@ if [[ -d "$ROOT_DIR/.github/workflows" ]] &&
   exit 1
 fi
 
+"$ROOT_DIR/scripts/vendor-fonts.sh"
+
 rg -q 'version: "0\.18\.4"' "$ROOT_DIR/src/data/cdn.yaml"
 rg -q 'katex@0\.18\.4/dist' "$ROOT_DIR/src/data/cdn.yaml"
 rg -q 'version: "11\.16\.1"' "$ROOT_DIR/src/data/cdn.yaml"

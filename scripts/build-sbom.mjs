@@ -50,7 +50,12 @@ if (unlisted.length) {
 const [, flexsearch] = /FlexSearch\.js v([\d.]+)/.exec(
   read("src/assets/js/vendor/flexsearch.bundle.min.js"),
 );
-const fonts = ["ibm-plex-mono", "plus-jakarta-sans", "source-sans-3"];
+// The font files that scripts/vendor-fonts.sh pins: name, version, package URL.
+const FONTS = [
+  ["ibm-plex-mono", "2.5.0", "pkg:npm/%40ibm/plex-mono@2.5.0"],
+  ["plus-jakarta-sans", "5.3.0", "pkg:npm/%40fontsource/plus-jakarta-sans@5.3.0"],
+  ["source-sans-3", "3.052R", "pkg:github/adobe-fonts/source-sans@3.052R"],
+];
 
 const sbom = JSON.parse(execFileSync(
   "npm", ["sbom", "--sbom-format", "cyclonedx"],
@@ -58,7 +63,8 @@ const sbom = JSON.parse(execFileSync(
 ));
 sbom.components.push(
   component("flexsearch", "Apache-2.0", "bundled", flexsearch),
-  ...fonts.map((name) => component(`@fontsource/${name}`, "OFL-1.1", "bundled")),
+  ...FONTS.map(([name, version, purl]) =>
+    ({ ...component(name, "OFL-1.1", "bundled", version), purl })),
   ...[...pinned].map(([name, version]) =>
     component(name, RUNTIMES[name], "cdn", version)),
 );

@@ -13,7 +13,9 @@ icon = "list"
 | Playwright | 1.62.1 | Browsertests |
 | ESLint | 10.17.0 | Linting und Sicherheitsanalyse der Skripte |
 | Tabler Icons | 3.31.0 | vollständiger Symbolkatalog |
-| IBM Plex Mono | 5.3.0 | gebündelte Schriftschnitte für Code |
+| Plus Jakarta Sans | Fontsource 5.3.0 | gebündelte Schrift für Überschriften |
+| Source Sans 3 | 3.052R | gebündelte Schrift für Fließtext |
+| IBM Plex Mono | 2.5.0 | gebündelte Schriftschnitte für Code |
 | FlexSearch | 0.8.143 | lokale Suche |
 | KaTeX | 0.18.4 | Mathematik |
 | Mermaid | 11.16.1 | Diagramme |
@@ -25,6 +27,11 @@ Exakte npm-Transitive stehen in `package-lock.json`, Browser-Pins in
 normale und kursive Schnitte in 400, 500, 600 und 700. Dadurch verwendet die
 Syntaxhervorhebung echte Schriftschnitte statt vom Browser synthetisierter
 Varianten. Schrift- und FlexSearch-Lizenzen werden mit den Assets ausgeliefert.
+
+Source Sans 3 und IBM Plex Mono sind die unveränderten Dateien von Adobe und IBM.
+Erstelle davon keine Teilmengen: „Source“ und „Plex“ sind reservierte Namen, die
+eine geänderte Schrift nicht tragen darf. `scripts/vendor-fonts.sh` prüft jede
+Schriftdatei gegen ihren festen Hash.
 
 `scripts/build-sbom.mjs` erzeugt die Stückliste im Format CycloneDX. Sie liegt
 als `sbom.cdx.json` im Release-Archiv. `scripts/security-scan.sh`

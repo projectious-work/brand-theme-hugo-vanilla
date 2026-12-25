@@ -12,7 +12,7 @@ projectious.work brand system. `src/` is the theme and ships to consumers.
 deployment tooling stays in `scripts/`, outside `src/`.
 
 Brand values come from [projectious-work/brand](https://github.com/projectious-work/brand),
-which is authoritative. The theme implements brand v4.0.0. Do not invent or change
+which is authoritative. The theme implements brand v4.2.0. Do not invent or change
 a brand value here. `scripts/check-brand-tokens.mjs` compares the theme with the
 brand export in `tests/fixtures/brand/`; its README has the update steps.
 
