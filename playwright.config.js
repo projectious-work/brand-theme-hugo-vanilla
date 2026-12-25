@@ -10,6 +10,11 @@ module.exports = defineConfig({
   forbidOnly: true,
   retries: 0,
   workers: 1,
+  expect: {
+    // Text antialiasing differs by a few pixels between arm64 and x86-64. Keep
+    // this below 66, the difference that one missing card icon makes.
+    toHaveScreenshot: { maxDiffPixels: 50 },
+  },
   use: {
     baseURL: "http://127.0.0.1:1312/brand-theme-hugo-vanilla/",
     colorScheme: "light",

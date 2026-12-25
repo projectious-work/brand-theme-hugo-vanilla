@@ -1,3 +1,5 @@
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 
 const contrast = (foreground, background) => {
@@ -16,6 +18,21 @@ const contrast = (foreground, background) => {
   );
   return (values[0] + 0.05) / (values[1] + 0.05);
 };
+
+test("the browser is the one Playwright pins", ({ browser }) => {
+  // The reference images are only valid for this Chromium version: line breaks
+  // and CSS serialization differ between versions.
+  const core = path.dirname(require.resolve("playwright-core/package.json"));
+  const { browsers } = JSON.parse(
+    readFileSync(path.join(core, "browsers.json"), "utf8"),
+  );
+  const pinned = browsers.find(({ name }) => name === "chromium-headless-shell");
+  const major = (version) => version.split(".")[0];
+  expect(
+    major(browser.version()),
+    "Run `npx playwright install chromium-headless-shell`",
+  ).toBe(major(pinned.browserVersion));
+});
 
 test("landing page matches the approved theme", async ({ page }) => {
   await page.goto("./");
@@ -1034,7 +1051,9 @@ test("the default focus ring uses the brand ring", async ({ page }, testInfo) =>
     const brand = page.locator(".header__brand");
     await brand.focus();
     await page.keyboard.press("Shift");
-    await expect(brand).toHaveCSS("outline", `2px solid ${color}`);
+    await expect(brand).toHaveCSS("outline-width", "2px");
+    await expect(brand).toHaveCSS("outline-style", "solid");
+    await expect(brand).toHaveCSS("outline-color", color);
     await expect(brand).toHaveCSS("outline-offset", "2px");
   }
 });

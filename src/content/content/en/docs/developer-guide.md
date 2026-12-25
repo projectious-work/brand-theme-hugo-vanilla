@@ -133,7 +133,9 @@ and runs Playwright at desktop and mobile sizes.
 
 When an intentional visual change fails a snapshot, inspect the actual and diff
 images first. Only then run `npx playwright test --update-snapshots` and review the
-new files.
+new files. Use the Chromium version that Playwright pins
+(`npx playwright install chromium-headless-shell`); other versions render
+differently.
 
 ## Contribute
 
