@@ -10,6 +10,10 @@ module.exports = defineConfig({
   forbidOnly: true,
   retries: 0,
   workers: 1,
+  expect: {
+    // One missing card icon makes a difference of 66 pixels.
+    toHaveScreenshot: { maxDiffPixels: 20 },
+  },
   use: {
     baseURL: "http://127.0.0.1:1312/brand-theme-hugo-vanilla/",
     colorScheme: "light",
@@ -17,6 +21,8 @@ module.exports = defineConfig({
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
     launchOptions: {
+      // Do not take font hinting and subpixel order from the host's fontconfig.
+      args: ["--font-render-hinting=none", "--disable-lcd-text"],
       executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     },
   },
