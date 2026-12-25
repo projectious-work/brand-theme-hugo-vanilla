@@ -66,7 +66,7 @@ release, maintainers must compare it with `package-lock.json`, `requirements.txt
 `data/cdn.yaml`, bundled asset directories and Hugo/Go declarations.
 
 `scripts/build-sbom.mjs` writes the machine-readable version in CycloneDX format:
-all npm packages, the bundled assets and the CDN runtimes. The next release
+all npm packages, the bundled assets and the CDN runtimes. The release
 archive contains it as `sbom.cdx.json`, and the release page offers it as a
 download.
 

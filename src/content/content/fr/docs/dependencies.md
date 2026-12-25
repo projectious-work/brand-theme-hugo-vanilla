@@ -26,7 +26,7 @@ IBM Plex Mono comprend les fontes droites et italiques de graisses 400, 500,
 600 et 700. La coloration syntaxique utilise donc de vraies fontes plutôt que
 des variantes synthétisées par le navigateur.
 
-`scripts/build-sbom.mjs` produit la nomenclature au format CycloneDX. Elle figurera
-dans l'archive de la prochaine version sous le nom `sbom.cdx.json`.
+`scripts/build-sbom.mjs` produit la nomenclature au format CycloneDX. Elle figure
+dans l'archive de la version sous le nom `sbom.cdx.json`.
 `scripts/security-scan.sh` recherche les secrets, les vulnérabilités connues et les
 licences non autorisées.

@@ -26,6 +26,6 @@ normale und kursive Schnitte in 400, 500, 600 und 700. Dadurch verwendet die
 Syntaxhervorhebung echte Schriftschnitte statt vom Browser synthetisierter
 Varianten. Schrift- und FlexSearch-Lizenzen werden mit den Assets ausgeliefert.
 
-`scripts/build-sbom.mjs` erzeugt die Stückliste im Format CycloneDX. Sie liegt ab
-dem nächsten Release als `sbom.cdx.json` im Archiv. `scripts/security-scan.sh`
+`scripts/build-sbom.mjs` erzeugt die Stückliste im Format CycloneDX. Sie liegt
+als `sbom.cdx.json` im Release-Archiv. `scripts/security-scan.sh`
 prüft auf Geheimnisse, bekannte Schwachstellen und unzulässige Lizenzen.
