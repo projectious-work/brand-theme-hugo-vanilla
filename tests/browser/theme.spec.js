@@ -333,6 +333,8 @@ test("every documentation code panel follows all colour modes", async (
   { page }, testInfo,
 ) => {
   test.skip(!testInfo.project.name.startsWith("desktop"));
+  // It opens every documentation page, which takes long on a busy machine.
+  test.setTimeout(120_000);
   await page.goto("docs/");
   const paths = await page
     .locator(".sidebar a[href*='/docs/']")
@@ -1136,3 +1138,10 @@ for (const mode of ["light", "navy", "dark"]) {
     expect(violations).toEqual([]);
   });
 }
+
+test("markup in the search address is not rendered", async ({ page }) => {
+  await page.goto(`search/?q=${encodeURIComponent("theme <img src=x id=injected>")}`);
+  await expect(page.locator("[data-search-count]")).not.toBeEmpty();
+  await expect(page.locator("[data-search-page] input")).toHaveValue(/<img/);
+  await expect(page.locator("#injected")).toHaveCount(0);
+});

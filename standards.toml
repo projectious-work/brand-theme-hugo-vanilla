@@ -50,3 +50,8 @@ system = "github-issues"
 [agents]
 models = { default = "claude-opus-5-6" }
 ai_services = ["Anthropic API (Claude Code)"]
+# The repository is public and holds nothing above this class.
+service_data_class = { "Anthropic API (Claude Code)" = "public" }
+
+[design]
+brand = "v4.0.0"

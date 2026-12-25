@@ -25,7 +25,7 @@ const REVIEWED = [
 
 const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
 const packages = Object.entries(lock.packages).filter(([path]) => path);
-const failures = [];
+const failures = packages.length ? [] : ["no packages were checked"];
 for (const [path, { license }] of packages) {
   const name = path.slice(path.lastIndexOf("node_modules/") + 13);
   const reviewed = REVIEWED.some(([pattern, licence]) =>
