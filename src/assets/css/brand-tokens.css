@@ -1,5 +1,5 @@
 /* projectious.work — Colors & Typography
- * Synced from projectious-work/brand @ v4.0.0 — downloads/tokens/variables.css
+ * Synced from projectious-work/brand @ v4.2.0 — downloads/tokens/variables.css
  * Upstream is GENERATED from src/data/brand.yaml. Treat this file as a mirror:
  * change values upstream, then re-sync. Base element styles below are local.
  * scripts/check-brand-tokens.mjs compares it with the pinned brand export. */
@@ -70,8 +70,8 @@
   --slate-dark-7:#47545f;  --slate-dark-8:#5a6a78;  --slate-dark-9:#546a82;
   --slate-dark-10:#627a92; --slate-dark-11:#97a8b8; --slate-dark-12:#d5dee8;
 
-  /* ── Semantic colors. `-fg` is the foreground for the matching tint, where
-        the solid value does not clear AA against it. ─────────────────────── */
+  /* ── Semantic colors. `-fg` is the status text: it clears AA on the
+        matching tint and on every elevation surface. ────────────────────── */
   --color-success: #17945f;  --color-success-bg: #d1ebe0;  --color-success-fg: #17734c;
   --color-warning: #ef8b0b;  --color-warning-bg: #fff1e0;  --color-warning-fg: #b3520c;
   --color-danger:  #d92d20;  --color-danger-bg:  #fce8e8;  --color-danger-fg:  #b3261e;
@@ -79,13 +79,13 @@
 
   /* Mode-pinned semantics */
   --color-success-light:#17945f; --color-success-light-bg:#d1ebe0; --color-success-light-fg:#17734c;
-  --color-success-dark: #6cc090; --color-success-dark-bg: #16302a; --color-success-dark-fg: #6cc090;
+  --color-success-dark: #6cc090; --color-success-dark-bg: #16302a; --color-success-dark-fg: #7ec89d;
   --color-warning-light:#ef8b0b; --color-warning-light-bg:#fff1e0; --color-warning-light-fg:#b3520c;
-  --color-warning-dark: #eda44a; --color-warning-dark-bg: #3a2611; --color-warning-dark-fg: #eda44a;
+  --color-warning-dark: #eda44a; --color-warning-dark-bg: #3a2611; --color-warning-dark-fg: #eeab57;
   --color-danger-light: #d92d20; --color-danger-light-bg: #fce8e8; --color-danger-light-fg: #b3261e;
-  --color-danger-dark:  #f08b80; --color-danger-dark-bg:  #3a1c19; --color-danger-dark-fg:  #f08b80;
+  --color-danger-dark:  #f08b80; --color-danger-dark-bg:  #3a1c19; --color-danger-dark-fg:  #fba0a0;
   --color-info-light:   #2563c9; --color-info-light-bg:   #dae2ec; --color-info-light-fg:   #2f5fa8;
-  --color-info-dark:    #8aacc8; --color-info-dark-bg:    #1a2b3e; --color-info-dark-fg:    #8aacc8;
+  --color-info-dark:    #8aacc8; --color-info-dark-bg:    #1a2b3e; --color-info-dark-fg:    #93bfe4;
 
   /* ── App surfaces and text ──────────────────────────────────────────── */
   --color-bg:             #f8f9fb;  /* midnight-1 — app background, NOT white */
@@ -93,13 +93,15 @@
   --color-text-primary:   #142438;  /* 14.89:1 */
   --color-text-secondary: #546a82;  /* 5.30:1 */
   --color-text-muted:     #5c6f82;  /* 4.92:1 */
+  --color-text-link:      #3a5a82;  /* 6.72:1 — links in running text */
+  --color-text-accent:    #c04424;  /* 4.87:1 — accent text; the identity accent is not text */
   --color-border:         #cdd0d5;  /* slate-5 */
 
   --color-bg-light:#f8f9fb;             --color-bg-dark:#0e1720;
   --color-surface-light:#ffffff;        --color-surface-dark:#131e2b;
   --color-text-primary-light:#142438;   --color-text-primary-dark:#c5daf0;
-  --color-text-secondary-light:#546a82; --color-text-secondary-dark:#97a8b8;
-  --color-text-muted-light:#5c6f82;     --color-text-muted-dark:#97a8b8;
+  --color-text-secondary-light:#546a82; --color-text-secondary-dark:#acbac6;
+  --color-text-muted-light:#5c6f82;     --color-text-muted-dark:#acbac6;
   --color-border-light:#cdd0d5;         --color-border-dark:#263f5a;
 
   /* The same roles pinned per appearance. "deep" replaces the older "-dark"
@@ -107,8 +109,11 @@
   --color-bg-navy:#132440;              --color-bg-deep:#0e1720;
   --color-surface-navy:#1a2b3e;         --color-surface-deep:#131e2b;
   --color-text-primary-navy:#c5daf0;    --color-text-primary-deep:#c5daf0;
-  --color-text-secondary-navy:#97a8b8;  --color-text-secondary-deep:#97a8b8;
-  --color-text-muted-navy:#97a8b8;      --color-text-muted-deep:#97a8b8;
+  --color-text-secondary-navy:#acbac6;  --color-text-secondary-deep:#acbac6;
+  --color-text-muted-navy:#acbac6;      --color-text-muted-deep:#acbac6;
+  --color-text-link-light:#3a5a82;      --color-text-accent-light:#c04424;
+  --color-text-link-navy:#93bfe4;       --color-text-link-deep:#93bfe4;
+  --color-text-accent-navy:#fba37c;     --color-text-accent-deep:#fba37c;
   --color-border-navy:#2e4b68;          --color-border-deep:#263f5a;
   --tag-bg-light:#dae2ec;           --tag-bg-navy:#20354d;           --tag-bg-deep:#1a2b3e;
   --tag-text-light:#1d3352;         --tag-text-navy:#c5daf0;         --tag-text-deep:#c5daf0;
@@ -248,7 +253,7 @@
   --hero-bg: var(--color-bg);
   --hero-fg: var(--color-text-primary);
   --hero-title: var(--midnight-12);
-  --hero-eyebrow: var(--orange-11);
+  --hero-eyebrow: var(--color-text-accent);
   --hero-body: var(--color-text-secondary);
   --on-solid-success: #ffffff;
   --on-solid-warning: #ffffff;
@@ -385,13 +390,14 @@
     --slate-4:#283038; --slate-5:#303a43; --slate-6:#3a454f;
     --slate-7:#47545f; --slate-8:#5a6a78; --slate-9:#546a82;
     --slate-10:#627a92;--slate-11:#97a8b8;--slate-12:#d5dee8;
-    --color-success:#6cc090; --color-success-bg:#16302a; --color-success-fg:#6cc090;
-    --color-warning:#eda44a; --color-warning-bg:#3a2611; --color-warning-fg:#eda44a;
-    --color-danger: #f08b80; --color-danger-bg: #3a1c19; --color-danger-fg: #f08b80;
-    --color-info:   #8aacc8; --color-info-bg:   #1a2b3e; --color-info-fg:   #8aacc8;
+    --color-success:#6cc090; --color-success-bg:#16302a; --color-success-fg:#7ec89d;
+    --color-warning:#eda44a; --color-warning-bg:#3a2611; --color-warning-fg:#eeab57;
+    --color-danger: #f08b80; --color-danger-bg: #3a1c19; --color-danger-fg: #fba0a0;
+    --color-info:   #8aacc8; --color-info-bg:   #1a2b3e; --color-info-fg:   #93bfe4;
     --color-bg:#132440; --color-surface:#1a2b3e;
-    --color-text-primary:#c5daf0; --color-text-secondary:#97a8b8;
-    --color-text-muted:#97a8b8;   --color-border:#2e4b68;
+    --color-text-primary:#c5daf0; --color-text-secondary:#acbac6;
+    --color-text-muted:#acbac6;   --color-border:#2e4b68;
+    --color-text-link:#93bfe4;    --color-text-accent:#fba37c;
     --surface-2: #20354d;
     --border-strong: #4d7098;
     --tag-bg:#20354d; --tag-text:#c5daf0;
@@ -411,7 +417,7 @@
     --selection-background:var(--terminal-selection-background);
     --selection-text:var(--terminal-selection-text);
     --hero-bg:var(--color-surface); --hero-fg:var(--color-text-primary);
-    --hero-title:var(--midnight-12); --hero-eyebrow:var(--orange-11);
+    --hero-title:var(--midnight-12); --hero-eyebrow:var(--color-text-accent);
     --hero-body:var(--color-text-secondary);
   }
 }
@@ -438,13 +444,14 @@ html[data-theme="light"] {
   --color-bg:#f8f9fb; --color-surface:#ffffff;
   --color-text-primary:#142438; --color-text-secondary:#546a82;
   --color-text-muted:#5c6f82;   --color-border:#cdd0d5;
+  --color-text-link:#3a5a82;    --color-text-accent:#c04424;
   --surface-2: #f0f3f8;
   --border-strong: #bec2c8;
   --tag-bg:#dae2ec; --tag-text:#1d3352;
   --tag-bg-accent:#fde0d5; --tag-text-accent:#6e2714;
   --focus-ring-strong:var(--midnight-9);
   --hero-bg:var(--color-bg); --hero-fg:var(--color-text-primary);
-  --hero-title:var(--midnight-12); --hero-eyebrow:var(--orange-11);
+  --hero-title:var(--midnight-12); --hero-eyebrow:var(--color-text-accent);
   --hero-body:var(--color-text-secondary);
   --header-bg:#f8f9fb;
   --logo-accent:#e05232;
@@ -465,13 +472,14 @@ html[data-theme="light"] {
   --slate-4:#283038; --slate-5:#303a43; --slate-6:#3a454f;
   --slate-7:#47545f; --slate-8:#5a6a78; --slate-9:#546a82;
   --slate-10:#627a92;--slate-11:#97a8b8;--slate-12:#d5dee8;
-  --color-success:#6cc090; --color-success-bg:#16302a; --color-success-fg:#6cc090;
-  --color-warning:#eda44a; --color-warning-bg:#3a2611; --color-warning-fg:#eda44a;
-  --color-danger: #f08b80; --color-danger-bg: #3a1c19; --color-danger-fg: #f08b80;
-  --color-info:   #8aacc8; --color-info-bg:   #1a2b3e; --color-info-fg:   #8aacc8;
+  --color-success:#6cc090; --color-success-bg:#16302a; --color-success-fg:#7ec89d;
+  --color-warning:#eda44a; --color-warning-bg:#3a2611; --color-warning-fg:#eeab57;
+  --color-danger: #f08b80; --color-danger-bg: #3a1c19; --color-danger-fg: #fba0a0;
+  --color-info:   #8aacc8; --color-info-bg:   #1a2b3e; --color-info-fg:   #93bfe4;
   --color-bg:#132440; --color-surface:#1a2b3e;
-  --color-text-primary:#c5daf0; --color-text-secondary:#97a8b8;
-  --color-text-muted:#97a8b8;   --color-border:#2e4b68;
+  --color-text-primary:#c5daf0; --color-text-secondary:#acbac6;
+  --color-text-muted:#acbac6;   --color-border:#2e4b68;
+  --color-text-link:#93bfe4;    --color-text-accent:#fba37c;
   --surface-2: #20354d;
   --border-strong: #4d7098;
   --tag-bg:#20354d; --tag-text:#c5daf0;
@@ -491,7 +499,7 @@ html[data-theme="light"] {
   --selection-background:var(--terminal-selection-background);
   --selection-text:var(--terminal-selection-text);
   --hero-bg:var(--color-surface); --hero-fg:var(--color-text-primary);
-  --hero-title:var(--midnight-12); --hero-eyebrow:var(--orange-11);
+  --hero-title:var(--midnight-12); --hero-eyebrow:var(--color-text-accent);
   --hero-body:var(--color-text-secondary);
 }
 
@@ -552,10 +560,10 @@ h5 { font-size: var(--type-h5-size); font-weight: var(--type-h5-weight); line-he
 
 p { margin: 0 0 var(--space-3); color: var(--color-text-primary); }
 
-/* Links take midnight-11, not the identity accent — the accent measures
+/* Links take --color-text-link, not the identity accent — the accent measures
    3.87:1 as text. See CHANGELOG v2.1.0. */
-a { color: var(--midnight-11); text-decoration: none; transition: opacity var(--duration-micro) var(--ease-out); }
-a:hover { color: var(--midnight-11); opacity: 0.78; text-decoration: underline; }
+a { color: var(--color-text-link); text-decoration: none; transition: opacity var(--duration-micro) var(--ease-out); }
+a:hover { color: var(--color-text-link); opacity: 0.78; text-decoration: underline; }
 
 code, kbd, samp, pre {
   font-family: var(--font-code);
@@ -635,6 +643,7 @@ html[data-contrast="high"] {
   --color-border: #000000;         --border-strong: #000000;
   --midnight-11: #10203a;          --slate-11: #1e2b38;
   --orange-11: #a02f16;            --orange-9: #a02f16;
+  --color-text-link: #10203a;      --color-text-accent: #a02f16;
   --color-success-fg: #0f4d3a;     --color-warning-fg: #4a3400;
   --color-danger-fg: #7a1610;      --color-info-fg: #10203a;
   --tag-text: #000000;             --tag-text-accent: #a02f16;
@@ -644,6 +653,7 @@ html[data-contrast="high"][data-theme="dark"], html[data-contrast="high"] [data-
   --color-border: #ffffff;         --border-strong: #ffffff;
   --midnight-11: #c5daf0;          --slate-11: #e2e9f2;
   --orange-11: #ffb49c;            --orange-9: #ff8161;
+  --color-text-link: #c5daf0;      --color-text-accent: #ffb49c;
   --color-success-fg: #a8e6c4;     --color-warning-fg: #ffdf94;
   --color-danger-fg: #ffc0b8;      --color-info-fg: #c5daf0;
   --tag-text: #ffffff;             --tag-text-accent: #ffb49c;
@@ -654,6 +664,7 @@ html[data-contrast="high"][data-theme="dark"], html[data-contrast="high"] [data-
     --color-border: #ffffff;       --border-strong: #ffffff;
     --midnight-11: #c5daf0;        --slate-11: #e2e9f2;
     --orange-11: #ffb49c;          --orange-9: #ff8161;
+    --color-text-link: #c5daf0;    --color-text-accent: #ffb49c;
     --color-success-fg: #a8e6c4;   --color-warning-fg: #ffdf94;
     --color-danger-fg: #ffc0b8;    --color-info-fg: #c5daf0;
     --tag-text: #ffffff;           --tag-text-accent: #ffb49c;
@@ -664,6 +675,7 @@ html[data-contrast="high"][data-theme="dark"], html[data-contrast="high"] [data-
     --color-border: #000000;       --border-strong: #000000;
     --midnight-11: #10203a;        --slate-11: #1e2b38;
     --orange-11: #a02f16;          --orange-9: #a02f16;
+    --color-text-link: #10203a;    --color-text-accent: #a02f16;
     --color-success-fg: #0f4d3a;   --color-warning-fg: #4a3400;
     --color-danger-fg: #7a1610;    --color-info-fg: #10203a;
     --tag-text: #000000;           --tag-text-accent: #a02f16;

@@ -43,7 +43,7 @@ contents and math passthrough.
 | Feature | Where it lives |
 |---|---|
 | Light / dark / system mode | `assets/js/theme.js`, `partials/mode-menu.html` |
-| Brand tokens | `assets/css/brand-tokens.css` — brand v4.0.0, checked against its export by `scripts/check-brand-tokens.mjs` |
+| Brand tokens | `assets/css/brand-tokens.css` — brand v4.2.0, checked against its export by `scripts/check-brand-tokens.mjs` |
 | Kitchen sink | `layout = "example"`, `example = "kitchen-sink"` — every component on one page |
 | Two darks in the mode menu | Light · Dark navy (default) · Dark deep · System — `assets/js/theme.js` sets `data-theme` + `data-surface` |
 | Auto-generated hierarchical sidebar | `partials/sidebar.html`, `sidebar-tree.html` (ordered by `weight`) |
@@ -149,7 +149,8 @@ been reviewed.
 - **KaTeX, Mermaid and asciinema-player load only on pages that use them.**
   Their versions are centralized in `src/data/cdn.yaml`.
 - **Fonts are bundled** as version-pinned WOFF2 (SIL OFL 1.1, licences under
-  `static/fonts/licenses/`). Generated pages make no font-CDN request.
+  `static/fonts/licenses/`). Source Sans 3 and IBM Plex Mono are the complete files
+  of Adobe and IBM; do not subset them, their names are reserved. Generated pages make no font-CDN request.
 - **Icons** resolve from a site override, the pinned Tabler Icons 3.31.0 outline
   mount and then 38 bundled fallback glyphs. See [ICONS.md](ICONS.md).
 - **Notebooks convert before the build.** `scripts/notebooks.sh` uses the pinned

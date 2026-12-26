@@ -13,7 +13,9 @@ icon = "list"
 | Playwright | 1.62.1 | tests navigateur |
 | ESLint | 10.17.0 | lint et analyse de sécurité des scripts |
 | Tabler Icons | 3.31.0 | catalogue complet d'icônes |
-| IBM Plex Mono | 5.3.0 | fontes intégrées pour le code |
+| Plus Jakarta Sans | Fontsource 5.3.0 | police intégrée pour les titres |
+| Source Sans 3 | 3.052R | police intégrée pour le texte |
+| IBM Plex Mono | 2.5.0 | fontes intégrées pour le code |
 | FlexSearch | 0.8.143 | recherche locale |
 | KaTeX | 0.18.4 | mathématiques |
 | Mermaid | 11.16.1 | diagrammes |
@@ -25,6 +27,11 @@ dans `data/cdn.yaml` et les versions Python dans `scripts/requirements.txt`.
 IBM Plex Mono comprend les fontes droites et italiques de graisses 400, 500,
 600 et 700. La coloration syntaxique utilise donc de vraies fontes plutôt que
 des variantes synthétisées par le navigateur.
+
+Source Sans 3 et IBM Plex Mono sont les fichiers inchangés d'Adobe et d'IBM. N'en
+créez pas de sous-ensemble : « Source » et « Plex » sont des noms réservés qu'une
+police modifiée ne peut pas porter. `scripts/vendor-fonts.sh` compare chaque
+fichier de police avec son empreinte fixe.
 
 `scripts/build-sbom.mjs` produit la nomenclature au format CycloneDX. Elle figure
 dans l'archive de la version sous le nom `sbom.cdx.json`.
