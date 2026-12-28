@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run every check of the release gate: standards, linting, security, builds,
-# contract and browser tests. It needs uv, npm, Hugo extended and ripgrep.
+# contract and browser tests. It needs uv, npm, Hugo and ripgrep.
 #
 #   ./scripts/verify.sh
 set -euo pipefail

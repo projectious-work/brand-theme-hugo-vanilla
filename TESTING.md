@@ -1,6 +1,6 @@
 # Test checklist
 
-Built and verified against **Hugo 0.164.0**. `theme.toml` declares a minimum of
+Built and verified against **Hugo 0.173.2**. `theme.toml` declares a minimum of
 0.128.0, which is **not** currently demonstrated by automation — either add the
 matrix below or raise the declared minimum to the version you actually test.
 
@@ -9,7 +9,7 @@ matrix below or raise the declared minimum to the version you actually test.
 Run the example site against each version and diff `public/`:
 
 ```sh
-for v in 0.128.0 0.145.0 0.164.0; do
+for v in 0.128.0 0.145.0 0.173.2; do
   hugo version | grep -q "v$v" || echo "install $v"
   (cd src/content && hugo --minify --destination "../../public-$v")
 done
