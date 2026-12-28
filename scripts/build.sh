@@ -9,14 +9,6 @@ if [[ "$DEST_DIR" != /* ]]; then
   DEST_DIR="$ROOT_DIR/$DEST_DIR"
 fi
 
-command -v hugo >/dev/null 2>&1 || {
-  echo "error: Hugo is required" >&2
-  exit 1
-}
-[[ -x "$ROOT_DIR/node_modules/.bin/tailwindcss" ]] || {
-  echo "error: Tailwind dependencies are missing; run npm install" >&2
-  exit 1
-}
 [[ -f "$SITE_DIR/hugo.toml" ]] || {
   echo "error: example site not found at $SITE_DIR" >&2
   exit 1
@@ -25,19 +17,24 @@ command -v hugo >/dev/null 2>&1 || {
 node "$ROOT_DIR/scripts/render-graphics.mjs"
 
 build_site() {
-  PATH="$ROOT_DIR/node_modules/.bin:$PATH" hugo \
+  "$ROOT_DIR/scripts/hugo.sh" \
     --source "$SITE_DIR" \
     --destination "$DEST_DIR" \
     --cacheDir "$ROOT_DIR/.deploy/cache" \
     --cleanDestinationDir \
     --gc \
-    --minify \
-    "$@"
+    --minify
 }
 
 # The first pass writes Hugo's class inventory for Tailwind. The second pass
 # consumes that inventory and produces the complete, reproducible stylesheet.
-build_site --quiet
+# Only the second one prints its output, unless the first one fails. Hugo's own
+# --quiet would hide the error, too.
+FIRST_PASS="$(build_site 2>&1)" || {
+  echo "$FIRST_PASS" >&2
+  echo "error: the Hugo build failed" >&2
+  exit 1
+}
 build_site
 
 echo "Built example site into $DEST_DIR"
