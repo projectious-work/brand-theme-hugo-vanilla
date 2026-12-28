@@ -32,7 +32,7 @@ ln -s "$ROOT_DIR/node_modules" "$SOURCE_DIR/node_modules"
 
 build_archive() {
   HUGO_PARAMS_VERSION="$VERSION" \
-    PATH="$ROOT_DIR/node_modules/.bin:$PATH" hugo \
+    "$ROOT_DIR/scripts/hugo.sh" \
     --source "$SOURCE_DIR/src/content" \
     --destination "$DEST_DIR" \
     --baseURL "$BASE_URL" \
@@ -40,10 +40,14 @@ build_archive() {
     --cacheDir "$ROOT_DIR/.deploy/cache/docs-$VERSION" \
     --cleanDestinationDir \
     --gc \
-    --minify \
-    "$@"
+    --minify
 }
 
-build_archive --quiet
+# Two passes, as in build.sh. The first one prints its output only if it fails.
+FIRST_PASS="$(build_archive 2>&1)" || {
+  echo "$FIRST_PASS" >&2
+  echo "error: the Hugo build of $VERSION failed" >&2
+  exit 1
+}
 build_archive
 echo "Built archived documentation $VERSION into $DEST_DIR"

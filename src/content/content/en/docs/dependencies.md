@@ -12,9 +12,10 @@ build-time tools, browser-loaded libraries and bundled assets.
 
 | Component | Version | Delivery | Purpose | Licence |
 |---|---:|---|---|---|
-| Hugo | 0.128.0 minimum; verified with 0.165.0 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
+| Hugo | 0.128.0 minimum; verified with 0.173.2 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
 | Go | 1.22 module declaration | Build tool | Hugo Module resolution | BSD-3-Clause |
 | `@tailwindcss/cli` | 4.3.3 locked | npm development dependency | Compile utility CSS from Hugo build statistics | MIT |
+| `sass-embedded` | 2.2.0 locked | npm development dependency | Dart Sass, compiles the SCSS of the example site | MIT |
 | Playwright test | 1.62.1 locked | npm development dependency | Browser behavior and visual regression tests | Apache-2.0 |
 | ESLint, `@eslint/js` | 10.17.0, 10.0.1 locked | npm development dependency | Linting and static security analysis of the scripts | MIT |
 | `globals` | 17.15.1 locked | npm development dependency | Names of browser and Node.js globals for ESLint | MIT |

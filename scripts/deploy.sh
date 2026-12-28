@@ -71,6 +71,10 @@ if git -C "$WORKTREE_DIR" diff --cached --quiet; then
 else
   git -C "$WORKTREE_DIR" commit -m \
     "Deploy ${SOURCE_TAG:-$SOURCE_SHA} (artifact $ARTIFACT_SHA)"
+fi
+# Compare with the remote, not with the last commit: an earlier run can have
+# committed and then failed to push.
+if [[ "$(git -C "$WORKTREE_DIR" rev-parse HEAD)" != "$(git rev-parse "$REMOTE/$BRANCH")" ]]; then
   git -C "$WORKTREE_DIR" push "$REMOTE" HEAD:refs/heads/gh-pages
 fi
 

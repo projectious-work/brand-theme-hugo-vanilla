@@ -4,8 +4,8 @@ A Hugo theme implementing the **projectious.work** brand system for documentatio
 change logs, taxonomy and marketing pages. Content authors write Markdown and shortcodes;
 the theme owns every piece of markup.
 
-Requires Hugo Extended **0.128.0+**, Go and Git. Node.js/npm drives Tailwind and
-the integrated graphics pre-build. D2, Graphviz and Typst are optional and are
+Requires Hugo **0.128.0+**, Go and Git; the extended edition is not needed.
+Node.js/npm drives Tailwind and the integrated graphics pre-build. D2, Graphviz and Typst are optional and are
 needed only when uncached content uses their renderers.
 
 ## Install

@@ -6,6 +6,6 @@
 {{- $cdn = delimit $cdn " " -}}
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' {{ $cdn }}; style-src 'self' 'unsafe-inline' {{ $cdn }}; font-src 'self' data: {{ $cdn }}; img-src 'self' data:; connect-src 'self' data:; worker-src 'self' blob:; base-uri 'none'; form-action 'self'">
 {{- with resources.Get "scss/site.scss" -}}
-  {{- $built := . | css.Sass (dict "targetPath" "css/site.css") | minify | fingerprint "sha384" -}}
+  {{- $built := . | css.Sass (dict "targetPath" "css/site.css" "transpiler" "dartsass") | minify | fingerprint "sha384" -}}
   <link rel="stylesheet" href="{{ $built.RelPermalink }}" integrity="{{ $built.Data.Integrity }}" crossorigin="anonymous">
 {{- end -}}

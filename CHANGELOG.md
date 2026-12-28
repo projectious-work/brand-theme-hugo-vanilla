@@ -19,16 +19,25 @@ All notable changes to this project are documented in this file.
 - The Tailwind utility `text-accent` resolves to `--color-text-accent`, because the
   identity accent is not a text colour. `bg-accent` and `border-accent` stay.
 - Source Sans 3 is one variable file. The three files with fixed weights are gone.
+- The theme no longer asks for Hugo Extended. A site needs Dart Sass only for its
+  own SCSS.
 
 ### Fixed
 
 - Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM instead
   of Latin subsets, because a subset may not carry their reserved font names. They
   are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
-- The licence files of both fonts are the ones of Adobe and IBM. The one of Source
-  Sans 3 named Google.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
 - The label of a primary button that is a link stays white on hover in dark.
+- The documentation site and its version archives build with Hugo 0.170 and newer,
+  which no longer contain LibSass. Its SCSS is compiled with Dart Sass, which
+  `npm install` provides.
+- `scripts/build.sh` and `scripts/archive-docs-version.sh` show the error of a
+  failed Hugo build. They stopped without a message.
+- `scripts/deploy.sh` pushes a deployment that an earlier run committed but could
+  not push. It reported success without a push.
+- The licence files of Source Sans 3 and IBM Plex Mono carry the copyright notices
+  of Adobe and IBM with their reserved font names. The first one named Google.
 
 ## [v0.5.0] — 2026-12-25
 
