@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [v0.5.1] — 2026-12-28
 
 ### Changed
 
@@ -397,6 +397,9 @@ All notable changes to this project are documented in this file.
 [v0.3.5]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.3.4...v0.3.5
 [v0.3.6]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.3.5...v0.3.6
 [v0.4.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.3.6...v0.4.0
+[v0.4.1]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.4.0...v0.4.1
+[v0.5.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.4.1...v0.5.0
+[v0.5.1]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.5.0...v0.5.1
 [#51]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/51
 [#52]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/52
 [#59]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/59
