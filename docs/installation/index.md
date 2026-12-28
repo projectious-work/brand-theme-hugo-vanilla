@@ -3,7 +3,7 @@
 > Install the theme, its required toolchain and the optional renderers used by your content.
 
 
-Install the theme as a pinned Hugo Module. The core site needs Hugo Extended,
+Install the theme as a pinned Hugo Module. The core site needs Hugo,
 Go, Git and—when Tailwind utilities are enabled—Node.js. Graphics renderers are
 capability-based: install only the command-line tools used by your content.
 
@@ -11,7 +11,7 @@ capability-based: install only the command-line tools used by your content.
 
 | Tool | Requirement | Why it is needed |
 |---|---:|---|
-| Hugo Extended | 0.128.0 or newer | Site generation, modules and CSS pipeline |
+| Hugo | 0.128.0 or newer; the extended edition is not needed | Site generation, modules and CSS pipeline |
 | Go | 1.22 or newer | Resolve and pin the Hugo Module |
 | Git | Current supported release | Module and theme updates |
 | Node.js and npm | Current LTS or newer | Tailwind CSS and the integrated graphics pre-build |
@@ -53,7 +53,7 @@ Add the theme to `hugo.toml`:
 Pin a release and commit both module files:
 
 ```sh
-hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.4.1
+hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.5.1
 hugo mod tidy
 ```
 
@@ -123,7 +123,7 @@ complete output configuration.
 Review release notes before updating:
 
 ```sh
-hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.4.1
+hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.5.1
 hugo mod tidy
 ```
 

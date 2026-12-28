@@ -8,6 +8,7 @@ Hugo-Templates des Themes. Die Detailseiten verzichten auf Dokumentationsleiste
 und Inhaltsverzeichnis.
 
 
+- [Kitchen Sink](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/docs/examples/kitchen-sink/index.md) — Alle Komponenten des Themes auf einer Seite, zur Sichtprüfung in Hell, Navy und Tief.
 - [Administrationsseite](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/docs/examples/admin/index.md) — Mitglieder, Rollen, Statusanzeigen und responsive Datentabelle.
 - [Dashboard](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/docs/examples/dashboard/index.md) — Betriebsmetriken, Aktivitätstrends und Pipeline-Status.
 - [Einstellungen](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/docs/examples/settings/index.md) — Formulargruppen, Validierung, Schalter und Speicheraktionen.

@@ -22,8 +22,9 @@ npm --version
 git --version
 ```
 
-The example is verified with Hugo 0.165.0. Use Hugo Extended because the CSS
-pipeline invokes Tailwind through Hugo Pipes.
+The example is verified with Hugo 0.173.2. The standard edition is enough. Only a
+site with its own SCSS also needs Dart Sass, as the
+[developer guide](developer-guide.md) describes.
 
 See [Installation](installation.md#optional-graphics-tools) for renderer
 commands, browser-only dependencies and offline builds.

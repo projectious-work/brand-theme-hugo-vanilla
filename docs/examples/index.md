@@ -8,6 +8,7 @@ templates. Open a card to inspect a complete page without the documentation
 sidebar or table of contents.
 
 
+- [Kitchen Sink](https://projectious-work.github.io/brand-theme-hugo-vanilla/docs/examples/kitchen-sink/index.md) — Every component of the theme on one page, for a visual check in light, navy and deep.
 - [Admin page](https://projectious-work.github.io/brand-theme-hugo-vanilla/docs/examples/admin/index.md) — Member management, roles, status badges and a responsive data table.
 - [Dashboard page](https://projectious-work.github.io/brand-theme-hugo-vanilla/docs/examples/dashboard/index.md) — Operational metrics, activity trends and current pipeline state.
 - [Settings page](https://projectious-work.github.io/brand-theme-hugo-vanilla/docs/examples/settings/index.md) — Grouped form controls, validation, switches and save actions.

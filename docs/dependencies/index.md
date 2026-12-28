@@ -10,10 +10,13 @@ build-time tools, browser-loaded libraries and bundled assets.
 
 | Component | Version | Delivery | Purpose | Licence |
 |---|---:|---|---|---|
-| Hugo | 0.128.0 minimum; verified with 0.165.0 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
+| Hugo | 0.128.0 minimum; verified with 0.173.2 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
 | Go | 1.22 module declaration | Build tool | Hugo Module resolution | BSD-3-Clause |
 | `@tailwindcss/cli` | 4.3.3 locked | npm development dependency | Compile utility CSS from Hugo build statistics | MIT |
+| `sass-embedded` | 2.2.0 locked | npm development dependency | Dart Sass, compiles the SCSS of the example site | MIT |
 | Playwright test | 1.62.1 locked | npm development dependency | Browser behavior and visual regression tests | Apache-2.0 |
+| ESLint, `@eslint/js` | 10.17.0, 10.0.1 locked | npm development dependency | Linting and static security analysis of the scripts | MIT |
+| `globals` | 17.15.1 locked | npm development dependency | Names of browser and Node.js globals for ESLint | MIT |
 | Tabler Icons | 3.31.0 locked | npm development dependency mounted into Hugo assets | Complete outline icon catalogue | MIT |
 | IBM Plex Mono font package | 5.3.0 locked | npm development source for bundled WOFF2 cuts | Code and syntax typography | SIL OFL 1.1 |
 | FlexSearch | 0.8.143 | Bundled browser asset | Local full-text search | Apache-2.0 |
@@ -26,7 +29,7 @@ build-time tools, browser-loaded libraries and bundled assets.
 | [SMILES Drawer](https://github.com/reymond-group/smilesDrawer) | 2.4.1 | Pinned CDN or self-hosted | Lightweight chemical structures | MIT |
 | [pseudocode.js](https://github.com/SaswatPadhi/pseudocode.js) | 2.4.1 | Pinned CDN or self-hosted | Algorithms as semantic HTML | MIT |
 | asciinema-player | 3.17.0 | Pinned CDN or self-hosted | Terminal recording playback | Apache-2.0 |
-| nbconvert | 7.16.6 | Optional pinned Python tool | Convert Jupyter notebooks to Markdown | BSD-3-Clause |
+| nbconvert | 7.18.0 | Optional pinned Python tool | Convert Jupyter notebooks to Markdown | BSD-3-Clause |
 | Bundled fallback icons | 38 theme glyphs | Bundled assets | Offline interface fallback | MIT |
 
 [D2](https://d2lang.com/tour/intro/),
@@ -57,14 +60,18 @@ under `src/static/licenses/flexsearch/`.
 
 ## SBOM scope and maintenance
 
-This page is the human-readable software bill of materials for v0.3.x. Before each
+This page is the human-readable software bill of materials for the current version. Before each
 release, maintainers must compare it with `package-lock.json`, `requirements.txt`,
-`data/cdn.yaml`, bundled asset directories and Hugo/Go declarations. Generated
-CycloneDX or SPDX output may supplement this page, but must not replace checked-in
-licence files or the exact lockfiles.
+`data/cdn.yaml`, bundled asset directories and Hugo/Go declarations.
 
-Run `npm audit --json` for the Node graph. CDN and bundled assets require separate
-release-note and advisory review because npm audit cannot see them.
+`scripts/build-sbom.mjs` writes the machine-readable version in CycloneDX format:
+all npm packages, the bundled assets and the CDN runtimes. The release
+archive contains it as `sbom.cdx.json`, and the release page offers it as a
+download.
+
+`scripts/security-scan.sh` checks the tracked files for secrets, the npm and Python
+pins for known vulnerabilities, and all npm licences. It cannot see CDN and bundled
+assets, so review their release notes and advisories separately.
 
 
 ---

@@ -42,11 +42,16 @@ For example, compile `assets/scss/site.scss`, then fingerprint it and emit SRI:
 
 ```go-html-template
 {{ with resources.Get "scss/site.scss" }}
-  {{ $built := . | css.Sass (dict "targetPath" "css/site.css") | minify | fingerprint "sha384" }}
+  {{ $built := . | css.Sass (dict "targetPath" "css/site.css" "transpiler" "dartsass") | minify | fingerprint "sha384" }}
   <link rel="stylesheet" href="{{ $built.RelPermalink }}"
     integrity="{{ $built.Data.Integrity }}" crossorigin="anonymous">
 {{ end }}
 ```
+
+SCSS needs [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) on the
+`PATH`. Hugo 0.170 removed the built-in LibSass together with the extended
+edition. The theme itself has no SCSS, so a site without its own SCSS does not
+need Dart Sass.
 
 Build and protect `assets/js/site.js` the same way:
 

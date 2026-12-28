@@ -4,6 +4,8 @@
 
 
 
+- [v0.5.1 — builds with the current Hugo](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-5-1/index.md) — The documentation site and its archives build with Hugo 0.170 and newer, and the theme no longer asks for Hugo Extended.
+- [v0.5.0 — brand v4.0.0 and a kitchen sink](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-5-0/index.md) — The theme implements the projectious.work brand v4.0.0, shows every component on one page and supports a strict Content Security Policy.
 - [v0.4.1 — main menu on phones and the brand focus ring](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-4-1/index.md) — Every main menu entry is reachable on small screens, the header fits down to 320px, and the strong focus ring follows the brand.
 - [v0.4.0 — data-driven components and integrated graphics](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-4-0/index.md) — Author rich data components and diagrams from inline source, local files or approved URLs, with a refreshed project identity.
 - [v0.3.6 — configurable branding and reusable composition](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-3-6/index.md) — Consumers can configure product identity and reuse timeline and terminal-recording composition APIs without copying theme markup.
