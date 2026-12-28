@@ -19,8 +19,6 @@ All notable changes to this project are documented in this file.
 - The Tailwind utility `text-accent` resolves to `--color-text-accent`, because the
   identity accent is not a text colour. `bg-accent` and `border-accent` stay.
 - Source Sans 3 is one variable file. The three files with fixed weights are gone.
-- The theme no longer asks for Hugo Extended. A site needs Dart Sass only for its
-  own SCSS.
 
 ### Fixed
 
@@ -29,6 +27,16 @@ All notable changes to this project are documented in this file.
   are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
 - The label of a primary button that is a link stays white on hover in dark.
+
+## [v0.5.1] — 2026-12-28
+
+### Changed
+
+- The theme no longer asks for Hugo Extended. A site needs Dart Sass only for its
+  own SCSS.
+
+### Fixed
+
 - The documentation site and its version archives build with Hugo 0.170 and newer,
   which no longer contain LibSass. Its SCSS is compiled with Dart Sass, which
   `npm install` provides.
@@ -415,6 +423,9 @@ All notable changes to this project are documented in this file.
 [v0.3.5]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.3.4...v0.3.5
 [v0.3.6]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.3.5...v0.3.6
 [v0.4.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.3.6...v0.4.0
+[v0.4.1]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.4.0...v0.4.1
+[v0.5.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.4.1...v0.5.0
+[v0.5.1]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.5.0...v0.5.1
 [#51]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/51
 [#52]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/52
 [#59]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/59
