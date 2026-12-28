@@ -83,7 +83,7 @@ or `false`.
 
 ```go-html-template
 {{ with resources.Get "scss/site.scss" }}
-  {{ $built := . | css.Sass (dict "targetPath" "css/site.css") | minify | fingerprint "sha384" }}
+  {{ $built := . | css.Sass (dict "targetPath" "css/site.css" "transpiler" "dartsass") | minify | fingerprint "sha384" }}
   <link rel="stylesheet" href="{{ $built.RelPermalink }}"
     integrity="{{ $built.Data.Integrity }}" crossorigin="anonymous">
 {{ end }}
@@ -99,8 +99,10 @@ or `false`.
 {{ end }}
 ```
 
-Place the sources at `assets/scss/site.scss` and `assets/js/site.js`. Hugo
-Extended is required for SCSS, just as it is for the theme's Tailwind pipeline.
+Place the sources at `assets/scss/site.scss` and `assets/js/site.js`. SCSS needs
+[Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) on the `PATH`: Hugo
+0.170 removed the built-in LibSass together with the extended edition. The theme
+itself has no SCSS and does not need it.
 
 ## Internal — do not depend on these
 

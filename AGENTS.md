@@ -28,7 +28,7 @@ but only the owner approves it.
 | Example site and documentation (`src/content/`) | Documentation or website |
 | Release and deployment (`scripts/`) | Overlay: host-gated release |
 
-- Platforms: Hugo extended on Linux and macOS; current evergreen browsers.
+- Platforms: Hugo on Linux and macOS; current evergreen browsers.
 - Distribution: Hugo Module by Git tag, and a release archive with a checksum.
 - Release gate: `./scripts/verify.sh`. There is no CI, and GitHub workflow files
   are prohibited.
@@ -46,8 +46,9 @@ npm install            # CSS build dependency and Playwright
 ./scripts/verify.sh    # all checks, listed in CONTRIBUTING.md; run before every PR
 ```
 
-Hugo extended 0.128 or newer, `ripgrep` and `uv` are required. D2, Graphviz and Typst
-are needed only to regenerate graphics that have no cached SVG.
+A current Hugo, `ripgrep` and `uv` are required; `npm install` brings Tailwind and
+Dart Sass. Start Hugo through `scripts/hugo.sh`, which puts both on its `PATH`. D2,
+Graphviz and Typst are needed only to regenerate graphics that have no cached SVG.
 
 ## Working rules
 

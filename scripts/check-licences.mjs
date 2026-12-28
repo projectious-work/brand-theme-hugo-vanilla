@@ -21,6 +21,8 @@ const REVIEWED = [
     "used by the Tailwind CLI at build time, unmodified, not distributed"],
   [/^(minimatch|@isaacs\/nonrecursive-glob-match)$/, "BlueOak-1.0.0",
     "permissive; used by ESLint, unmodified, not distributed"],
+  [/^@bufbuild\/protobuf$/, "(Apache-2.0 AND BSD-3-Clause)",
+    "both permissive; used by sass-embedded at build time, not distributed"],
 ];
 
 const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
