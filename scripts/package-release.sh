@@ -33,6 +33,7 @@ node "$ROOT_DIR/scripts/build-sbom.mjs" >"$STAGE_DIR/sbom.cdx.json"
 cp "$STAGE_DIR/sbom.cdx.json" "$ARCHIVE.cdx.json"
 tar -C "$ARCHIVE_DIR" -czf "$ARCHIVE" \
   "brand-theme-hugo-vanilla-$VERSION"
-sha256sum "$ARCHIVE" >"$ARCHIVE.sha256"
+# The checksum names the file without a path, so that "sha256sum -c" finds it.
+(cd "$ARCHIVE_DIR" && sha256sum "$(basename "$ARCHIVE")") >"$ARCHIVE.sha256"
 
 echo "$ARCHIVE"
