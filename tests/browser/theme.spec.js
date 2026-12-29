@@ -1136,6 +1136,31 @@ test("control borders and chart series are visible in every colour mode", async 
   }
 });
 
+test("a heat map of numbers keeps its scale without a colour column or first value", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  await page.goto("docs/features/diagrams/");
+  const cells = page.locator(".plot[data-type='heatmap'] g[aria-label='cell'] rect");
+  const fills = () => cells.evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).fill));
+  await expect(cells).toHaveCount(9);
+  const original = await fills();
+  expect(new Set(original).size).toBe(9);
+
+  const change = (name) => page.locator(".plot[data-type='heatmap']").evaluate((figure, step) => {
+    if (step === "no column") figure.dataset.color = "";
+    else {
+      const source = figure.querySelector(".plot__data");
+      const rows = JSON.parse(source.textContent);
+      rows[0].value = "";
+      source.textContent = JSON.stringify(rows);
+    }
+    document.dispatchEvent(new Event("pw:mode"));
+  }, name);
+  await change("no column");
+  expect(await fills()).toEqual(original);
+  await change("no first value");
+  expect(new Set(await fills()).size).toBeGreaterThan(3);
+});
+
 test("the default focus ring uses the brand ring", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith("desktop"));
   await page.goto("docs/getting-started/");
