@@ -23,6 +23,8 @@
 
 Les dépendances npm exactes sont dans `package-lock.json`, les versions navigateur
 dans `data/cdn.yaml` et les versions Python dans `scripts/requirements.txt`.
+Les pages chargent les fichiers du navigateur avec les empreintes de
+`data/cdnIntegrity.yaml`.
 IBM Plex Mono comprend les fontes droites et italiques de graisses 400, 500,
 600 et 700. La coloration syntaxique utilise donc de vraies fontes plutôt que
 des variantes synthétisées par le navigateur.

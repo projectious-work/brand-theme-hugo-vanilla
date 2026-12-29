@@ -4,6 +4,7 @@
 
 
 
+- [v0.6.1 — safer diagrams and a blue heat map](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-6-1/index.md) — A diagram from another host can no longer redirect a page or run code, heat maps use one colour scale, and links with an ampersand work.
 - [v0.6.0 — brand v4.3.0 and the original fonts](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-6-0/index.md) — Text, links, controls and charts are easier to read, all fonts are the unchanged files of their publishers, and five security problems are fixed.
 - [v0.5.1 — builds with the current Hugo](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-5-1/index.md) — The documentation site and its archives build with Hugo 0.170 and newer, and the theme no longer asks for Hugo Extended.
 - [v0.5.0 — brand v4.0.0 and a kitchen sink](https://projectious-work.github.io/brand-theme-hugo-vanilla/changelog/release-v0-5-0/index.md) — The theme implements the projectious.work brand v4.0.0, shows every component on one page and supports a strict Content Security Policy.

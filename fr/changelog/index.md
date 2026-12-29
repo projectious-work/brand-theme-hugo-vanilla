@@ -4,6 +4,7 @@
 
 
 
+- [v0.6.1 — diagrammes plus sûrs et carte de chaleur bleue](https://projectious-work.github.io/brand-theme-hugo-vanilla/fr/changelog/release-v0-6-1/index.md) — Un diagramme d'un autre serveur ne peut plus rediriger une page ni exécuter du code, les cartes de chaleur ont une seule échelle de couleur et les liens avec une esperluette fonctionnent.
 - [v0.6.0 — marque v4.3.0 et polices d'origine](https://projectious-work.github.io/brand-theme-hugo-vanilla/fr/changelog/release-v0-6-0/index.md) — Le texte, les liens, les contrôles et les graphiques sont plus lisibles, toutes les polices sont les fichiers inchangés de leurs éditeurs et cinq problèmes de sécurité sont corrigés.
 - [v0.5.1 — compatible avec la version actuelle de Hugo](https://projectious-work.github.io/brand-theme-hugo-vanilla/fr/changelog/release-v0-5-1/index.md) — La documentation et ses archives se construisent avec Hugo 0.170 et plus récent, et le thème n'exige plus Hugo Extended.
 - [v0.5.0 — marque v4.0.0 et kitchen sink](https://projectious-work.github.io/brand-theme-hugo-vanilla/fr/changelog/release-v0-5-0/index.md) — Le thème applique la marque projectious.work v4.0.0, montre tous les composants sur une page et accepte une Content Security Policy stricte.

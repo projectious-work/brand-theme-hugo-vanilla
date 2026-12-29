@@ -22,8 +22,10 @@ Copy the `SearchIndex` output format and add it to `outputs.home`, as shown in
 with `layout = "search"`. Set `params.search = false` to remove the header field,
 index and search page integration.
 
-Set `private = true` on a page to omit it from search and the sitemap. This is
-publication control, not access control: do not put secrets in a static site.
+Set `private = true` on a page to omit it from search and the sitemap. The page is
+still published. `llms.txt`, the RSS feed and the print view of its section still
+contain it. This is publication control, not access control: do not put secrets in a
+static site.
 
 
 ---
