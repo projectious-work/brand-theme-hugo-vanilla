@@ -17,6 +17,6 @@
     background: transparent !important;
   }
 </style>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "mermaid" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "mermaid" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "mermaid" "file" "js") }}></script>
 {{ partial "script.html" (dict "src" "mermaid.js" "defer" true) }}
 {{ end }}

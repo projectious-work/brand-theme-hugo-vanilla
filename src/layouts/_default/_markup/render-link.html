@@ -5,7 +5,10 @@
 
        [Configuration](configuration.md) and [Docs](<docs/_index.md>) become page
        refs, so a moved page fails the build instead of rotting into a 404. */ -}}
-{{- $dest := partial "url.html" (dict "url" .Destination "page" .Page) -}}
+{{- /* "&amp;" of the author means "&", as in Markdown. The partial returns HTML, so
+       its escapes are undone here; the attribute below escapes the address again. */ -}}
+{{- $raw := replace .Destination "&amp;" "&" -}}
+{{- $dest := partial "url.html" (dict "url" $raw "page" .Page) | htmlUnescape -}}
 {{- $external := (urls.Parse $dest).IsAbs -}}
 {{- if $external }}{{ $external = ne (urls.Parse $dest).Host (urls.Parse site.BaseURL).Host }}{{ end -}}
 {{- /* safeURL keeps schemes such as tel:. Without it Hugo blocks the address. */ -}}

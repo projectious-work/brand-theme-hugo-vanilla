@@ -28,11 +28,11 @@ baseURL = "https://example.org/"
   tailwind = false
 `;
 
-function build(t, body, files = {}) {
+function build(t, body, files = {}, settings = "") {
   const site = mkdtempSync(join(tmpdir(), "active-content-"));
   t.after(() => rmSync(site, { recursive: true, force: true }));
   const all = {
-    "hugo.toml": config,
+    "hugo.toml": config + settings,
     "go.mod": "module example.org/site\n\ngo 1.22\n",
     "assets/.keep": "",
     "content/page.md": `---\ntitle: Page\n---\n${body}\n`,
@@ -94,6 +94,13 @@ test("a generated diagram with active content stops the build", (t) => {
     '<svg><g a=x" onload=run(1) b=x"></g></svg>',
     '<svg><a xlink:href="javascript:run(1)"><text>x</text></a></svg>',
     '<svg><a href="java&#115;cript:run(1)"><text>x</text></a></svg>',
+    '<svg><foreignObject><meta http-equiv="refresh" content="0;url=https://example.org/"/></foreignObject></svg>',
+    '<svg><foreignObject><BASE href="https://example.org/"/></foreignObject></svg>',
+    '<svg><foreignObject><link rel="stylesheet" href="https://example.org/"/></foreignObject></svg>',
+    '<svg><foreignObject><form action="https://example.org/"></form></foreignObject></svg>',
+    '<svg><foreignObject><div data-jsxgraph=""></div></foreignObject></svg>',
+    '<svg><foreignObject><div title="a"data-plot></div></foreignObject></svg>',
+    '<svg data-d2-version="1" data-cast=""></svg>',
     '<svg><foreignObject><iframe src="https://example.org/"/></foreignObject></svg>',
   ];
   for (const svg of active) {
@@ -102,6 +109,51 @@ test("a generated diagram with active content stops the build", (t) => {
     assert.match(output, /creates active content/, svg);
   }
   const html = diagram(t,
-    '<svg><a href="https://example.org/"><text>javascript: onload="x"</text></a></svg>').html();
-  assert.match(html, /<svg><a href="https:\/\/example\.org\/">/);
+    '<svg data-d2-version="1"><a href="https://example.org/"><text>javascript: onload="x"</text></a></svg>').html();
+  assert.match(html, /<svg data-d2-version="1"><a href="https:\/\/example\.org\/">/);
+});
+
+test("an address in Markdown is escaped once", (t) => {
+  const html = build(t, `[a](https://example.com/?a=1&b=2) [b](/p/?a=1&b=2)
+[c](https://example.com/?c=1&amp;d=2) [d](/p/?e=1&lt=2)
+
+![i](/i.png?a=1&b=2)
+`).html();
+  for (const address of ["https://example.com/?a=1&amp;b=2", "/p/?a=1&amp;b=2",
+    "https://example.com/?c=1&amp;d=2", "/p/?e=1&amp;lt=2"]) {
+    assert.ok(html.includes(`href="${address}"`), address);
+  }
+  assert.ok(html.includes('src="/i.png?a=1&amp;b=2"'));
+});
+
+const graphics = `{{< pseudocode >}}\\begin{algorithm}\\end{algorithm}{{< /pseudocode >}}
+{{< plot format="csv" x="a" y="b" >}}
+a,b
+1,2
+{{< /plot >}}`;
+
+test("every CDN file has the hash of its exact address", (t) => {
+  const tags = (html) => html.match(/<(script|link)[^>]*cdn\.jsdelivr\.net[^>]*>/g);
+  const pinned = tags(build(t, graphics).html());
+  assert.equal(pinned.length, 5);
+  for (const tag of pinned) {
+    assert.match(tag, /crossorigin="anonymous" integrity="sha384-[\w+/]{64}"/);
+  }
+  const other = tags(build(t, graphics, {
+    "data/cdn.yaml": 'd3:\n  base: "https://cdn.jsdelivr.net/npm/d3@7.8.5/dist"\n'
+      + '  files:\n    js: "d3.min.js"\n',
+  }).html()).filter((tag) => tag.includes("d3@7.8.5/dist/d3.min.js"));
+  assert.equal(other.length, 1);
+  assert.match(other[0], /crossorigin="anonymous"/);
+  assert.doesNotMatch(other[0], /integrity/);
+});
+
+test("a site that hosts the runtimes contacts no other host", (t) => {
+  const html = build(t, graphics, {}, "[params]\n  selfHostAssets = true\n").html();
+  assert.match(html, /src="\/vendor\/pseudocode\/pseudocode\.min\.js"/);
+  assert.doesNotMatch(html, /jsdelivr|cloudflare/);
+  const [sheet] = html.match(/\/css\/vendor\/pseudocode[^"]*\.css/);
+  assert.ok(sheet);
+  assert.doesNotMatch(readFileSync(join(root, "src/assets/css/vendor/pseudocode.css"), "utf8"),
+    /@import (url|")|https?:/);
 });

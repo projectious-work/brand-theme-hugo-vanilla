@@ -1144,6 +1144,16 @@ test("a heat map of numbers keeps its scale without a colour column or first val
   await expect(cells).toHaveCount(9);
   const original = await fills();
   expect(new Set(original).size).toBe(9);
+  // The file has its lowest value in the first row and its highest in the fifth.
+  for (const [mode, low, high] of [
+    ["navy", "rgb(32, 53, 77)", "rgb(77, 112, 152)"],
+    ["dark", "rgb(26, 43, 62)", "rgb(77, 112, 152)"],
+    ["light", "rgb(226, 233, 242)", "rgb(116, 144, 178)"],
+  ]) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    const colors = await fills();
+    expect([colors[0], colors[4]], mode).toEqual([low, high]);
+  }
 
   const change = (name) => page.locator(".plot[data-type='heatmap']").evaluate((figure, step) => {
     if (step === "no column") figure.dataset.color = "";
@@ -1222,22 +1232,14 @@ test("the command palette opens on a page with a recording", async ({ page }, te
 
 for (const mode of ["light", "navy", "dark"]) {
   test(`kitchen sink renders every component in ${mode} under the policy`, async ({ page }) => {
-    // pseudocode.js asks another host for a KaTeX style sheet that this page
-    // already has from the pinned package.
     const violations = [];
     page.on("console", (message) => {
-      if (message.type() === "error" && !message.text().includes("cdnjs.cloudflare.com")) {
-        violations.push(message.text());
-      }
+      if (message.type() === "error") violations.push(message.text());
     });
     page.on("pageerror", (error) => violations.push(error.message));
     await page.addInitScript(() => document.addEventListener(
       "securitypolicyviolation",
-      (event) => {
-        if (!event.blockedURI.includes("cdnjs.cloudflare.com")) {
-          console.error(`${event.violatedDirective} ${event.blockedURI}`);
-        }
-      },
+      (event) => console.error(`${event.violatedDirective} ${event.blockedURI}`),
     ));
     await page.goto("docs/examples/kitchen-sink/");
     await page.evaluate((value) => window.pwTheme.set(value), mode);
@@ -1313,4 +1315,79 @@ test("a faulty JSXGraph source does not stop the other graphics", async ({ page 
   }));
   await page.goto("docs/examples/kitchen-sink/");
   await expect(page.locator(".wavedrom svg").first()).toBeVisible();
+});
+
+// The policy of this site would block these cases and hide a fault.
+test.describe("without a policy", () => {
+  test.use({ bypassCSP: true });
+
+  test("a colour column of a plot cannot contact another host", async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith("desktop"));
+    const requests = [];
+    page.on("request", (request) => requests.push(request.url()));
+    await page.goto("docs/features/diagrams/");
+    const plot = page.locator(".plot[data-type='scatter']");
+    const draw = (colors) => plot.evaluate((figure, values) => {
+      const source = figure.querySelector(".plot__data");
+      source.textContent = JSON.stringify(JSON.parse(source.textContent)
+        .map((row, index) => ({ ...row, team: values[index % values.length] })));
+      figure.dataset.color = "team";
+      document.dispatchEvent(new Event("pw:mode"));
+      return [...figure.querySelectorAll("g[aria-label='dot'] circle")]
+        .map((node) => node.getAttribute("fill"));
+    }, colors);
+
+    for (const value of [
+      "url(https://plot.invalid/a.svg#a)", "var(--x, url(https://plot.invalid/b.svg#a))",
+      "var(--x, u\\72l(https://plot.invalid/c.svg#a))",
+      "color-mix(in srgb, red, URL(https://plot.invalid/d.svg#a))",
+    ]) {
+      const fills = await draw([value]);
+      expect(fills.length, value).toBeGreaterThan(0);
+      expect(fills.filter((fill) => !/^(#|rgb)/.test(fill)), value).toEqual([]);
+    }
+    // A heat map without a colour column uses "value".
+    const cells = await page.locator(".plot[data-type='heatmap']").evaluate((figure) => {
+      const source = figure.querySelector(".plot__data");
+      source.textContent = JSON.stringify(JSON.parse(source.textContent)
+        .map((row) => ({ ...row, value: "url(https://plot.invalid/e.svg#a)" })));
+      figure.dataset.color = "";
+      document.dispatchEvent(new Event("pw:mode"));
+      return figure.querySelector("g[aria-label='cell']").outerHTML;
+    });
+    expect(cells).not.toContain("plot.invalid");
+    // Real colours still work as they are.
+    expect(new Set(await draw(["red", "#00ff00", "var(--chart-1)"])))
+      .toEqual(new Set(["red", "#00ff00", "var(--chart-1)"]));
+    await page.waitForTimeout(200);
+    expect(requests.filter((url) => url.includes("plot.invalid"))).toEqual([]);
+  });
+
+  test("WaveDrom ignores an element of a drawing with its id", async ({ page }) => {
+    await page.addInitScript(() => document.addEventListener("readystatechange", () => {
+      if (document.readyState !== "interactive") return;
+      // An expression is no JSON5, so WaveDrom evaluates the text of the element.
+      document.querySelector("[data-wavedrom] script").textContent =
+        '{signal:[{name:"a",wave:"p".repeat(3)}]}';
+      document.body.insertAdjacentHTML("afterbegin", `<svg>
+        <text id="InputJSON_0">(window.injected = 1, {signal:[]})</text>
+        <text id="WaveDrom_Display_1"></text></svg>`);
+    }));
+    await page.goto("docs/examples/kitchen-sink/");
+    await expect(page.locator("[data-wavedrom] #WaveDrom_Display_2 svg g[id^='wavelane_draw']"))
+      .toHaveCount(1);
+    expect(await page.evaluate(() => window.injected)).toBeUndefined();
+  });
+});
+
+test("a changed CDN file does not run", async ({ page }) => {
+  await page.route("**/d3.min.js", (route) => route.fulfill({
+    headers: { "access-control-allow-origin": "*" },
+    contentType: "text/javascript",
+    body: "window.injected = 1; window.d3 = {};",
+  }));
+  await page.goto("docs/features/diagrams/");
+  await expect(page.locator(".mermaid svg").first()).toBeVisible();
+  expect(await page.evaluate(() => [window.injected, typeof window.d3]))
+    .toEqual([undefined, "undefined"]);
 });

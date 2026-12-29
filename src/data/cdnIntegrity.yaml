@@ -1,0 +1,17 @@
+# Subresource Integrity of the files in cdn.yaml, by exact address. Generated:
+# run "node scripts/check-cdn.mjs --write" after a change of cdn.yaml.
+"https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css": "sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ"
+"https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js": "sha384-ykMNcWQhhTUb0YV9SPpPUFURHZ+tWmubkakGBP+OgNK/UXdO2gtzglWx0Rj9hnO3"
+"https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js": "sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+"https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.min.js": "sha384-aBQXj4hK6Jm05i7aQAsUV3bLdSUrHX1BGYfMB0166TtWt/RRaw+h0Eelme9OCOvy"
+"https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js": "sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"
+"https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js": "sha384-JUpn2GgRr0gxU0xOBd8D8P634jhRCwobtG8G2MMEkX1RnGJ7/FJNnuukpfT+H2w1"
+"https://cdn.jsdelivr.net/npm/jsxgraph@1.13.2/distrib/jsxgraphcore.js": "sha384-K4VGdllJwT2I7folizEVvC05/Gsr8ZkimPDyDMUicCXnvGkWuQA6VpkcHGq4wqKt"
+"https://cdn.jsdelivr.net/npm/jsxgraph@1.13.2/distrib/jsxgraph.css": "sha384-9uM/mDrXk2tcSbVL8CXbeAvDQkSFb6nHlqEtCW4m9cwY8wVf4oQwmRKLDg7yYkMg"
+"https://cdn.jsdelivr.net/npm/wavedrom@3.6.2/wavedrom.min.js": "sha384-ncfxffCQMlOVAFAm8XeVvWanWRFRjO0bSaWzIhXahF3ccvNhb9DhR5hr5wbSZATi"
+"https://cdn.jsdelivr.net/npm/wavedrom@3.6.2/skins/default.js": "sha384-qAj0s10USXrmh9F5d2oG61vkBCv24oWm4OKjXnNKUbcMAahaHAjNP0VTVvRtIHOJ"
+"https://cdn.jsdelivr.net/npm/smiles-drawer@2.4.1/dist/smiles-drawer.min.js": "sha384-TQRv1XqGLh2YAsADJ9/Lf0WIoJf8XVQxJr7cI7O/ZQxJNZUVyZ6dw+GrPi6YanTd"
+"https://cdn.jsdelivr.net/npm/pseudocode@2.4.1/build/pseudocode.min.js": "sha384-i3+YbLfC66kxqBVtgH6I+lEFAr+57mVZY/MSthCK/oTPo0rWCRzW/kSg2mJnTKLs"
+"https://cdn.jsdelivr.net/npm/pseudocode@2.4.1/build/pseudocode.min.css": "sha384-ff9LEHNvuDqxJT/JRjAeQ1cWTWambRLe5j49SnOzhaotb23KEQkCanV+ooL+ch4k"
+"https://cdn.jsdelivr.net/npm/asciinema-player@3.17.0/dist/bundle/asciinema-player.min.js": "sha384-s55nTYAdrPwGWmKKQ1lCnoB8H9LbqmsXsqqqPAHK2+T5h9IfI2dTXTDXJcZnySJD"
+"https://cdn.jsdelivr.net/npm/asciinema-player@3.17.0/dist/bundle/asciinema-player.css": "sha384-05cmIVRzN7mR7nmqajPpGPUPqJ5VyTAGHL1xJuiGWfhpWDp5hEfBk50kr21f3ILM"

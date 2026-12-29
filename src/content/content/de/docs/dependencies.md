@@ -24,7 +24,8 @@ icon = "list"
 | nbconvert | 7.18.0 | optionale Notebook-Konvertierung |
 
 Exakte npm-Transitive stehen in `package-lock.json`, Browser-Pins in
-`data/cdn.yaml`, Python-Pins in `scripts/requirements.txt`. IBM Plex Mono enthält
+`data/cdn.yaml`, Python-Pins in `scripts/requirements.txt`. Die Seiten laden die Browser-Dateien mit
+den Prüfsummen aus `data/cdnIntegrity.yaml`. IBM Plex Mono enthält
 normale und kursive Schnitte in 400, 500, 600 und 700. Dadurch verwendet die
 Syntaxhervorhebung echte Schriftschnitte statt vom Browser synthetisierter
 Varianten. Schrift- und FlexSearch-Lizenzen werden mit den Assets ausgeliefert.

@@ -104,7 +104,8 @@ Remove machine-specific replacements and run `hugo mod tidy` before releasing.
 ## Offline and restricted-network builds
 
 Set `params.selfHostAssets = true` and mirror the pinned files listed in
-`data/cdn.yaml` under `static/vendor/<package>/`. Vendor remote D2 icons and any
+`data/cdn.yaml` under `static/vendor/<package>/`. The style sheet of pseudocode.js is
+part of the theme. Vendor remote D2 icons and any
 URL-loaded diagram source as local project files. Tectonic-style package
 downloads are not part of this theme's Typst pipeline; Typst Universe packages
 must already be cached or vendored for a completely offline clean build.
