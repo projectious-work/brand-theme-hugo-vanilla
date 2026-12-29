@@ -1191,3 +1191,67 @@ test("markup in the search address is not rendered", async ({ page }) => {
   await expect(page.locator("[data-search-page] input")).toHaveValue(/<img/);
   await expect(page.locator("#injected")).toHaveCount(0);
 });
+
+test("a repeated search term does not multiply the results", async ({ page }) => {
+  await page.goto(`search/?q=${"a%20".repeat(30)}mark`);
+  await expect(page.locator("[data-search-count]")).not.toBeEmpty();
+  const results = page.locator("[data-search-page] .results");
+  await expect(results.locator("mark").first()).toBeVisible();
+  expect((await results.innerHTML()).length).toBeLessThan(200_000);
+  expect(await results.locator("a *").evaluateAll((nodes) =>
+    nodes.filter((node) => !["DIV", "SPAN", "MARK"].includes(node.tagName)).length)).toBe(0);
+});
+
+test("a malformed fragment does not stop the page scripts", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("docs/features/diagrams/#%");
+  await expect(page.locator("[data-back-to-top]")).toHaveAttribute("data-visible", /true|false/);
+  await page.evaluate(() => { location.hash = "#%E0%A4%A"; });
+  await page.waitForTimeout(100);
+  expect(errors).toEqual([]);
+});
+
+test("invalid stored settings neither run code nor stop the page", async ({ page }) => {
+  for (const [stored, contrast] of [
+    ["null", null], ["5", null], ['{"a b<":"1"}', null],
+    ['{"onclick":"1","data-search-index":"data:,x","data-contrast":"high"}', "high"],
+  ]) {
+    await page.goto("");
+    await page.evaluate((value) => localStorage.setItem("pw:a11y", value), stored);
+    await page.reload();
+    expect(await page.evaluate(() => ({
+      ready: Boolean(window.pwTheme),
+      click: document.documentElement.getAttribute("onclick"),
+      index: document.documentElement.dataset.searchIndex.endsWith("/index.json"),
+      contrast: document.documentElement.getAttribute("data-contrast"),
+    })), stored).toEqual({ ready: true, click: null, index: true, contrast });
+  }
+});
+
+test.describe("without a policy", () => {
+  test.use({ bypassCSP: true });
+
+  test("a graphics source from another host is only data", async ({ page }) => {
+    // Put hostile sources into the page, as a shortcode with `url` would. Deferred
+    // scripts run after "interactive".
+    await page.addInitScript(() => document.addEventListener("readystatechange", () => {
+      if (document.readyState !== "interactive") return;
+      document.querySelector("[data-wavedrom]").dataset.remote = "";
+      document.querySelector("[data-wavedrom] script").textContent =
+        JSON.stringify("(document.title = 'ran', {signal: []})");
+      document.querySelector("[data-jsxgraph] script").textContent = JSON.stringify({
+        elements: [{
+          type: "text", parents: [0, 0, "<img src=x onerror=\"document.title='ran'\">"],
+        }, {
+          type: "point", parents: [1, 1], attributes: { name: "<img src=x id=injected>" },
+        }],
+      });
+    }));
+    await page.goto("docs/examples/kitchen-sink/");
+    await expect(page.locator(".jxgbox")).toContainText("img src=x");
+    await expect(page.locator(".wavedrom")).toContainText("not WaveJSON");
+    await expect(page.locator(".jxgbox img, #injected")).toHaveCount(0);
+    await expect(page).not.toHaveTitle("ran");
+  });
+});

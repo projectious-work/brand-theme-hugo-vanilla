@@ -28,6 +28,18 @@ All notable changes to this project are documented in this file.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
 - The label of a primary button that is a link stays white on hover in dark.
 
+### Security
+
+- A link to the search page with a repeated term no longer crashes the browser tab.
+- WaveDrom and JSXGraph sources can no longer run code in the page: a source cannot
+  leave its element, and names and texts of JSXGraph show HTML as text. A WaveDrom
+  source from a `url` must be WaveJSON, not another JavaScript expression.
+- The build stops when a D2, Graphviz or Typst drawing contains a script, an event
+  handler, a `javascript:` link or an embedded page.
+- Markdown links with `javascript:`, `vbscript:` or `data:` are blocked.
+- A malformed address fragment or stored setting no longer stops the page scripts,
+  and a stored setting cannot set an event handler.
+
 ## [v0.5.1] — 2026-12-28
 
 ### Changed

@@ -276,6 +276,7 @@ if rg -n 'href="/(?!brand-theme-hugo-vanilla)' \
   exit 1
 fi
 
+node --test "$ROOT_DIR/tests/active-content.test.mjs"
 "$ROOT_DIR/node_modules/.bin/playwright" test
 
 echo "Verification passed (artifact $HASH_A)"

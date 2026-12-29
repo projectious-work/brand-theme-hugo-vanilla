@@ -29,16 +29,32 @@
     try {
       return parseJSON5(source.textContent);
     } catch {
-      // Other JavaScript, for example an expression, still needs WaveDrom.
+      // Other JavaScript, for example an expression, still needs WaveDrom. A
+      // source from another host may only be data.
+      if (source.closest("[data-remote]")) {
+        return { signal: [{ name: "Error: the source is not WaveJSON" }] };
+      }
       return WaveDrom.eva(source.id);
     }
   }
 
+  // JSXGraph writes texts and names as HTML. A space after "<" keeps
+  // comparisons in formulas and leaves no tag.
+  function withoutTags(value) {
+    if (typeof value === "string") return value.replace(/<(?=[a-z/!?])/gi, "< ");
+    if (Array.isArray(value)) return value.map(withoutTags);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value)
+        .map(([key, item]) => [key, withoutTags(item)]));
+    }
+    return value;
+  }
+
   function renderJSXGraph(figure) {
     const host = figure.querySelector(".jxgbox");
-    const config = JSON.parse(sourceText(
+    const config = withoutTags(JSON.parse(sourceText(
       figure.querySelector(".domain-graphic__source"),
-    ));
+    )));
     const board = JXG.JSXGraph.initBoard(host.id, {
       boundingbox: config.boundingBox || [-5, 5, 5, -5],
       axis: config.axis ?? true,

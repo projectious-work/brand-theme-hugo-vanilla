@@ -84,10 +84,16 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function highlight(text, q) {
-    var terms = q.split(/\s+/).filter(Boolean).map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
-    var out = esc(text);
-    terms.forEach(function (t) { out = out.replace(new RegExp('(' + t + ')', 'gi'), '<mark>$1</mark>'); });
-    return out;
+    /* One pass over the plain text, longest term first. A pass per term also
+       matched inside the <mark> tags of the passes before it, so a link with a
+       repeated term made the output grow until the tab crashed. */
+    var terms = q.split(/\s+/).filter(Boolean)
+      .sort(function (a, b) { return b.length - a.length; })
+      .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    if (!terms.length) return esc(text);
+    return String(text).split(new RegExp('(' + terms.join('|') + ')', 'gi'))
+      .map(function (part, i) { return i % 2 ? '<mark>' + esc(part) + '</mark>' : esc(part); })
+      .join('');
   }
 
   function render(container, results, q, empty) {

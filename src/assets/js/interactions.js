@@ -170,6 +170,10 @@
        sidebar's page link instead of the TOC's headings. */
     const tocLinks = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
     const targets = tocLinks.map(function (a) { return d.getElementById(decodeURIComponent(a.hash.slice(1))); }).filter(Boolean);
+    /* A malformed fragment such as "#%" makes decodeURIComponent throw. */
+    const fragment = function () {
+      try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+    };
     let current = null;
     const mark = function (id) {
       if (id === current) return; current = id;
@@ -178,9 +182,9 @@
         else { a.removeAttribute('aria-current'); }
       });
     };
-    if (location.hash) { mark(decodeURIComponent(location.hash.slice(1))); }
+    if (fragment()) { mark(fragment()); }
     window.addEventListener('hashchange', function () {
-      if (location.hash) mark(decodeURIComponent(location.hash.slice(1)));
+      if (fragment()) mark(fragment());
     });
     var io = new IntersectionObserver(function (entries) {
       var visible = entries.filter(function (e) { return e.isIntersecting; })

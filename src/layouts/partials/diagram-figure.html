@@ -2,6 +2,13 @@
 {{- $path := printf "static/_generated/graphics/%s.svg" $hash -}}
 {{- $svg := os.ReadFile $path -}}
 {{- if not $svg }}{{ errorf "Generated %s SVG %q is missing; run the project graphics build before Hugo" .backend $path }}{{ end -}}
+{{- /* D2 and Graphviz copy links and HTML from their source into the SVG, and the
+       source can come from another host. Stop the build at anything that runs. */ -}}
+{{- if findRE `(?i)<(script|iframe|object|embed)[\s/>]` $svg 1 }}{{ errorf "The %s source of %q creates active content: %s" .backend $path "script or embedded page" }}{{ end -}}
+{{- range findRE `(?i)<[a-z](?:[^>"']|"[^"]*"|'[^']*')*>` $svg -}}
+  {{- if findRE `(?i)[\s/"']on[a-z]+\s*=` (replaceRE `"[^"]*"|'[^']*'` `""` .) 1 }}{{ errorf "The %s source of %q creates active content: %s" $.backend $path . }}{{ end -}}
+  {{- if findRE `(?i)(java|vb)script:` (replaceRE `[\s\x00-\x1f]` "" (htmlUnescape .)) 1 }}{{ errorf "The %s source of %q creates active content: %s" $.backend $path . }}{{ end -}}
+{{- end -}}
 <figure class="graphic graphic--generated" data-graphic-backend="{{ .backend }}">
   <div class="graphic__media graphic__media--inline" role="img"
     aria-label="{{ .alt | default (printf "%s diagram" (upper .backend)) }}">{{ $svg | safeHTML }}</div>
