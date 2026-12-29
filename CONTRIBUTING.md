@@ -147,6 +147,11 @@ has two steps:
    ./scripts/release.sh vX.Y.Z
    ```
 
+   In the aibox container, run `./scripts/release-in-container.sh vX.Y.Z` instead.
+   It installs what a container restart removes, checks the GitHub login, and runs
+   `release.sh` in a clean clone of `main` below `/workspace/temp`. With `--check`
+   it runs all checks and publishes nothing.
+
 The script stops when the release text is missing or incomplete. It verifies
 deterministic output and browser baselines, packages the theme with its software
 bill of materials, tags the squash commit with an annotated tag, publishes the
