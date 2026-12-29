@@ -136,14 +136,21 @@ has two steps:
 
 1. Create `release/vX.Y.Z` from `main`. It holds one commit,
    `chore(release): vX.Y.Z`, with the changelog, version metadata and release
-   pages. Its pull request has the result of the penetration test. Squash-merge it after the owner approves.
+   pages. It also holds `docs/releases/vX.Y.Z.md`, the title and description of the
+   GitHub release with the sections of `DOC-061` in
+   `.standards/open-source-documentation-strategy.md`. Put this text and the result
+   of the penetration test into the pull request, so that the approval covers both.
+   Squash-merge it after the owner approves.
 2. From a clean, synchronized `main`, run:
 
    ```sh
    ./scripts/release.sh vX.Y.Z
    ```
 
-The script verifies deterministic output and browser baselines, packages the theme
-with its software bill of materials, tags the squash commit with an annotated tag,
-publishes the GitHub release and deploys that tagged commit to GitHub Pages.
+The script stops when the release text is missing or incomplete. It verifies
+deterministic output and browser baselines, packages the theme with its software
+bill of materials, tags the squash commit with an annotated tag, publishes the
+GitHub release with the approved text and deploys that tagged commit to GitHub
+Pages.
+After publication, compare the release page with the approved text.
 `--allow-untagged` is not part of the normal release process.

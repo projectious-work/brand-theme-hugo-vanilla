@@ -35,18 +35,12 @@ rg -q "^## \[$VERSION\] — [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md || {
   exit 1
 }
 
+TITLE="$(./scripts/release-text.sh title "$VERSION")"
+
 ./scripts/verify.sh
 ARCHIVE="$(./scripts/package-release.sh "$VERSION")"
 NOTES="$ROOT_DIR/.deploy/release/$VERSION-notes.md"
-awk -v version="$VERSION" '
-  $0 ~ "^## \\[" version "\\]" { found=1; next }
-  found && /^## \[/ { exit }
-  found { print }
-' CHANGELOG.md >"$NOTES"
-[[ -s "$NOTES" ]] || {
-  echo "error: extracted release notes are empty" >&2
-  exit 1
-}
+./scripts/release-text.sh body "$VERSION" >"$NOTES"
 
 if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; then
   [[ "$(git rev-list -n 1 "$VERSION")" == "$(git rev-parse HEAD)" ]] || {
@@ -62,7 +56,7 @@ if ! gh release view "$VERSION" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$VERSION" "$ARCHIVE" "$ARCHIVE.sha256" \
     "$ARCHIVE.cdx.json" \
     --repo "$REPO" \
-    --title "$VERSION" \
+    --title "$TITLE" \
     --notes-file "$NOTES" \
     --latest
 fi
