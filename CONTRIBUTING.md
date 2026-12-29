@@ -56,17 +56,20 @@ as `.standards/specification-layout-and-lifecycle.md` describes. A fix does not.
 |---|---|---|
 | Company standards and `standards.toml` | `standards.py` | `python3 .standards/standards.py check` |
 | Tokens against the brand export | `check-brand-tokens.mjs` | `node scripts/check-brand-tokens.mjs` |
-| JavaScript lint and static security analysis | ESLint | `npx eslint .` |
+| JavaScript lint and static security analysis | ESLint | `node scripts/lint.mjs` |
 | Shell format and lint | shfmt, ShellCheck | see `scripts/verify.sh` |
 | Secrets, vulnerabilities, licences | detect-secrets, npm audit, pip-audit | `./scripts/security-scan.sh` |
 | Builds, version archives, output contract | Hugo, ripgrep | `./scripts/build.sh` |
 | Behaviour, accessibility and visual baselines | Playwright | `npm run test:browser` |
 
+Each check prints how many items it covered and fails when there were none.
+
 The browser tests load the pinned runtimes from jsDelivr, so they need the network.
 
 ### Security test plan
 
-A vulnerability of severity high or above blocks a release.
+An open finding of severity medium or above blocks a release, unless the owner
+accepts it as an exception.
 
 | Class | Method | Tool | Gate |
 |---|---|---|---|
@@ -74,6 +77,14 @@ A vulnerability of severity high or above blocks a release.
 | Headers | Policy in a `meta` element, because GitHub Pages sets no headers | Playwright | every pull request |
 | Secrets | Scan of all tracked files | detect-secrets | every pull request |
 | Dependencies and licences | Advisory and licence scan | npm audit, pip-audit, `check-licences.mjs` | every pull request |
+
+A penetration test belongs to the preparation of each release, because the pages
+take input from the address bar and from other hosts. [SECURITY.md](SECURITY.md)
+lists these surfaces. A person or an agent with a fresh context, who did not write
+the change, runs it as `.standards/security-testing.md` describes (`SCT-022` to
+`SCT-025`): all surfaces before a major release and at least every 12 months,
+otherwise the surfaces that changed. The release pull request records the tested
+commit, the surfaces and the findings.
 
 These classes do not apply:
 
@@ -87,6 +98,16 @@ These classes do not apply:
 - Cryptography: none is used, apart from integrity hashes.
 - Containers: `.devcontainer/` is a development environment and is not published.
 - Agent tool abuse: the theme exposes no tools.
+
+## Dependencies
+
+- Look a new package up in its registry before you install it: exact name,
+  publisher, source repository, age and use. Put the result in the pull request.
+- A new version waits 7 days. `.npmrc` enforces this with npm 11.10 or newer, and
+  the scripts pass the same limit to `uv`. For `go.mod`, `scripts/requirements.txt`
+  and `src/data/cdn.yaml`, check the release date by hand and name it in the pull
+  request.
+- A version that fixes a known vulnerability does not wait. Name the advisory.
 
 ## Visual changes
 
@@ -115,7 +136,7 @@ has two steps:
 
 1. Create `release/vX.Y.Z` from `main`. It holds one commit,
    `chore(release): vX.Y.Z`, with the changelog, version metadata and release
-   pages. Squash-merge it after the owner approves.
+   pages. Its pull request has the result of the penetration test. Squash-merge it after the owner approves.
 2. From a clean, synchronized `main`, run:
 
    ```sh

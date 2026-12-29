@@ -18,6 +18,23 @@ Maintainers will acknowledge a complete report within five business days, assess
 severity and scope, and coordinate disclosure after a fix is available. Timelines
 may vary with complexity, but reporters will receive progress updates.
 
+## Surfaces and protections
+
+The theme has no server. Its external surface is the page in the reader's browser.
+Content, configuration and layouts come from the site's authors, who are trusted.
+
+| Surface | Threat (*STRIDE*) | Protection | State |
+|---|---|---|---|
+| `q` and `section` in the address of the search page | Tampering: script in a prepared link | The query is never written as HTML; titles and excerpts are escaped; a Content Security Policy without inline scripts on the documentation site | met: `src/assets/js/search.js`, tested in `tests/browser/theme.spec.js` |
+| Fragment of the address | Tampering | It is only compared with the headings of the page | partly met: a malformed fragment such as `#%` stops later page scripts |
+| Stored settings in the browser | Tampering, denial of service | The page works when storage is blocked | partly met: invalid stored values are not tested |
+| Runtimes from jsDelivr | Tampering, elevation of privilege | Exact versions, loaded only on pages that need them; sites can host them | partly met: no integrity hashes |
+| Feedback endpoint (optional) | Spoofing, repudiation, denial of service | Duties of the operator in `CONTRACT-feedback.md` | out of scope: external service |
+| Content of a page | Information disclosure | `private = true` is not access control | out of scope: a static site is public |
+| Release archive | Tampering | Checksum and bill of materials | partly met: no signature, see `SSC-013` in `standards.toml` |
+
+A site that uses the theme sets its own Content Security Policy.
+
 ## Security boundaries
 
 The theme produces a public static site. `private = true`, robots directives and
