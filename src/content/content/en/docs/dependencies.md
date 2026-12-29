@@ -12,7 +12,7 @@ build-time tools, browser-loaded libraries and bundled assets.
 
 | Component | Version | Delivery | Purpose | Licence |
 |---|---:|---|---|---|
-| Hugo | 0.128.0 minimum; verified with 0.173.2 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
+| Hugo | 0.158.0 minimum; verified with 0.173.2 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
 | Go | 1.22 module declaration | Build tool | Hugo Module resolution | BSD-3-Clause |
 | `@tailwindcss/cli` | 4.3.3 locked | npm development dependency | Compile utility CSS from Hugo build statistics | MIT |
 | `sass-embedded` | 2.2.0 locked | npm development dependency | Dart Sass, compiles the SCSS of the example site | MIT |

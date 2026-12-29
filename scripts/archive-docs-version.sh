@@ -36,6 +36,12 @@ if grep -q '<mark>.1</mark>' "$SOURCE_DIR/src/assets/js/search.js"; then
   cp "$ROOT_DIR/src/assets/js/search.js" "$SOURCE_DIR/src/assets/js/search.js"
 fi
 
+# Tags up to v0.5.1 hold reduced font files. Those of Source Sans 3 and IBM Plex Mono
+# may not carry the reserved font names. Publish the current, unchanged files instead.
+rm -rf "$SOURCE_DIR/src/static/fonts"
+cp -R "$ROOT_DIR/src/static/fonts" "$SOURCE_DIR/src/static/fonts"
+cp "$ROOT_DIR/src/assets/css/fonts.css" "$SOURCE_DIR/src/assets/css/fonts.css"
+
 build_archive() {
   HUGO_PARAMS_VERSION="$VERSION" \
     "$ROOT_DIR/scripts/hugo.sh" \

@@ -7,7 +7,7 @@ icon = "book"
 
 ## Voraussetzungen
 
-Hugo ab 0.128.0, Go für Hugo Modules, Node.js mit npm für Tailwind sowie Git.
+Hugo ab 0.158.0, Go für Hugo Modules, Node.js mit npm für Tailwind sowie Git.
 
 ## Installation
 

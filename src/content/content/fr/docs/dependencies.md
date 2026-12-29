@@ -7,7 +7,7 @@ icon = "list"
 
 | Composant | Version | Usage |
 |---|---:|---|
-| Hugo | 0.128.0 minimum; testé 0.173.2 | build |
+| Hugo | 0.158.0 minimum; testé 0.173.2 | build |
 | Go | 1.22 | modules |
 | Tailwind CLI | 4.3.3 | CSS |
 | `sass-embedded` | 2.2.0 | Dart Sass pour le SCSS du site d'exemple |

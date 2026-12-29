@@ -1,10 +1,10 @@
-# brand-theme-hugo-vanilla — v0.5.1
+# brand-theme-hugo-vanilla — v0.6.0
 
 A Hugo theme implementing the **projectious.work** brand system for documentation,
 change logs, taxonomy and marketing pages. Content authors write Markdown and shortcodes;
 the theme owns every piece of markup.
 
-Requires Hugo **0.128.0+**, Go and Git; the extended edition is not needed.
+Requires Hugo **0.158.0+**, Go and Git; the extended edition is not needed.
 Node.js/npm drives Tailwind and the integrated graphics pre-build. D2, Graphviz and Typst are optional and are
 needed only when uncached content uses their renderers.
 
