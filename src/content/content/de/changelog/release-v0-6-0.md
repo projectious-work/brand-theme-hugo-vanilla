@@ -23,8 +23,8 @@ eine Farbe je Reihe. Siehe
 
 Alle Schriften sind die unveränderten Dateien ihrer Herausgeber. Frühere Versionen
 enthielten auf lateinische Zeichen verkleinerte Dateien, die die reservierten Namen
-von Source Sans 3 und IBM Plex Mono nicht tragen dürfen. Die Originale sind größer; Browser
-laden nur die Dateien, die eine Seite nutzt.
+von Source Sans 3 und IBM Plex Mono nicht tragen dürfen. Die Originale sind größer;
+Browser laden nur die Dateien, die eine Seite nutzt.
 
 ## Sicherheit
 
@@ -45,10 +45,11 @@ Bibliotheken Code aus ihrer Quelle ausführen können.
 ## Aktualisieren
 
 Die meisten Websites müssen nichts ändern. Wer `wavedrom` oder `jsxgraph` mit `url`
-nutzt, lädt die Datei herunter, prüft sie und verwendet `src`. Wer Hugo auf eine Version unter 0.158.0
-festgelegt hat, aktualisiert zuerst Hugo. Wer in eigenem CSS eine Datei von
-Source Sans 3 oder Plus Jakarta Sans mit fester Schriftstärke nennt, verwendet jetzt
-`source-sans-3-latin-variable.woff2` oder `plus-jakarta-sans-latin-variable.woff2`.
+nutzt, lädt die Datei herunter, prüft sie und verwendet `src`. Wer Hugo auf eine
+Version unter 0.158.0 festgelegt hat, aktualisiert zuerst Hugo. Wer in eigenem CSS
+eine Datei von Source Sans 3 oder Plus Jakarta Sans mit fester Schriftstärke nennt,
+verwendet jetzt `source-sans-3-latin-variable.woff2` oder
+`plus-jakarta-sans-latin-variable.woff2`.
 
 Archiv, Prüfsumme und Stückliste stehen im
 [GitHub-Release v0.6.0](https://github.com/projectious-work/brand-theme-hugo-vanilla/releases/tag/v0.6.0).

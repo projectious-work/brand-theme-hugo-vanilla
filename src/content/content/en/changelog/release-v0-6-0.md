@@ -14,22 +14,23 @@ original form.
 
 In navy and deep, secondary, muted, link and status text is lighter. Links and
 accent text have their own tokens, `--color-text-link` and `--color-text-accent`.
-The Tailwind utility `text-accent` uses the second one. The borders of controls reach
-a contrast of 3:1, and charts have one colour for each series. See
-[Tailwind and design tokens](/docs/features/tailwind/).
+The Tailwind utility `text-accent` uses the second one. The borders of controls
+reach a contrast of 3:1, and charts have one colour for each series. See [Tailwind
+and design tokens](/docs/features/tailwind/).
 
 ## Fonts
 
 All fonts are the unchanged files of their publishers. Earlier versions had files
 reduced to Latin characters, which may not carry the reserved names of Source Sans 3
-and IBM Plex Mono. The original files are larger; browsers load only those a page uses.
+and IBM Plex Mono. The original files are larger; browsers load only those a page
+uses.
 
 ## Security
 
 The first penetration test of the theme found five problems, and all are fixed. The
 most important one: a prepared search link crashed the browser tab. The shortcodes
-`wavedrom` and `jsxgraph` no longer accept `url`, because both libraries can run code
-from their source.
+`wavedrom` and `jsxgraph` no longer accept `url`, because both libraries can run
+code from their source.
 
 ## Corrections
 
@@ -41,9 +42,9 @@ from their source.
 ## Upgrading
 
 Most sites need no change. If a page uses `wavedrom` or `jsxgraph` with `url`,
-download the file, check it, and use `src`. Update Hugo first if your build pins a version below
-0.158.0. If your own CSS names a file of Source Sans 3 or Plus Jakarta Sans with a
-fixed weight, use `source-sans-3-latin-variable.woff2` or
+download the file, check it, and use `src`. Update Hugo first if your build pins a
+version below 0.158.0. If your own CSS names a file of Source Sans 3 or Plus Jakarta
+Sans with a fixed weight, use `source-sans-3-latin-variable.woff2` or
 `plus-jakarta-sans-latin-variable.woff2`.
 
 Download the archive, checksum and bill of materials from the

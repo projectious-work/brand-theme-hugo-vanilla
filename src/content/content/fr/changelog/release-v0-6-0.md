@@ -16,14 +16,15 @@ Dans Navy et Deep, le texte secondaire et atténué, les liens et les textes d'�
 sont plus clairs. Les liens et le texte d'accent ont leurs propres jetons,
 `--color-text-link` et `--color-text-accent`. La classe Tailwind `text-accent`
 utilise le second. Les bordures des contrôles atteignent un contraste de 3:1 et les
-graphiques ont une couleur par série. Voir [Tailwind et jetons de design](/docs/features/tailwind/).
+graphiques ont une couleur par série. Voir [Tailwind et jetons de
+design](/docs/features/tailwind/).
 
 ## Polices
 
 Toutes les polices sont les fichiers inchangés de leurs éditeurs. Les versions
 précédentes contenaient des fichiers réduits aux caractères latins, qui ne peuvent
-pas porter les noms réservés de Source Sans 3 et IBM Plex Mono. Les fichiers d'origine sont plus
-lourds ; le navigateur ne charge que ceux qu'une page utilise.
+pas porter les noms réservés de Source Sans 3 et IBM Plex Mono. Les fichiers
+d'origine sont plus lourds ; le navigateur ne charge que ceux qu'une page utilise.
 
 ## Sécurité
 
@@ -44,10 +45,11 @@ bibliothèques peuvent exécuter du code de leur source.
 ## Mise à jour
 
 La plupart des sites n'ont rien à changer. Si une page utilise `wavedrom` ou
-`jsxgraph` avec `url`, téléchargez le fichier, vérifiez-le et utilisez `src`. Si votre build fixe une version de Hugo
-inférieure à 0.158.0, mettez d'abord Hugo à jour. Si votre CSS cite un fichier de
-Source Sans 3 ou Plus Jakarta Sans à graisse fixe, utilisez
-`source-sans-3-latin-variable.woff2` ou `plus-jakarta-sans-latin-variable.woff2`.
+`jsxgraph` avec `url`, téléchargez le fichier, vérifiez-le et utilisez `src`. Si
+votre build fixe une version de Hugo inférieure à 0.158.0, mettez d'abord Hugo à
+jour. Si votre CSS cite un fichier de Source Sans 3 ou Plus Jakarta Sans à graisse
+fixe, utilisez `source-sans-3-latin-variable.woff2` ou
+`plus-jakarta-sans-latin-variable.woff2`.
 
 L'archive, sa somme de contrôle et la nomenclature se trouvent dans la
 [version GitHub v0.6.0](https://github.com/projectious-work/brand-theme-hugo-vanilla/releases/tag/v0.6.0).
