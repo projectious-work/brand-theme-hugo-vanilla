@@ -8,4 +8,6 @@
 {{- $dest := partial "url.html" (dict "url" .Destination "page" .Page) -}}
 {{- $external := (urls.Parse $dest).IsAbs -}}
 {{- if $external }}{{ $external = ne (urls.Parse $dest).Host (urls.Parse site.BaseURL).Host }}{{ end -}}
-<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}{{ if $external }}{{ partial "icon.html" (dict "name" "external-link" "class" "ico--sm") }}{{ end }}</a>
+{{- /* safeURL keeps schemes such as tel:. Without it Hugo blocks the address. */ -}}
+{{- if not (findRE `(?i)^(javascript|vbscript|data):` (replaceRE `[\s\x00-\x1f]` "" $dest) 1) }}{{ $dest = $dest | safeURL }}{{ end -}}
+<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}{{ if $external }}{{ partial "icon.html" (dict "name" "external-link" "class" "ico--sm") }}{{ end }}</a>

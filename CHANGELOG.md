@@ -20,6 +20,12 @@ All notable changes to this project are documented in this file.
   identity accent is not a text colour. `bg-accent` and `border-accent` stay.
 - Source Sans 3 is one variable file. The three files with fixed weights are gone.
 
+### Removed
+
+- The shortcodes `wavedrom` and `jsxgraph` no longer accept `url`, because both
+  libraries run parts of their source as code. The build stops with an error.
+  Download the file, check it, and use it with `src`.
+
 ### Fixed
 
 - Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM instead
@@ -27,6 +33,18 @@ All notable changes to this project are documented in this file.
   are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
 - The label of a primary button that is a link stays white on hover in dark.
+
+### Security
+
+- A link to the search page with a repeated term no longer crashes the browser tab.
+  The documentation archives of older versions get the corrected search file too.
+- A WaveDrom source can no longer leave its script element, and a faulty JSXGraph
+  source no longer stops the other graphics of the page.
+- The build stops when a D2, Graphviz or Typst drawing contains a script, an event
+  handler, a `javascript:` link or an embedded page.
+- Markdown links with `javascript:`, `vbscript:` or `data:` are blocked.
+- A malformed address fragment or stored setting no longer stops the page scripts,
+  and a stored setting cannot set an event handler.
 
 ## [v0.5.1] — 2026-12-28
 

@@ -28,9 +28,14 @@
   else if (darkScheme.addListener) { darkScheme.addListener(followSystem); }
 
   var a11y = {};
-  try { a11y = JSON.parse(localStorage.getItem(A) || '{}'); } catch (e) {}
+  try { a11y = JSON.parse(localStorage.getItem(A)); } catch (e) {}
+  if (!a11y || typeof a11y !== 'object') { a11y = {}; }
+  /* Other pages of the same origin can write to this storage. Restore only
+     attributes that a menu can set, never an event handler or the search index. */
   Object.keys(a11y).forEach(function (k) {
-    if (a11y[k]) { html.setAttribute(k, a11y[k]); } else { html.removeAttribute(k); }
+    if (!/^data-[a-z][a-z0-9-]*$/.test(k) || k === 'data-search-index') { delete a11y[k]; }
+    else if (a11y[k]) { html.setAttribute(k, a11y[k]); }
+    else { html.removeAttribute(k); }
   });
 
   window.pwTheme = {

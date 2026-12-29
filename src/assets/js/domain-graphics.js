@@ -81,7 +81,14 @@
     });
   }
 
-  document.querySelectorAll("[data-jsxgraph]").forEach(renderJSXGraph);
+  document.querySelectorAll("[data-jsxgraph]").forEach((figure) => {
+    // A faulty source must not stop the other graphics of the page.
+    try {
+      renderJSXGraph(figure);
+    } catch (error) {
+      console.error("JSXGraph rendering failed", error);
+    }
+  });
   // WaveDrom.ProcessAll scans every DOM element and assumes any `type`
   // property is a string. Inline SVG elements can expose SVGAnimatedString
   // values instead, so render only the theme-owned WaveDrom sources.

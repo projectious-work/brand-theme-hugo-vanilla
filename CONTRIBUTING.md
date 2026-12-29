@@ -73,7 +73,7 @@ accepts it as an exception.
 
 | Class | Method | Tool | Gate |
 |---|---|---|---|
-| Output encoding, cross-site scripting | Rules against code built from strings; Hugo escapes templates; a Content Security Policy without inline scripts | ESLint, Playwright | every pull request |
+| Output encoding, cross-site scripting | Rules against code built from strings; Hugo escapes templates; a Content Security Policy without inline scripts | ESLint, Playwright, `tests/active-content.test.mjs` | every pull request |
 | Headers | Policy in a `meta` element, because GitHub Pages sets no headers | Playwright | every pull request |
 | Secrets | Scan of all tracked files | detect-secrets | every pull request |
 | Dependencies and licences | Advisory and licence scan | npm audit, pip-audit, `check-licences.mjs` | every pull request |

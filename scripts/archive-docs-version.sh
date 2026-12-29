@@ -30,6 +30,12 @@ cleanup() { git worktree remove --force "$SOURCE_DIR" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 ln -s "$ROOT_DIR/node_modules" "$SOURCE_DIR/node_modules"
 
+# In tags up to v0.5.1, a search link with a repeated term crashes the browser tab.
+# Publish those archives with the corrected search file; the tags stay unchanged.
+if grep -q '<mark>.1</mark>' "$SOURCE_DIR/src/assets/js/search.js"; then
+  cp "$ROOT_DIR/src/assets/js/search.js" "$SOURCE_DIR/src/assets/js/search.js"
+fi
+
 build_archive() {
   HUGO_PARAMS_VERSION="$VERSION" \
     "$ROOT_DIR/scripts/hugo.sh" \

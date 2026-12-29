@@ -22,8 +22,8 @@ generic drawing language.
 | Architecture or infrastructure | D2 | Fence, `.d2` file or URL | Build-integrated SVG |
 | Dependencies, trees or directed graphs | Graphviz/DOT | Fence, `.dot` file or URL | Build-integrated SVG |
 | Mathematical or technical figure | [Typst graphics](typst-graphics.md) | Fence, `.typ` file or URL | Build-integrated SVG |
-| Interactive mathematical construction | [JSXGraph](#interactive-mathematics-with-jsxgraph) | Inline JSON, file or URL | Browser-generated inline SVG |
-| Digital timing diagram | [WaveDrom](#digital-timing-with-wavedrom) | Inline WaveJSON, file or URL | Browser-generated inline SVG |
+| Interactive mathematical construction | [JSXGraph](#interactive-mathematics-with-jsxgraph) | Inline JSON or file | Browser-generated inline SVG |
+| Digital timing diagram | [WaveDrom](#digital-timing-with-wavedrom) | Inline WaveJSON or file | Browser-generated inline SVG |
 | Chemical structure | [SMILES Drawer](#chemical-structures-from-smiles) | Inline SMILES, file or URL | Browser-generated inline SVG |
 | Publication-style algorithm | [pseudocode.js](#algorithms-and-pseudocode) | Inline source, file or URL | Semantic HTML and KaTeX |
 | Finished SVG, PNG, WebP or JPEG | [Images](images.md) | File | Hugo image presentation |
@@ -470,8 +470,9 @@ and their attributes are passed to JSXGraph.
     caption="Drag the triangle vertices." */>}}{{</* /jsxgraph */>}}
 ```
 
-The same JSON can be placed directly inside the paired shortcode or loaded with
-`url`. Consult the [JSXGraph API](https://jsxgraph.org/docs/) for element types,
+The same JSON can be placed directly inside the paired shortcode. The shortcode
+accepts no `url`, because JSXGraph can run code from its source: download the
+file, check it, and use `src`. Consult the [JSXGraph API](https://jsxgraph.org/docs/) for element types,
 parents and attributes; the theme does not duplicate that reference.
 
 ## Digital timing with WaveDrom
@@ -489,7 +490,8 @@ clocks, signals, buses and register fields.
     title="Clock and request bus timing" */>}}{{</* /wavedrom */>}}
 ```
 
-Inline WaveJSON and build-time `url` input use the same shortcode.
+Inline WaveJSON uses the same shortcode. The shortcode accepts no `url`, because
+WaveDrom can run code from its source: download the file, check it, and use `src`.
 
 ## Chemical structures from SMILES
 
