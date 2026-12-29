@@ -43,7 +43,7 @@ contents and math passthrough.
 | Feature | Where it lives |
 |---|---|
 | Light / dark / system mode | `assets/js/theme.js`, `partials/mode-menu.html` |
-| Brand tokens | `assets/css/brand-tokens.css` — brand v4.2.0, checked against its export by `scripts/check-brand-tokens.mjs` |
+| Brand tokens | `assets/css/brand-tokens.css` — brand v4.3.0, checked against its export by `scripts/check-brand-tokens.mjs` |
 | Kitchen sink | `layout = "example"`, `example = "kitchen-sink"` — every component on one page |
 | Two darks in the mode menu | Light · Dark navy (default) · Dark deep · System — `assets/js/theme.js` sets `data-theme` + `data-surface` |
 | Auto-generated hierarchical sidebar | `partials/sidebar.html`, `sidebar-tree.html` (ordered by `weight`) |

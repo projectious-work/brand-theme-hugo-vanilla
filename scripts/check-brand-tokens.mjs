@@ -7,6 +7,7 @@ const root = new URL("..", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 const SYSTEM_DARK = "@media (prefers-color-scheme: dark)";
+const LIGHT = 'html[data-theme="light"]';
 const NAVY = '[data-theme="dark"]';
 const DEEP = '[data-theme="dark"][data-surface="deep"]';
 
@@ -19,13 +20,6 @@ const DIFFERENCES = {
   "--rim-1": "0 0 0 0 rgba(0,0,0,0)",
   "--rim-2": "0 0 0 0 rgba(0,0,0,0)",
   "--rim-3": "0 0 0 0 rgba(0,0,0,0)",
-};
-/* The brand's elevation rules deepen the shadow in dark but give no value. */
-const DARK_DIFFERENCES = {
-  ...DIFFERENCES,
-  "--shadow-1": "0 1px 3px rgba(0,0,0,0.40)",
-  "--shadow-2": "0 4px 12px rgba(0,0,0,0.50)",
-  "--shadow-3": "0 8px 24px rgba(0,0,0,0.60)",
 };
 
 /* Returns a map from selector (with its media query) to custom properties. */
@@ -75,28 +69,30 @@ const theme = parse(read("src/assets/css/brand-tokens.css"));
 
 const appearances = {
   light: [":root"],
-  "explicit light": [":root", 'html[data-theme="light"]'],
+  "explicit light": [":root", LIGHT],
   "system dark": [":root", `${SYSTEM_DARK} :root`],
   navy: [":root", NAVY],
   deep: [":root", NAVY, DEEP],
+  "light on a dark system": [":root", `${SYSTEM_DARK} :root`, LIGHT],
 };
 
 const errors = [];
 let compared = 0;
 for (const [appearance, selectors] of Object.entries(appearances)) {
-  const layers = (blocks, required) => Object.assign({}, ...selectors.map((selector) => {
+  // An explicit light page has the light values of the brand on every system.
+  const isLight = appearance.includes("light");
+  const layers = (blocks, required) => Object.assign({}, ...(required || !isLight ? selectors : [":root"]).map((selector) => {
     const block = blocks.get(selector);
     if (!block && required) throw new Error(`no block ${selector} in the token sheet`);
     return block;
   }));
   const actual = layers(theme, true);
   const expected = layers(brand, false);
-  const reviewed = appearance.endsWith("light") ? DIFFERENCES : DARK_DIFFERENCES;
   for (const [name, value] of Object.entries(expected)) {
     compared += 1;
     const want = resolve(value, expected);
     const have = name in actual ? resolve(actual[name], actual) : "missing";
-    if (have !== want && have !== normalize(reviewed[name] ?? want)) {
+    if (have !== want && have !== normalize(DIFFERENCES[name] ?? want)) {
       errors.push(`${appearance}: ${name} is ${have}, the brand has ${want}`);
     }
   }

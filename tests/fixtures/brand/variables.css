@@ -149,10 +149,14 @@
   --color-text-link-light: #3a5a82;  --color-text-link-navy: #93bfe4;  --color-text-link-deep: #93bfe4;
   --color-text-accent-light: #c04424;  --color-text-accent-navy: #fba37c;  --color-text-accent-deep: #fba37c;
   --color-border-light: #cdd0d5;  --color-border-navy: #2e4b68;  --color-border-deep: #263f5a;
+  --border-strong-light: #7490b2;  --border-strong-navy: #627a92;  --border-strong-deep: #627a92;
   --tag-bg-light: #dae2ec;  --tag-bg-navy: #20354d;  --tag-bg-deep: #1a2b3e;
   --tag-text-light: #1d3352;  --tag-text-navy: #c5daf0;  --tag-text-deep: #c5daf0;
   --tag-bg-accent-light: #fde0d5;  --tag-bg-accent-navy: #3d1e13;  --tag-bg-accent-deep: #3d1e13;
   --tag-text-accent-light: #6e2714;  --tag-text-accent-navy: #f09878;  --tag-text-accent-deep: #f09878;
+  --chart-1-light: #1d3352;  --chart-1-navy: #c5daf0;  --chart-1-deep: #c5daf0;
+  --chart-2-light: #e05232;  --chart-2-navy: #e05232;  --chart-2-deep: #e05232;
+  --chart-3-light: #546a82;  --chart-3-navy: #627a92;  --chart-3-deep: #627a92;
   --focus-ring-strong-light: #1d3352;  --focus-ring-strong-navy: #c5daf0;  --focus-ring-strong-deep: #c5daf0;
 
   /* Semantic colours. `-fg` is the status text: it clears AA on the
@@ -179,10 +183,14 @@
   --color-text-link: #3a5a82;   /* 6.72:1 */
   --color-text-accent: #c04424;   /* 4.87:1 */
   --color-border: #cdd0d5;
+  --border-strong: #7490b2;   /* 3.13:1 */
 
-  /* Tag pairs and the strong focus ring */
+  /* Tag pairs, chart series, and the strong focus ring */
   --tag-bg: #dae2ec;  --tag-text: #1d3352;   /* 9.75:1 */
   --tag-bg-accent: #fde0d5;  --tag-text-accent: #6e2714;   /* 8.56:1 */
+  --chart-1: #1d3352;   /* 12.10:1 */
+  --chart-2: #e05232;   /* 3.68:1 */
+  --chart-3: #546a82;   /* 5.30:1 */
   --focus-ring-strong: #1d3352;   /* 12.10:1 on --color-bg */
   --focus-ring-strong-width: 2px;  --focus-ring-strong-offset: 2px;
 
@@ -234,6 +242,9 @@
   --shadow-1: 0 1px 3px rgba(0,0,0,0.06);   /* Cards under hover */
   --shadow-2: 0 4px 12px rgba(0,0,0,0.08);   /* Popovers and dropdowns */
   --shadow-3: 0 8px 24px rgba(0,0,0,0.12);   /* Modals */
+  --shadow-1-light: 0 1px 3px rgba(0,0,0,0.06);  --shadow-1-navy: 0 1px 3px rgba(0,0,0,0.40);  --shadow-1-deep: 0 1px 3px rgba(0,0,0,0.40);
+  --shadow-2-light: 0 4px 12px rgba(0,0,0,0.08);  --shadow-2-navy: 0 4px 12px rgba(0,0,0,0.50);  --shadow-2-deep: 0 4px 12px rgba(0,0,0,0.50);
+  --shadow-3-light: 0 8px 24px rgba(0,0,0,0.12);  --shadow-3-navy: 0 8px 24px rgba(0,0,0,0.60);  --shadow-3-deep: 0 8px 24px rgba(0,0,0,0.60);
   --elevated-0: #f8f9fb;
   --elevated-1: #ffffff;
   --elevated-2: #ffffff;
@@ -400,11 +411,17 @@
     --color-text-link: #93bfe4;   /* 9.30:1 */
     --color-text-accent: #fba37c;   /* 9.15:1 */
     --color-border: #2e4b68;
+    --border-strong: #627a92;   /* 4.06:1 */
     --surface-2: #20354d;
-    --border-strong: #4d7098;
     --tag-bg: #20354d;  --tag-text: #c5daf0;   /* 8.74:1 */
     --tag-bg-accent: #3d1e13;  --tag-text-accent: #f09878;   /* 6.79:1 */
+    --chart-1: #c5daf0;   /* 10.05:1 */
+    --chart-2: #e05232;   /* 3.72:1 */
+    --chart-3: #627a92;   /* 3.23:1 */
     --focus-ring-strong: #c5daf0;   /* 10.83:1 on --color-bg */
+    --shadow-1: 0 1px 3px rgba(0,0,0,0.40);
+    --shadow-2: 0 4px 12px rgba(0,0,0,0.50);
+    --shadow-3: 0 8px 24px rgba(0,0,0,0.60);
     --elevated-0: #132440;
     --elevated-1: #1a2b3e;
     --elevated-2: #263f5a;
@@ -477,11 +494,17 @@
   --color-text-link: #93bfe4;   /* 9.30:1 */
   --color-text-accent: #fba37c;   /* 9.15:1 */
   --color-border: #2e4b68;
+  --border-strong: #627a92;   /* 4.06:1 */
   --surface-2: #20354d;
-  --border-strong: #4d7098;
   --tag-bg: #20354d;  --tag-text: #c5daf0;   /* 8.74:1 */
   --tag-bg-accent: #3d1e13;  --tag-text-accent: #f09878;   /* 6.79:1 */
+  --chart-1: #c5daf0;   /* 10.05:1 */
+  --chart-2: #e05232;   /* 3.72:1 */
+  --chart-3: #627a92;   /* 3.23:1 */
   --focus-ring-strong: #c5daf0;   /* 10.83:1 on --color-bg */
+  --shadow-1: 0 1px 3px rgba(0,0,0,0.40);
+  --shadow-2: 0 4px 12px rgba(0,0,0,0.50);
+  --shadow-3: 0 8px 24px rgba(0,0,0,0.60);
   --elevated-0: #132440;
   --elevated-1: #1a2b3e;
   --elevated-2: #263f5a;
@@ -502,9 +525,11 @@
   --color-surface: #131e2b;
   --color-border: #263f5a;
   --surface-2: #1a2b3e;
-  --border-strong: #3a5c7e;
   --tag-bg: #1a2b3e;  --tag-text: #c5daf0;   /* 10.05:1 */
   --tag-bg-accent: #3d1e13;  --tag-text-accent: #f09878;   /* 6.79:1 */
+  --chart-1: #c5daf0;   /* 11.74:1 */
+  --chart-2: #e05232;   /* 4.34:1 */
+  --chart-3: #627a92;   /* 3.78:1 */
   --focus-ring-strong: #c5daf0;   /* 12.62:1 on --color-bg */
   --elevated-0: #0e1720;
   --elevated-1: #131e2b;

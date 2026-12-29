@@ -37,7 +37,8 @@ Examples show real theme content. They contain no invented customers or ratings.
 ## Data visualization
 
 Charts and diagrams take their colours from the brand tokens and follow the
-appearance. A chart has a title and a description for screen readers.
+appearance. The series of a chart take `--chart-1` to `--chart-3` in this order. A
+chart has a title and a description for screen readers.
 
 ## Motion
 

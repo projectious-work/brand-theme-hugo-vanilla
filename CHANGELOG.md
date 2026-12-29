@@ -6,19 +6,29 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
-- `--color-text-link` and `--color-text-accent` from brand v4.2.0, also with
-  `-light`, `-navy` and `-deep`. High contrast mode has its own values for both.
+- `--color-text-link` and `--color-text-accent` from the brand, also with `-light`,
+  `-navy` and `-deep`. High contrast mode has its own values for both.
+- `--chart-1`, `--chart-2` and `--chart-3` for the three series of a chart.
+- `--border-strong`, `--chart-*` and `--shadow-*` also with `-light`, `-navy` and
+  `-deep`.
 
 ### Changed
 
-- The theme implements brand v4.2.0. In navy and deep, secondary and muted text is
+- The theme implements brand v4.3.0. In navy and deep, secondary and muted text is
   `#acbac6`, and the status texts are lighter: success `#7ec89d`, warning `#eeab57`,
   danger `#fba0a0`, info `#93bfe4`. All clear 4.5:1 on every elevation surface.
 - Links and accent text use the two new tokens. They are lighter in navy and deep.
   In light, the hover colour of links is `#c04424` instead of `#cc4528`.
 - The Tailwind utility `text-accent` resolves to `--color-text-accent`, because the
   identity accent is not a text colour. `bg-accent` and `border-accent` stay.
-- Source Sans 3 is one variable file. The three files with fixed weights are gone.
+- `--border-strong` is `#7490b2` in light and `#627a92` in navy and deep. It reaches
+  3:1 on the page and on a card. The filters of data tables, the links of a
+  pagination and the copy button of light code blocks use it too.
+- Charts use the chart series. A `chart` has one colour, `--chart-1`, instead of
+  orange or alternating bars. A `plot` with a grouping column takes the three series
+  in order.
+- Plus Jakarta Sans and Source Sans 3 are one variable file each. The files with
+  fixed weights are gone.
 
 ### Removed
 
@@ -28,9 +38,13 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
-- Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM instead
-  of Latin subsets, because a subset may not carry their reserved font names. They
-  are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
+- All fonts are the unchanged files of their publishers instead of Latin subsets. A
+  subset may not carry the reserved names of Source Sans 3 and IBM Plex Mono. The
+  files are larger: Source Sans 3 has 170 KB, Plus Jakarta Sans 61 KB, and each file
+  of IBM Plex Mono about 50 KB.
+- A page set to light on a system in dark mode has light menus, dialogs and shadows.
+  Before, they kept the dark surfaces.
+- The points of line and dot charts are no longer filled black in navy and deep.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
 - The label of a primary button that is a link stays white on hover in dark.
 

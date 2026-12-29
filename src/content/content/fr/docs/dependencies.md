@@ -14,7 +14,7 @@ icon = "list"
 | Playwright | 1.62.1 | tests navigateur |
 | ESLint | 10.17.0 | lint et analyse de sécurité des scripts |
 | Tabler Icons | 3.31.0 | catalogue complet d'icônes |
-| Plus Jakarta Sans | Fontsource 5.3.0 | police intégrée pour les titres |
+| Plus Jakarta Sans | 2.071 | police intégrée pour les titres |
 | Source Sans 3 | 3.052R | police intégrée pour le texte |
 | IBM Plex Mono | 2.5.0 | fontes intégrées pour le code |
 | FlexSearch | 0.8.143 | recherche locale |
