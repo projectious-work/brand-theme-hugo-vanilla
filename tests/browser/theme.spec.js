@@ -92,9 +92,16 @@ test("explicit light resets every dark brand token", async ({ page }) => {
     return {
       header: style.getPropertyValue("--header-bg").trim(),
       logo: style.getPropertyValue("--logo-accent").trim(),
+      menu: style.getPropertyValue("--elevated-2").trim(),
+      shadow: style.getPropertyValue("--shadow-2").trim(),
     };
   });
-  expect(tokens).toEqual({ header: "#f8f9fb", logo: "#e05232" });
+  expect(tokens).toEqual({
+    header: "#f8f9fb", logo: "#e05232", menu: "#ffffff",
+    shadow: "0 4px 12px rgba(0,0,0,0.08)",
+  });
+  await expect(page.locator(".menu__panel").first())
+    .toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
 
 test("pinned CDN media, math and diagrams render", async ({ page }, testInfo) => {
@@ -485,19 +492,19 @@ test("sidebar, table of contents and all three colour modes keep their contracts
   await page.evaluate(() => window.pwTheme.set("light"));
   expect(await resolved()).toEqual({
     theme: "light", surface: "navy", page: "#f8f9fb", raised: "#ffffff",
-    subtle: "#f0f3f8", border: "#cdd0d5", strong: "#bec2c8", text: "#142438",
+    subtle: "#f0f3f8", border: "#cdd0d5", strong: "#7490b2", text: "#142438",
   });
 
   await page.evaluate(() => window.pwTheme.set("dark"));
   expect(await resolved()).toEqual({
     theme: "dark", surface: "deep", page: "#0e1720", raised: "#131e2b",
-    subtle: "#1a2b3e", border: "#263f5a", strong: "#3a5c7e", text: "#c5daf0",
+    subtle: "#1a2b3e", border: "#263f5a", strong: "#627a92", text: "#c5daf0",
   });
 
   await page.evaluate(() => window.pwTheme.set("navy"));
   expect(await resolved()).toEqual({
     theme: "dark", surface: "navy", page: "#132440", raised: "#1a2b3e",
-    subtle: "#20354d", border: "#2e4b68", strong: "#4d7098", text: "#c5daf0",
+    subtle: "#20354d", border: "#2e4b68", strong: "#627a92", text: "#c5daf0",
   });
 });
 
@@ -1082,6 +1089,50 @@ test("neutral tags use the brand pair in every colour mode", async ({ page }, te
     const badge = page.locator(".badge:not(.badge--accent)").first();
     await expect(badge).toHaveCSS("color", foreground);
     await expect(badge).toHaveCSS("background-color", background);
+  }
+});
+
+test("control borders and chart series are visible in every colour mode", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  const inputs = [
+    ".searchbox input", ".data-table__controls input", ".data-table__controls select",
+  ];
+  const appearances = {
+    light: { border: "rgb(116, 144, 178)",
+      series: ["rgb(29, 51, 82)", "rgb(224, 82, 50)", "rgb(84, 106, 130)"] },
+    navy: { border: "rgb(98, 122, 146)",
+      series: ["rgb(197, 218, 240)", "rgb(224, 82, 50)", "rgb(98, 122, 146)"] },
+  };
+  appearances.dark = appearances.navy;
+
+  await page.goto("docs/features/data-driven-components/");
+  for (const [mode, { border }] of Object.entries(appearances)) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    for (const selector of inputs) {
+      const control = page.locator(selector).first();
+      await expect(control, `${mode} ${selector}`).toHaveCSS("border-top-color", border);
+      const background = await control.evaluate((node) => getComputedStyle(node).backgroundColor);
+      expect(contrast(border, background), `${mode} ${selector}`).toBeGreaterThanOrEqual(3);
+    }
+  }
+
+  await page.goto("docs/features/diagrams/");
+  await expect(page.locator(".plot__viewport > :is(svg, figure)")).toHaveCount(7);
+  for (const [mode, { series }] of Object.entries(appearances)) {
+    await page.evaluate((value) => window.pwTheme.set(value), mode);
+    for (const bar of await page.locator(".chart--bar rect").all()) {
+      await expect(bar, mode).toHaveCSS("fill", series[0]);
+    }
+    await expect(page.locator(".chart--line .chart__line"), mode).toHaveCSS("stroke", series[0]);
+    const surface = await page.locator(".chart__viewport").first()
+      .evaluate((node) => getComputedStyle(node).backgroundColor);
+    for (const color of series) {
+      expect(contrast(color, surface), `${mode} ${color}`).toBeGreaterThanOrEqual(3);
+    }
+    // The scale sorts the teams: Core, Data, Edge. The file has Core, Edge, Data.
+    const dots = await page.locator(".plot[data-type='scatter'] g[aria-label='dot'] circle")
+      .evaluateAll((nodes) => [...new Set(nodes.map((node) => getComputedStyle(node).fill))]);
+    expect(dots, mode).toEqual([series[0], series[2], series[1]]);
   }
 });
 

@@ -23,6 +23,7 @@ and will not be renamed without a major.
 | `--color-text-accent` | Accent text: a current item, a pressed control |
 | `--color-border` | Decorative divider — a card edge, a rule between rows |
 | `--border-strong` | Interactive boundary; meets WCAG 1.4.11 at 3:1 |
+| `--chart-1`, `--chart-2`, `--chart-3` | Chart series, in this order; there is no fourth |
 | `--color-accent` | Identity accent — marks, active states, rules. **Not text** |
 | `--color-accent-solid` | Accent fill carrying white text |
 | `--color-{info,success,warning,danger}` + `-bg` / `-fg` | Semantic triple; use `-fg` on the tint |
@@ -35,8 +36,8 @@ and will not be renamed without a major.
 | `--terminal-surface`, `--terminal-border`, `--terminal-light-surface` | Terminal output tokens |
 | `--tag-bg`, `--tag-text` | Neutral tag/badge pair; `--color-tag-{bg,fg}` are the older names |
 | `--tag-bg-accent`, `--tag-text-accent` | Accent tag/badge pair |
-| `--color-{bg,surface,border}-*`, `--color-text-{primary,secondary,muted,link,accent}-*`, `--tag-*-*`, `--focus-ring-strong-*` | The same role pinned to one appearance: `light`, `navy` or `deep` |
-| `--elevated-1..3` | Elevation surfaces paired with `--shadow-1..3` |
+| `--color-{bg,surface,border}-*`, `--color-text-{primary,secondary,muted,link,accent}-*`, `--tag-*-*`, `--border-strong-*`, `--chart-{1,2,3}-*`, `--shadow-{1,2,3}-*`, `--focus-ring-strong-*` | The same role pinned to one appearance: `light`, `navy` or `deep` |
+| `--elevated-1..3` | Elevation surfaces paired with `--shadow-1..3`; both change with the appearance |
 | `--focus-ring-strong`, `--focus-ring-strong-width`, `--focus-ring-strong-offset` | Strong focus ring: colour, width and offset |
 | `--hero-title-size`, `--hero-lede-size`, `--hero-pad-block` | Landing hero roles |
 | `--syntax-<role>`, `--syntax-<role>-light` | Ten syntax roles, both modes |

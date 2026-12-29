@@ -20,7 +20,7 @@ build-time tools, browser-loaded libraries and bundled assets.
 | ESLint, `@eslint/js` | 10.17.0, 10.0.1 locked | npm development dependency | Linting and static security analysis of the scripts | MIT |
 | `globals` | 17.15.1 locked | npm development dependency | Names of browser and Node.js globals for ESLint | MIT |
 | Tabler Icons | 3.31.0 locked | npm development dependency mounted into Hugo assets | Complete outline icon catalogue | MIT |
-| Plus Jakarta Sans | Fontsource 5.3.0 | Bundled WOFF2, Latin subset | Headings | SIL OFL 1.1 |
+| Plus Jakarta Sans | 2.071 | Bundled WOFF2, unchanged file of Tokotype | Headings | SIL OFL 1.1 |
 | Source Sans 3 | 3.052R | Bundled WOFF2, unchanged file of Adobe | Body text | SIL OFL 1.1 |
 | IBM Plex Mono | 2.5.0 | Bundled WOFF2, unchanged files of IBM | Code and syntax typography | SIL OFL 1.1 |
 | FlexSearch | 0.8.143 | Bundled browser asset | Local full-text search | Apache-2.0 |
@@ -57,8 +57,9 @@ SIL Open Font License 1.1. IBM Plex Mono includes normal and italic cuts at 400,
 500, 600 and 700 so syntax roles use real faces rather than browser-synthesized
 weight or oblique. Licence texts ship under `src/static/fonts/licenses/`.
 
-Do not subset Source Sans 3 or IBM Plex Mono. "Source" and "Plex" are reserved font
-names, and a subset is a modified font that may not carry them.
+Do not subset a font. "Source" and "Plex" are reserved font names, and a subset is
+a modified font that may not carry them. Plus Jakarta Sans has no reserved name, but
+the brand applies the same rule to it.
 `scripts/vendor-fonts.sh` checks every font file against its pinned hash.
 
 The theme's fallback SVG set follows Tabler geometry. The exact Tabler dependency

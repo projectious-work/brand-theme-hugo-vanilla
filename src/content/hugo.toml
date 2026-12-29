@@ -121,7 +121,7 @@ enableGitInfo = true
 
   [params.announcement]
     id = "v060"
-    text = "v0.6.0 is out — brand v4.2.0 and the original fonts."
+    text = "v0.6.0 is out — brand v4.3.0 and the original fonts."
     href = "/changelog/release-v0-6-0/"
     label = "Read the notes"
 

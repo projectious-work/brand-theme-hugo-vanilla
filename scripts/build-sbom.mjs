@@ -53,7 +53,8 @@ const [, flexsearch] = /FlexSearch\.js v([\d.]+)/.exec(
 // The font files that scripts/vendor-fonts.sh pins: name, version, package URL.
 const FONTS = [
   ["ibm-plex-mono", "2.5.0", "pkg:npm/%40ibm/plex-mono@2.5.0"],
-  ["plus-jakarta-sans", "5.3.0", "pkg:npm/%40fontsource/plus-jakarta-sans@5.3.0"],
+  ["plus-jakarta-sans", "2.071",
+    "pkg:github/tokotype/plusjakartasans@18d1cd2f7ea10481919d2f05c1f7064b7307fc26"],
   ["source-sans-3", "3.052R", "pkg:github/adobe-fonts/source-sans@3.052R"],
 ];
 
