@@ -70,6 +70,15 @@ test("a graphics source cannot leave its script element", (t) => {
   }
 });
 
+test("a WaveDrom or JSXGraph source from another host stops the build", (t) => {
+  for (const name of ["wavedrom", "jsxgraph"]) {
+    const { status, output } = build(t,
+      `{{< ${name} url="https://example.org/a.json" >}}{{< /${name} >}}`);
+    assert.notEqual(status, 0, name);
+    assert.match(output, new RegExp(`${name} shortcode does not accept url.*use src`));
+  }
+});
+
 test("a Markdown link cannot run a script", (t) => {
   const html = build(t,
     "[a](javascript:run(1)) [b](JaVaScRiPt:run(2)) [c](data:text/html,x) [d](tel:112)").html();

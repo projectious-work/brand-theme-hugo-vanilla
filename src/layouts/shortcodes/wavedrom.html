@@ -1,6 +1,13 @@
-{{- $source := partial "text-source.html" (dict "page" .Page "src" (.Get "src") "url" (.Get "url") "content" .Inner) -}}
+{{- /* WaveDrom runs parts of its source as code, so the source must not come from
+       another host. */ -}}
+{{- $source := "" -}}
+{{- if .Get "url" -}}
+  {{- errorf "The wavedrom shortcode does not accept url, because WaveDrom can run code from its source. Download %q, check it, and use src: %s" (.Get "url") .Position -}}
+{{- else -}}
+  {{- $source = partial "text-source.html" (dict "page" .Page "src" (.Get "src") "content" .Inner) -}}
+{{- end -}}
 {{- .Page.Store.Set "needsWaveDrom" true -}}
-<figure class="domain-graphic wavedrom" data-wavedrom{{ with .Get "url" }} data-remote{{ end }}
+<figure class="domain-graphic wavedrom" data-wavedrom
   aria-label="{{ .Get "title" | default "Digital timing diagram" }}">
   <script type="WaveDrom">{{ $source | jsonify | safeHTML }}</script>
   {{ with .Get "caption" }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end }}
