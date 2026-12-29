@@ -11,7 +11,7 @@ peuvent utiliser `font-display`, `font-sans`, `font-mono`, `bg-page`, `bg-surfac
 `border-default` et `border-accent`. `build.buildStats.enable = true` est requis.
 Tous les jetons CSS figurent dans `assets/css/brand-tokens.css`, fondé sur le
 [système de design projectious.work](https://github.com/projectious-work/brand)
-v4.0.0. `scripts/check-brand-tokens.mjs` compare chaque jeton avec l'export de la
+v4.2.0. `scripts/check-brand-tokens.mjs` compare chaque jeton avec l'export de la
 marque. Le système de design App de la marque concerne les applications et ne fait
 pas partie de ce thème.
 

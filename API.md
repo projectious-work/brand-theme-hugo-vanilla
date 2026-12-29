@@ -19,6 +19,8 @@ and will not be renamed without a major.
 | `--surface-2` | Surface one step up, for hover on a surface |
 | `--color-text-primary` | Body and heading text |
 | `--color-text-secondary` | Supporting text, metadata, markers |
+| `--color-text-link` | Links in running text |
+| `--color-text-accent` | Accent text: a current item, a pressed control |
 | `--color-border` | Decorative divider — a card edge, a rule between rows |
 | `--border-strong` | Interactive boundary; meets WCAG 1.4.11 at 3:1 |
 | `--color-accent` | Identity accent — marks, active states, rules. **Not text** |
@@ -33,7 +35,7 @@ and will not be renamed without a major.
 | `--terminal-surface`, `--terminal-border`, `--terminal-light-surface` | Terminal output tokens |
 | `--tag-bg`, `--tag-text` | Neutral tag/badge pair; `--color-tag-{bg,fg}` are the older names |
 | `--tag-bg-accent`, `--tag-text-accent` | Accent tag/badge pair |
-| `--color-{bg,surface,border}-*`, `--color-text-{primary,secondary,muted}-*`, `--tag-*-*`, `--focus-ring-strong-*` | The same role pinned to one appearance: `light`, `navy` or `deep` |
+| `--color-{bg,surface,border}-*`, `--color-text-{primary,secondary,muted,link,accent}-*`, `--tag-*-*`, `--focus-ring-strong-*` | The same role pinned to one appearance: `light`, `navy` or `deep` |
 | `--elevated-1..3` | Elevation surfaces paired with `--shadow-1..3` |
 | `--focus-ring-strong`, `--focus-ring-strong-width`, `--focus-ring-strong-offset` | Strong focus ring: colour, width and offset |
 | `--hero-title-size`, `--hero-lede-size`, `--hero-pad-block` | Landing hero roles |
@@ -50,7 +52,8 @@ Declared in `assets/css/theme-layer.css` and stable:
 | `bg-page` `bg-surface` `bg-subtle` | Page, surface, subtle backgrounds |
 | `text-hi` `text-lo` | Primary and secondary text |
 | `border-default` | Divider border |
-| `text-accent` `bg-accent-solid` | Accent |
+| `text-accent` | Accent text, `--color-text-accent` |
+| `bg-accent-solid` | Accent fill carrying white text |
 | `font-display` `font-sans` `font-mono` | The three roles |
 | `rounded-{sm,md,lg,xl}` | The radii ladder |
 

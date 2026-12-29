@@ -90,5 +90,6 @@ The browser and build suites must cover these formerly shipped defects:
 - code selection remains readable, and code and terminal surfaces remain
   visually distinct;
 - every `@font-face` URL resolves to a bundled file; run
-  `scripts/vendor-fonts.sh` to validate or restore the font set;
+  `scripts/vendor-fonts.sh` to check the files against their pinned hashes or to
+  restore missing ones;
 - syntax role weight and italic styling remain distinguishable in greyscale.

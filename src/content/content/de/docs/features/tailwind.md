@@ -12,7 +12,7 @@ Markdown-Autoren benötigen Tailwind nicht. Template-Entwickler können die in
 `build.buildStats.enable = true` muss aktiviert sein. Alle CSS-Variablen stehen in
 `assets/css/brand-tokens.css`; Grundlage ist das
 [projectious.work Brand-Design-System](https://github.com/projectious-work/brand)
-v4.0.0. `scripts/check-brand-tokens.mjs` vergleicht jedes Token mit dem Export der
+v4.2.0. `scripts/check-brand-tokens.mjs` vergleicht jedes Token mit dem Export der
 Marke. Das App-Designsystem der Marke gilt für Anwendungen und ist nicht Teil
 dieses Themes.
 

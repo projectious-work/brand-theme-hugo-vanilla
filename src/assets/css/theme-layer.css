@@ -14,6 +14,8 @@
   --color-default: var(--color-border);
   --color-accent: var(--color-accent);
   --color-accent-solid: var(--color-accent-solid);
+  /* text-accent only; bg-accent and border-accent keep the identity accent. */
+  --text-color-accent: var(--color-text-accent);
   --color-terminal: var(--terminal-surface);
 
   --radius-sm: 3px;

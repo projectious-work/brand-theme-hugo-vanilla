@@ -54,4 +54,4 @@ ai_services = ["Anthropic API (Claude Code)"]
 service_data_class = { "Anthropic API (Claude Code)" = "public" }
 
 [design]
-brand = "v4.0.0"
+brand = "v4.2.0"
