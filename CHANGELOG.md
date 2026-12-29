@@ -2,6 +2,35 @@
 
 All notable changes to this project are documented in this file.
 
+## [v0.6.1] — 2026-12-29
+
+### Changed
+
+- A plot with a numeric colour column, such as a heat map, uses one blue scale of the
+  brand from low to high instead of orange to grey.
+
+### Fixed
+
+- `&` in the address of a Markdown link, and of an image whose address starts with
+  `/`, is escaped once. Before, the server received `&amp;`.
+- `scripts/serve.sh` listens on this computer only, except in a container.
+- The release archive holds only committed files.
+- The documentation says that a page with `private = true` stays in `llms.txt`, RSS and
+  the print view.
+
+### Security
+
+- The build stops when a D2, Graphviz or Typst drawing contains a form, a page setting
+  such as `<meta>` or `<base>`, or a `data-` attribute. A D2 source from another host
+  could redirect the page or run code.
+- WaveDrom no longer takes an element of a drawing for its own source.
+- A colour column of a plot can no longer make the browser contact an address.
+- Files from jsDelivr have integrity hashes. A site that pins another version in its
+  own `data/cdn.yaml` loads it without a hash.
+- The theme ships the style sheet of pseudocode.js, which no longer loads another KaTeX
+  from cdnjs.cloudflare.com.
+- `scripts/check-cdn.mjs` looks for known vulnerabilities in the browser libraries.
+
 ## [v0.6.0] — 2026-12-29
 
 ### Added
