@@ -46,7 +46,11 @@
     ];
     const text = token("--color-text-primary", "#142438");
     // Numbers get a scale between two colours, groups get the chart series.
-    const range = typeof data[0]?.[figure.dataset.color] === "number"
+    // A heat map without a colour column uses "value", as in marks().
+    const column = figure.dataset.color
+      || (figure.dataset.type === "heatmap" ? "value" : "");
+    const sample = data.map((row) => row[column]).find((value) => value != null);
+    const range = typeof sample === "number" || sample instanceof Date
       ? [token("--color-accent-solid", "#cc4528"), token("--color-border", "#cdd0d5")]
       : series;
     const chart = Plot.plot({
