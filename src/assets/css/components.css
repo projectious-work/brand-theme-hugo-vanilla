@@ -177,7 +177,7 @@ h2:hover .heading-anchor,h3:hover .heading-anchor,h4:hover .heading-anchor{opaci
 .data-table__controls label,.data-table__filter{display:grid;gap:4px;margin:0;color:var(--color-text-secondary);font-size:calc(12px * var(--font-scale));font-weight:600}
 .data-table__filter{grid-template-columns:repeat(2,minmax(80px,1fr));padding:0;border:0}
 .data-table__filter legend{grid-column:1/-1;padding:0}
-.data-table__controls input,.data-table__controls select{min-height:36px;padding:6px 9px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-text-primary);font:inherit;font-weight:400}
+.data-table__controls input,.data-table__controls select{min-height:36px;padding:6px 9px;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-text-primary);font:inherit;font-weight:400}
 .data-table__count{margin-left:auto;color:var(--color-text-secondary);font-size:calc(12px * var(--font-scale))}
 .data-table__sort{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;cursor:pointer}
 th[aria-sort="ascending"] .data-table__sort span::after{content:"↑"}
@@ -205,7 +205,7 @@ th[aria-sort="descending"] .data-table__sort span::after{content:"↓"}
 html:not([data-code="dark"]):not([data-theme="dark"]) .code{background:var(--code-panel-surface-light);border-color:var(--code-panel-border-light);box-shadow:none}
 html:not([data-code="dark"]):not([data-theme="dark"]) .code__bar{background:var(--tint-code-header);border-bottom-color:var(--color-border)}
 html:not([data-code="dark"]):not([data-theme="dark"]) .code__name{color:var(--color-text-secondary)}
-html:not([data-code="dark"]):not([data-theme="dark"]) .code__copy{color:var(--color-text-secondary);border-color:var(--color-border)}
+html:not([data-code="dark"]):not([data-theme="dark"]) .code__copy{color:var(--color-text-secondary);border-color:var(--border-strong)}
 html:not([data-code="dark"]):not([data-theme="dark"]) .code pre,
 html:not([data-code="dark"]):not([data-theme="dark"]) .code .chroma{background:transparent;color:var(--syntax-plain-light)}
 html:not([data-code="dark"]):not([data-theme="dark"]) .chroma .hl{background:var(--tint-highlight-line)}
@@ -381,13 +381,10 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .code *::selection{backgro
 .chart__grid line{stroke:var(--color-border);stroke-width:1}
 .chart__grid text,.chart__labels text{fill:var(--color-text-secondary);font-size:12px}
 .chart__axis{stroke:var(--color-text-secondary);stroke-width:1.25}
-.chart__series rect{fill:var(--color-accent-solid)}
-.chart__series rect:nth-child(even){fill:var(--midnight-8)}
-.chart__line{fill:none;stroke:var(--color-accent-solid);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.chart__points circle{fill:var(--color-surface);stroke:var(--color-accent-solid);stroke-width:4}
+.chart__series rect{fill:var(--chart-1)}
+.chart__line{fill:none;stroke:var(--chart-1);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chart__points circle{fill:var(--color-surface);stroke:var(--chart-1);stroke-width:4}
 .chart__axis-label{fill:var(--color-text-primary)!important;font-family:var(--font-heading);font-size:13px!important;font-weight:600}
-[data-theme="dark"] .chart__series rect:nth-child(even){fill:var(--midnight-6)}
-[data-theme="dark"] .chart__points circle{fill:var(--surface-1)}
 .plot{margin:24px 0}
 .plot__viewport{box-sizing:border-box;width:100%;padding:12px;overflow-x:auto;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}
 .plot__viewport>svg{display:block;max-width:100%;height:auto;margin:auto;font-family:var(--font-body)}
@@ -634,6 +631,9 @@ html:not([data-code="dark"]):not([data-theme="dark"]) .notebook pre:not(.mermaid
    Decorative separators are deliberately left on the subtle token. */
 .searchbox input,
 .sidebar__filter input,
+.data-table__controls input,
+.data-table__controls select,
+.pagination a,
 .iconbtn,
 .chipbtn,
 .feedback button,

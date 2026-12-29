@@ -170,7 +170,8 @@ Q4,67,60
 ```
 
 Add `color="team"` when the data contains a grouping column. Plot creates the
-categorical scale and legend.
+categorical scale and legend. The groups take `--chart-1` to `--chart-3` in this
+order. There is no fourth colour, so collect further groups under "Other".
 
 ### Line and area
 

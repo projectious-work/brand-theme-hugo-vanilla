@@ -6,12 +6,12 @@
     getComputedStyle(document.documentElement).getPropertyValue(name).trim()
       || fallback;
 
-  function marks(figure, data, accent) {
+  function marks(figure, data, single) {
     const type = figure.dataset.type;
     const x = figure.dataset.x;
     const y = figure.dataset.y;
     const color = figure.dataset.color;
-    const fill = color || accent;
+    const fill = color || single;
     const tip = true;
     if (type === "bar") return [Plot.barY(data, { x, y, fill, tip })];
     if (type === "line") return [
@@ -39,9 +39,16 @@
     const viewport = figure.querySelector(".plot__viewport");
     const raw = JSON.parse(figure.querySelector(".plot__data").textContent);
     const data = raw.map ? raw.map(d3.autoType) : raw;
-    const accent = token("--color-accent-solid", "#d76832");
+    const series = [
+      token("--chart-1", "#1d3352"),
+      token("--chart-2", "#e05232"),
+      token("--chart-3", "#546a82"),
+    ];
     const text = token("--color-text-primary", "#142438");
-    const border = token("--color-border", "#cdd0d5");
+    // Numbers get a scale between two colours, groups get the chart series.
+    const range = typeof data[0]?.[figure.dataset.color] === "number"
+      ? [token("--color-accent-solid", "#cc4528"), token("--color-border", "#cdd0d5")]
+      : series;
     const chart = Plot.plot({
       width: Math.max(520, viewport.clientWidth || 720),
       height: 380,
@@ -52,8 +59,8 @@
       ariaLabel: figure.dataset.title || "Interactive chart",
       x: { label: figure.dataset.xLabel || figure.dataset.x || null },
       y: { label: figure.dataset.yLabel || figure.dataset.y || null },
-      color: { legend: Boolean(figure.dataset.color), range: [accent, border] },
-      marks: marks(figure, data, accent),
+      color: { legend: Boolean(figure.dataset.color), range },
+      marks: marks(figure, data, series[0]),
     });
     viewport.replaceChildren(chart);
   }

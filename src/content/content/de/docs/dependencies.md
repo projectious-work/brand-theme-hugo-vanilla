@@ -14,7 +14,7 @@ icon = "list"
 | Playwright | 1.62.1 | Browsertests |
 | ESLint | 10.17.0 | Linting und Sicherheitsanalyse der Skripte |
 | Tabler Icons | 3.31.0 | vollständiger Symbolkatalog |
-| Plus Jakarta Sans | Fontsource 5.3.0 | gebündelte Schrift für Überschriften |
+| Plus Jakarta Sans | 2.071 | gebündelte Schrift für Überschriften |
 | Source Sans 3 | 3.052R | gebündelte Schrift für Fließtext |
 | IBM Plex Mono | 2.5.0 | gebündelte Schriftschnitte für Code |
 | FlexSearch | 0.8.143 | lokale Suche |
