@@ -257,6 +257,11 @@ rg -q 'v0\.3\.2/[^>]*role=menuitemradio[^>]*>v0\.3\.2' \
 [[ -s "$VERIFY_DIR/archive-v0.5.0/docs/features/versioning/index.html" ]]
 [[ -s "$VERIFY_DIR/archive-v0.4.1/docs/features/versioning/index.html" ]]
 [[ -s "$VERIFY_DIR/archive-v0.4.0/docs/features/versioning/index.html" ]]
+# The archives publish the corrected search file, see archive-docs-version.sh.
+if rg -l '<mark>.1</mark>' "$VERIFY_DIR"/archive-v*/js -g 'search.*.js'; then
+  echo "error: an archive contains the search file that crashes the browser tab" >&2
+  exit 1
+fi
 
 # No archive may publish the reduced fonts of its tag.
 for archive in "$VERIFY_DIR"/archive-v*; do
@@ -288,6 +293,7 @@ if rg -n 'href="/(?!brand-theme-hugo-vanilla)' \
   exit 1
 fi
 
+node --test "$ROOT_DIR/tests/active-content.test.mjs"
 "$ROOT_DIR/node_modules/.bin/playwright" test
 
 echo "Verification passed (artifact $HASH_A)"

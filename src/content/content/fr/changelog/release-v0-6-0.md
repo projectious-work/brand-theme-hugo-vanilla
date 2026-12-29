@@ -24,6 +24,13 @@ versions précédentes contenaient des fichiers réduits aux caractères latins,
 peuvent pas porter les noms de police réservés. Les fichiers d'origine sont plus
 lourds ; le navigateur ne charge que ceux qu'une page utilise.
 
+## Sécurité
+
+Le premier test d'intrusion du thème a trouvé cinq problèmes, tous corrigés. Le plus
+important : un lien de recherche préparé faisait planter l'onglet du navigateur. Les
+shortcodes `wavedrom` et `jsxgraph` n'acceptent plus `url`, car les deux
+bibliothèques peuvent exécuter du code de leur source.
+
 ## Corrections
 
 - Le libellé d'un bouton principal qui est un lien reste blanc au survol en mode
@@ -34,7 +41,8 @@ lourds ; le navigateur ne charge que ceux qu'une page utilise.
 
 ## Mise à jour
 
-La plupart des sites n'ont rien à changer. Si votre build fixe une version de Hugo
+La plupart des sites n'ont rien à changer. Si une page utilise `wavedrom` ou
+`jsxgraph` avec `url`, téléchargez le fichier, vérifiez-le et utilisez `src`. Si votre build fixe une version de Hugo
 inférieure à 0.158.0, mettez d'abord Hugo à jour. Si votre CSS cite l'un des trois
 fichiers `source-sans-3-latin-*-normal.woff2`, utilisez
 `source-sans-3-latin-variable.woff2`.

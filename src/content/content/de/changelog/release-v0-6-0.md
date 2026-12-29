@@ -24,6 +24,13 @@ Frühere Versionen enthielten auf lateinische Zeichen verkleinerte Dateien, die 
 reservierten Schriftnamen nicht tragen dürfen. Die Originale sind größer; Browser
 laden nur die Dateien, die eine Seite nutzt.
 
+## Sicherheit
+
+Der erste Penetrationstest des Themes fand fünf Probleme, alle sind behoben. Das
+wichtigste: Ein präparierter Suchlink brachte den Browser-Tab zum Absturz. Die
+Shortcodes `wavedrom` und `jsxgraph` nehmen kein `url` mehr an, weil beide
+Bibliotheken Code aus ihrer Quelle ausführen können.
+
 ## Korrekturen
 
 - Die Beschriftung eines primären Buttons, der ein Link ist, bleibt im Dunkeln
@@ -34,7 +41,8 @@ laden nur die Dateien, die eine Seite nutzt.
 
 ## Aktualisieren
 
-Die meisten Websites müssen nichts ändern. Wer Hugo auf eine Version unter 0.158.0
+Die meisten Websites müssen nichts ändern. Wer `wavedrom` oder `jsxgraph` mit `url`
+nutzt, lädt die Datei herunter, prüft sie und verwendet `src`. Wer Hugo auf eine Version unter 0.158.0
 festgelegt hat, aktualisiert zuerst Hugo. Wer in eigenem CSS eine der drei Dateien
 `source-sans-3-latin-*-normal.woff2` nennt, verwendet jetzt
 `source-sans-3-latin-variable.woff2`.

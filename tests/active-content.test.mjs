@@ -1,0 +1,107 @@
+/* Text from another host or from an author must not become active content in the
+   generated page. Each test builds a small site with the theme.
+
+     node --test tests/active-content.test.mjs */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { test } from "node:test";
+
+const root = resolve(import.meta.dirname, "..");
+const theme = "github.com/projectious-work/brand-theme-hugo-vanilla";
+const config = `
+baseURL = "https://example.org/"
+[module]
+  replacements = "${theme} -> ${root}"
+  [[module.imports]]
+    path = "${theme}"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "${root}/node_modules/@tabler/icons/icons/outline"
+    target = "assets/tabler-icons/outline"
+[params.build]
+  tailwind = false
+`;
+
+function build(t, body, files = {}) {
+  const site = mkdtempSync(join(tmpdir(), "active-content-"));
+  t.after(() => rmSync(site, { recursive: true, force: true }));
+  const all = {
+    "hugo.toml": config,
+    "go.mod": "module example.org/site\n\ngo 1.22\n",
+    "assets/.keep": "",
+    "content/page.md": `---\ntitle: Page\n---\n${body}\n`,
+    ...files,
+  };
+  for (const [name, text] of Object.entries(all)) {
+    mkdirSync(dirname(join(site, name)), { recursive: true });
+    writeFileSync(join(site, name), text);
+  }
+  const run = spawnSync(join(root, "scripts/hugo.sh"), ["--source", site],
+    { encoding: "utf8" });
+  const output = run.stdout + run.stderr;
+  const html = () => {
+    assert.equal(run.status, 0, output);
+    return readFileSync(join(site, "public/page/index.html"), "utf8");
+  };
+  return { status: run.status, output, html };
+}
+
+function diagram(t, svg) {
+  const source = "a -> b";
+  const digest = createHash("sha256").update(source).digest("hex");
+  return build(t, '{{< diagram renderer="d2" src="a.d2" alt="A" >}}', {
+    "assets/a.d2": source,
+    [`static/_generated/graphics/${digest}.svg`]: svg,
+  });
+}
+
+test("a graphics source cannot leave its script element", (t) => {
+  for (const name of ["wavedrom", "jsxgraph"]) {
+    const html = build(t,
+      `{{< ${name} >}}{}</script><img src=x onerror=run(1)>{{< /${name} >}}`).html();
+    assert.ok(html.includes("onerror=run(1)"), "the source is in the page");
+    assert.ok(!html.includes("<img src=x onerror"), name);
+  }
+});
+
+test("a WaveDrom or JSXGraph source from another host stops the build", (t) => {
+  for (const name of ["wavedrom", "jsxgraph"]) {
+    const { status, output } = build(t,
+      `{{< ${name} url="https://example.org/a.json" >}}{{< /${name} >}}`);
+    assert.notEqual(status, 0, name);
+    assert.match(output, new RegExp(`${name} shortcode does not accept url.*use src`));
+  }
+});
+
+test("a Markdown link cannot run a script", (t) => {
+  const html = build(t,
+    "[a](javascript:run(1)) [b](JaVaScRiPt:run(2)) [c](data:text/html,x) [d](tel:112)").html();
+  assert.doesNotMatch(html, /href="?(javascript|data):/i);
+  assert.match(html, /href="tel:112"/);
+});
+
+test("a generated diagram with active content stops the build", (t) => {
+  const active = [
+    "<svg><script>run(1)</script></svg>",
+    '<svg><image href="x" onerror="run(1)"/></svg>',
+    '<svg><g aria-label=">" onload="run(1)"/></svg>',
+    '<svg><g a=x" onload=run(1) b=x"></g></svg>',
+    '<svg><a xlink:href="javascript:run(1)"><text>x</text></a></svg>',
+    '<svg><a href="java&#115;cript:run(1)"><text>x</text></a></svg>',
+    '<svg><foreignObject><iframe src="https://example.org/"/></foreignObject></svg>',
+  ];
+  for (const svg of active) {
+    const { status, output } = diagram(t, svg);
+    assert.notEqual(status, 0, svg);
+    assert.match(output, /creates active content/, svg);
+  }
+  const html = diagram(t,
+    '<svg><a href="https://example.org/"><text>javascript: onload="x"</text></a></svg>').html();
+  assert.match(html, /<svg><a href="https:\/\/example\.org\/">/);
+});

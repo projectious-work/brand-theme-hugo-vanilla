@@ -121,7 +121,8 @@ The bundled icon and font assets do not make third-party requests. Generated D2
 and Graphviz SVG is inserted inline so selectable text and SVG semantics remain
 in the page. Typst SVG is also inlined, but Typst outlines its glyphs as paths.
 Browser renderers produce inline SVG or semantic HTML from inline source, a
-local file or an explicitly supplied URL.
+local file or an explicitly supplied URL. WaveDrom and JSXGraph accept no URL,
+because both can run code from their source.
 
 See [TESTING.md](TESTING.md) for the upstream assertion checklist and known
 version-matrix gap. [CONTRACT-feedback.md](CONTRACT-feedback.md) defines the

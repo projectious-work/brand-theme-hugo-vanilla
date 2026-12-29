@@ -23,6 +23,13 @@ Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM. Earlie
 versions had files reduced to Latin characters, which may not carry the reserved
 font names. The original files are larger; browsers load only those a page uses.
 
+## Security
+
+The first penetration test of the theme found five problems, and all are fixed. The
+most important one: a prepared search link crashed the browser tab. The shortcodes
+`wavedrom` and `jsxgraph` no longer accept `url`, because both libraries can run code
+from their source.
+
 ## Corrections
 
 - The label of a primary button that is a link stays white on hover in dark.
@@ -31,7 +38,8 @@ font names. The original files are larger; browsers load only those a page uses.
 
 ## Upgrading
 
-Most sites need no change. Update Hugo first if your build pins a version below
+Most sites need no change. If a page uses `wavedrom` or `jsxgraph` with `url`,
+download the file, check it, and use `src`. Update Hugo first if your build pins a version below
 0.158.0. If your own CSS names one of the three `source-sans-3-latin-*-normal.woff2`
 files, use `source-sans-3-latin-variable.woff2`.
 
