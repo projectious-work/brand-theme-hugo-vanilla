@@ -258,6 +258,14 @@ rg -q 'v0\.3\.2/[^>]*role=menuitemradio[^>]*>v0\.3\.2' \
 [[ -s "$VERIFY_DIR/archive-v0.4.1/docs/features/versioning/index.html" ]]
 [[ -s "$VERIFY_DIR/archive-v0.4.0/docs/features/versioning/index.html" ]]
 
+# No archive may publish the reduced fonts of its tag.
+for archive in "$VERIFY_DIR"/archive-v*; do
+  diff -r "$ROOT_DIR/src/static/fonts" "$archive/fonts" >/dev/null || {
+    echo "error: ${archive##*/} does not have the current font files" >&2
+    exit 1
+  }
+done
+
 hash_tree() {
   find "$1" -type f -print0 |
     sort -z |

@@ -30,6 +30,12 @@ cleanup() { git worktree remove --force "$SOURCE_DIR" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 ln -s "$ROOT_DIR/node_modules" "$SOURCE_DIR/node_modules"
 
+# Tags up to v0.5.1 hold reduced files of Source Sans 3 and IBM Plex Mono, which may
+# not carry the reserved font names. Publish the current, unchanged files instead.
+rm -rf "$SOURCE_DIR/src/static/fonts"
+cp -R "$ROOT_DIR/src/static/fonts" "$SOURCE_DIR/src/static/fonts"
+cp "$ROOT_DIR/src/assets/css/fonts.css" "$SOURCE_DIR/src/assets/css/fonts.css"
+
 build_archive() {
   HUGO_PARAMS_VERSION="$VERSION" \
     "$ROOT_DIR/scripts/hugo.sh" \

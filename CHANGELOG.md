@@ -26,6 +26,8 @@ All notable changes to this project are documented in this file.
   of Latin subsets, because a subset may not carry their reserved font names. They
   are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
+- The documentation archives of v0.3.1 to v0.5.1 are published with the unchanged
+  font files, too. Their tags stay as they are.
 - The label of a primary button that is a link stays white on hover in dark.
 - The declared minimum is Hugo 0.158.0 instead of 0.128.0. The templates use
   `.Language.Locale` and do not build with older versions.
