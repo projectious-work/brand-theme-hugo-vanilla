@@ -1240,11 +1240,17 @@ test.describe("without a policy", () => {
       document.querySelector("[data-wavedrom]").dataset.remote = "";
       document.querySelector("[data-wavedrom] script").textContent =
         JSON.stringify("(document.title = 'ran', {signal: []})");
+      document.querySelector("[data-jsxgraph]").dataset.remote = "";
+      const code = "('document.title=\\'ran\\'')()";
       document.querySelector("[data-jsxgraph] script").textContent = JSON.stringify({
         elements: [{
+          type: "functiongraph", parents: ["2*x+1"], attributes: { name: "line" },
+        }, {
           type: "text", parents: [0, 0, "<img src=x onerror=\"document.title='ran'\">"],
         }, {
           type: "point", parents: [1, 1], attributes: { name: "<img src=x id=injected>" },
+        }, {
+          type: "functiongraph", parents: [`sin['constructor']${code}`],
         }],
       });
     }));
@@ -1253,5 +1259,42 @@ test.describe("without a policy", () => {
     await expect(page.locator(".wavedrom")).toContainText("not WaveJSON");
     await expect(page.locator(".jxgbox img, #injected")).toHaveCount(0);
     await expect(page).not.toHaveTitle("ran");
+  });
+
+  test("WaveJSON from another host draws only a timing diagram", async ({ page }) => {
+    await page.addInitScript(() => document.addEventListener("readystatechange", () => {
+      if (document.readyState !== "interactive") return;
+      const run = "document.title='ran'";
+      const elements = [
+        ["animate", { attributeName: "x", dur: "1s", begin: "0s", onbegin: run }],
+        ["image", { href: "/missing.png", onerror: run }],
+        ["foreignObject", {}, ["img", { xmlns: "http://www.w3.org/1999/xhtml", src: "x", onerror: run }]],
+        ["script", {}, run],
+        ["style", {}, "body { display: none }"],
+        ["a", { href: `javascript:${run}` }, "link"],
+        ["tspan", { onclick: run, class: "kept" }, "kept"],
+      ];
+      const text = ["tspan", {}, "name", ...elements];
+      document.querySelector("[data-wavedrom]").dataset.remote = "";
+      document.querySelector("[data-wavedrom] script").textContent = JSON.stringify(
+        JSON.stringify({
+          signal: [{ name: text, wave: "01=", data: [text] }, ["group", { name: "in", wave: "p" }]],
+          head: { text, tick: [text, text, text] },
+          foot: { text },
+        }),
+      );
+    }));
+    await page.goto("docs/examples/kitchen-sink/");
+    const drawing = page.locator(".wavedrom svg").first();
+    await expect(drawing.locator(".kept").first()).toBeVisible();
+    await expect(drawing.locator("g[id^='wavelane_draw']")).toHaveCount(2);
+    await expect(drawing.locator("use").first()).toBeAttached();
+    expect(await drawing.evaluate((svg) => [...svg.querySelectorAll("*")]
+      .filter((node) => /^(animate|image|foreignObject|img|script|a)$/.test(node.localName)
+        || (node.localName === "style" && node.parentNode !== svg)
+        || [...node.attributes].some(({ name }) => name.startsWith("on"))).length)).toBe(0);
+    await page.waitForTimeout(500);
+    await expect(page).not.toHaveTitle("ran");
+    await expect(page.locator("main")).toBeVisible();
   });
 });

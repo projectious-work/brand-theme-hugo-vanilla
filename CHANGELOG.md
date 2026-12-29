@@ -32,8 +32,10 @@ All notable changes to this project are documented in this file.
 
 - A link to the search page with a repeated term no longer crashes the browser tab.
 - WaveDrom and JSXGraph sources can no longer run code in the page: a source cannot
-  leave its element, and names and texts of JSXGraph show HTML as text. A WaveDrom
-  source from a `url` must be WaveJSON, not another JavaScript expression.
+  leave its element, and names and texts of JSXGraph show HTML as text. Formulas of
+  a JSXGraph source from a `url` have no access with square brackets. A WaveDrom
+  source from a `url` must be WaveJSON, not another JavaScript expression, and its
+  texts cannot add images, links or animations.
 - The build stops when a D2, Graphviz or Typst drawing contains a script, an event
   handler, a `javascript:` link or an embedded page.
 - Markdown links with `javascript:`, `vbscript:` or `data:` are blocked.

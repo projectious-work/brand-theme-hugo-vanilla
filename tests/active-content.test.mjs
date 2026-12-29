@@ -82,6 +82,7 @@ test("a generated diagram with active content stops the build", (t) => {
     "<svg><script>run(1)</script></svg>",
     '<svg><image href="x" onerror="run(1)"/></svg>',
     '<svg><g aria-label=">" onload="run(1)"/></svg>',
+    '<svg><g a=x" onload=run(1) b=x"></g></svg>',
     '<svg><a xlink:href="javascript:run(1)"><text>x</text></a></svg>',
     '<svg><a href="java&#115;cript:run(1)"><text>x</text></a></svg>',
     '<svg><foreignObject><iframe src="https://example.org/"/></foreignObject></svg>',

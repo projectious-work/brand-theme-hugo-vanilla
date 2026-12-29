@@ -38,23 +38,56 @@
     }
   }
 
+  // Texts in WaveJSON can be elements with any attribute. Keep what WaveDrom draws
+  // itself: no other element, event handler, or address outside the drawing.
+  const waveElements = new Set(["svg", "g", "defs", "style", "path", "rect", "line",
+    "text", "tspan", "use", "title"]);
+  function cleanWave(svg) {
+    if (svg.localName !== "svg") return new Text("Error: the source is not WaveJSON");
+    [svg, ...svg.querySelectorAll("*")].forEach((element) => {
+      if (element.namespaceURI !== "http://www.w3.org/2000/svg"
+        || !waveElements.has(element.localName)
+        || (element.localName === "style" && element.parentNode !== svg)) {
+        element.remove();
+        return;
+      }
+      [...element.attributes].forEach((attribute) => {
+        const value = attribute.value.trim();
+        if (/^on/i.test(attribute.localName)
+          || (/^(href|src)$/i.test(attribute.localName) && !value.startsWith("#"))
+          || /url\((?!\s*["']?#)|\\/i.test(value)) {
+          element.removeAttributeNode(attribute);
+        }
+      });
+    });
+    return svg;
+  }
+
   // JSXGraph writes texts and names as HTML. A space after "<" keeps
-  // comparisons in formulas and leaves no tag.
-  function withoutTags(value) {
-    if (typeof value === "string") return value.replace(/<(?=[a-z/!?])/gi, "< ");
-    if (Array.isArray(value)) return value.map(withoutTags);
+  // comparisons in formulas and leaves no tag. Its formulas can reach the
+  // constructor of a function, and with it run any code, so a source from
+  // another host has no index access and none of these names.
+  const codeNames = /^(constructor|prototype|__proto__)$/;
+  function safeConstruction(value, remote) {
+    if (typeof value === "string") {
+      const text = value.replace(/<(?=[a-z/!?])/gi, "< ");
+      return remote ? text.replaceAll("[", "\uff3b")
+        .replace(/constructor|prototype|__proto__/g, "_") : text;
+    }
+    if (Array.isArray(value)) return value.map((item) => safeConstruction(item, remote));
     if (value && typeof value === "object") {
       return Object.fromEntries(Object.entries(value)
-        .map(([key, item]) => [key, withoutTags(item)]));
+        .filter(([key]) => !codeNames.test(key))
+        .map(([key, item]) => [key, safeConstruction(item, remote)]));
     }
     return value;
   }
 
   function renderJSXGraph(figure) {
     const host = figure.querySelector(".jxgbox");
-    const config = withoutTags(JSON.parse(sourceText(
+    const config = safeConstruction(JSON.parse(sourceText(
       figure.querySelector(".domain-graphic__source"),
-    )));
+    )), "remote" in figure.dataset);
     const board = JXG.JSXGraph.initBoard(host.id, {
       boundingbox: config.boundingBox || [-5, 5, 5, -5],
       axis: config.axis ?? true,
@@ -97,7 +130,14 @@
     });
   }
 
-  document.querySelectorAll("[data-jsxgraph]").forEach(renderJSXGraph);
+  document.querySelectorAll("[data-jsxgraph]").forEach((figure) => {
+    // A faulty source must not stop the other graphics of the page.
+    try {
+      renderJSXGraph(figure);
+    } catch (error) {
+      console.error("JSXGraph rendering failed", error);
+    }
+  });
   // WaveDrom.ProcessAll scans every DOM element and assumes any `type`
   // property is a string. Inline SVG elements can expose SVGAnimatedString
   // values instead, so render only the theme-owned WaveDrom sources.
@@ -109,6 +149,11 @@
         const display = document.createElement("div");
         display.id = `WaveDrom_Display_${index}`;
         source.before(display);
+        if (source.closest("[data-remote]")) {
+          // WaveDrom inserts its drawing with this method. Clean it before it is
+          // part of the page, where images load and animations start.
+          display.insertBefore = (svg) => display.appendChild(cleanWave(svg));
+        }
         WaveDrom.RenderWaveForm(
           index,
           waveSource(source),
