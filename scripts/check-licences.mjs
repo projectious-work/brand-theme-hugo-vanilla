@@ -12,7 +12,7 @@ const root = resolve(import.meta.dirname, "..");
 
 const PERMISSIVE = new Set([
   "0BSD", "Apache-2.0", "BlueOak-1.0.0", "BSD-2-Clause", "BSD-3-Clause",
-  "BSL-1.0", "CC0-1.0", "ISC", "MIT", "OFL-1.1", "PSF-2.0",
+  "BSL-1.0", "CC0-1.0", "ISC", "MIT", "MIT-0", "OFL-1.1", "PSF-2.0",
   "Unicode-3.0", "Unicode-DFS-2016", "Unlicense", "Zlib",
 ]);
 
