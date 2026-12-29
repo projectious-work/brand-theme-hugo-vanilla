@@ -10,7 +10,7 @@ build-time tools, browser-loaded libraries and bundled assets.
 
 | Component | Version | Delivery | Purpose | Licence |
 |---|---:|---|---|---|
-| Hugo | 0.128.0 minimum; verified with 0.173.2 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
+| Hugo | 0.158.0 minimum; verified with 0.173.2 | Build tool | Static-site generation and asset pipeline | Apache-2.0 |
 | Go | 1.22 module declaration | Build tool | Hugo Module resolution | BSD-3-Clause |
 | `@tailwindcss/cli` | 4.3.3 locked | npm development dependency | Compile utility CSS from Hugo build statistics | MIT |
 | `sass-embedded` | 2.2.0 locked | npm development dependency | Dart Sass, compiles the SCSS of the example site | MIT |
@@ -18,7 +18,9 @@ build-time tools, browser-loaded libraries and bundled assets.
 | ESLint, `@eslint/js` | 10.17.0, 10.0.1 locked | npm development dependency | Linting and static security analysis of the scripts | MIT |
 | `globals` | 17.15.1 locked | npm development dependency | Names of browser and Node.js globals for ESLint | MIT |
 | Tabler Icons | 3.31.0 locked | npm development dependency mounted into Hugo assets | Complete outline icon catalogue | MIT |
-| IBM Plex Mono font package | 5.3.0 locked | npm development source for bundled WOFF2 cuts | Code and syntax typography | SIL OFL 1.1 |
+| Plus Jakarta Sans | 2.071 | Bundled WOFF2, unchanged file of Tokotype | Headings | SIL OFL 1.1 |
+| Source Sans 3 | 3.052R | Bundled WOFF2, unchanged file of Adobe | Body text | SIL OFL 1.1 |
+| IBM Plex Mono | 2.5.0 | Bundled WOFF2, unchanged files of IBM | Code and syntax typography | SIL OFL 1.1 |
 | FlexSearch | 0.8.143 | Bundled browser asset | Local full-text search | Apache-2.0 |
 | [KaTeX](https://katex.org/docs/) | 0.18.4 | Pinned CDN or self-hosted | Mathematics rendering | MIT |
 | [Mermaid](https://mermaid.js.org/intro/) | 11.16.1 | Pinned CDN or self-hosted | Diagram rendering | MIT |
@@ -52,6 +54,12 @@ Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono are bundled as WOFF2 under th
 SIL Open Font License 1.1. IBM Plex Mono includes normal and italic cuts at 400,
 500, 600 and 700 so syntax roles use real faces rather than browser-synthesized
 weight or oblique. Licence texts ship under `src/static/fonts/licenses/`.
+
+Do not subset a font. "Source" and "Plex" are reserved font names, and a subset is
+a modified font that may not carry them. Plus Jakarta Sans has no reserved name, but
+the brand applies the same rule to it.
+`scripts/vendor-fonts.sh` checks every font file against its pinned hash.
+
 The theme's fallback SVG set follows Tabler geometry. The exact Tabler dependency
 is mounted from `node_modules` during the example build; consuming sites may use
 the same mount or rely on the fallback set. See

@@ -10,7 +10,7 @@ tool installation.
 
 ## 1. Install the tools
 
-Install Hugo 0.128.0 or newer, Go, Node.js/npm and Git. Install D2, Graphviz or
+Install Hugo 0.158.0 or newer, Go, Node.js/npm and Git. Install D2, Graphviz or
 Typst only when the site uses their generated-SVG features. Confirm the core
 tools before creating files:
 

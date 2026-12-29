@@ -41,7 +41,7 @@ slots and light/dark syntax roles. Prefer semantic tokens such as
 
 The implementation follows the
 [projectious.work brand design system](https://github.com/projectious-work/brand)
-v4.0.0. `scripts/check-brand-tokens.mjs` compares every token with the brand's
+v4.3.0. `scripts/check-brand-tokens.mjs` compares every token with the brand's
 export for light, navy and deep and fails on a difference that is not reviewed.
 The brand's App design system is a separate system for applications; this theme
 does not include it.
@@ -56,7 +56,11 @@ appearance regardless of the mode, use a pinned name:
 |---|---|
 | Page and surface | `--color-bg-*`, `--color-surface-*`, `--color-border-*` |
 | Text | `--color-text-primary-*`, `--color-text-secondary-*`, `--color-text-muted-*` |
+| Links and accent text | `--color-text-link-*`, `--color-text-accent-*` |
 | Tags | `--tag-bg-*`, `--tag-text-*`, `--tag-bg-accent-*`, `--tag-text-accent-*` |
+| Strong border | `--border-strong-*` |
+| Chart series | `--chart-1-*`, `--chart-2-*`, `--chart-3-*` |
+| Shadows | `--shadow-1-*`, `--shadow-2-*`, `--shadow-3-*` |
 | Focus ring | `--focus-ring-strong-*` |
 
 Replace `*` with `light`, `navy` or `deep`.
