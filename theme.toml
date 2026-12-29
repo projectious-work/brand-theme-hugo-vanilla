@@ -21,7 +21,7 @@ features = [
   "accessibility selectors (text size, contrast, focus ring, motion, link underline)",
   "Hugo Modules packaging"
 ]
-min_version = "0.128.0"
+min_version = "0.158.0"
 
 [author]
   name = "projectious.work"

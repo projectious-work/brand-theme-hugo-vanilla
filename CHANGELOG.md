@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [v0.6.0] — 2026-12-29
 
 ### Added
 
@@ -27,6 +27,10 @@ All notable changes to this project are documented in this file.
   are larger: Source Sans 3 has 170 KB, each file of IBM Plex Mono about 50 KB.
 - `scripts/vendor-fonts.sh` pins every font file by version and hash.
 - The label of a primary button that is a link stays white on hover in dark.
+- The declared minimum is Hugo 0.158.0 instead of 0.128.0. The templates use
+  `.Language.Locale` and do not build with older versions.
+- The `.sha256` file of a release names the archive without a path, so
+  `sha256sum -c` finds it.
 
 ## [v0.5.1] — 2026-12-28
 
@@ -426,6 +430,7 @@ All notable changes to this project are documented in this file.
 [v0.4.1]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.4.0...v0.4.1
 [v0.5.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.4.1...v0.5.0
 [v0.5.1]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.5.0...v0.5.1
+[v0.6.0]: https://github.com/projectious-work/brand-theme-hugo-vanilla/compare/v0.5.1...v0.6.0
 [#51]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/51
 [#52]: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/52
 [#59]: https://github.com/projectious-work/brand-theme-hugo-vanilla/pull/59

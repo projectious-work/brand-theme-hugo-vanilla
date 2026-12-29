@@ -1,0 +1,39 @@
++++
+title = "v0.6.0 — brand v4.2.0 and the original fonts"
+description = "Text, links and status colours are easier to read in the dark appearances, and Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM."
+date = 2026-12-29T00:00:00+01:00
+author = "projectious.work"
+tags = ["release", "brand", "accessibility"]
+aliases = ["/blog/release-v0-6-0/"]
++++
+
+v0.6.0 implements the projectious.work brand v4.2.0 and ships two of its fonts in
+their original form.
+
+## Brand
+
+In navy and deep, secondary, muted, link and status text is lighter. Links and
+accent text have their own tokens, `--color-text-link` and `--color-text-accent`.
+The Tailwind utility `text-accent` uses the second one. See
+[Tailwind and design tokens](/docs/features/tailwind/).
+
+## Fonts
+
+Source Sans 3 and IBM Plex Mono are the unchanged files of Adobe and IBM. Earlier
+versions had files reduced to Latin characters, which may not carry the reserved
+font names. The original files are larger; browsers load only those a page uses.
+
+## Corrections
+
+- The label of a primary button that is a link stays white on hover in dark.
+- The theme names Hugo 0.158.0 as its minimum. Older versions cannot build it.
+- The checksum file of a release works with `sha256sum -c`.
+
+## Upgrading
+
+Most sites need no change. Update Hugo first if your build pins a version below
+0.158.0. If your own CSS names one of the three `source-sans-3-latin-*-normal.woff2`
+files, use `source-sans-3-latin-variable.woff2`.
+
+Download the archive, checksum and bill of materials from the
+[v0.6.0 GitHub Release](https://github.com/projectious-work/brand-theme-hugo-vanilla/releases/tag/v0.6.0).
