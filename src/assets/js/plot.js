@@ -20,6 +20,15 @@
   const colorColumn = ({ dataset }) => dataset.color
     || (dataset.type === "heatmap" ? "value" : "");
 
+  // CSV has only text, JSON also numbers, booleans and null. d3.autoType finds the
+  // type of text and fails on everything else, so that stays as it is.
+  function typed(row) {
+    for (const key in row) {
+      if (typeof row[key] === "string") [row[key]] = d3.autoType([row[key]]);
+    }
+    return row;
+  }
+
   function marks(figure, data, single) {
     const type = figure.dataset.type;
     const x = figure.dataset.x;
@@ -56,7 +65,7 @@
   function render(figure) {
     const viewport = figure.querySelector(".plot__viewport");
     const raw = JSON.parse(figure.querySelector(".plot__data").textContent);
-    const data = raw.map ? raw.map(d3.autoType) : raw;
+    const data = raw.map ? raw.map(typed) : raw;
     const series = [
       token("--chart-1", "#1d3352"),
       token("--chart-2", "#e05232"),

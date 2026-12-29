@@ -1,5 +1,9 @@
 {{- /* llms.txt — a flat, link-first map of the site for language models.
-       https://llmstxt.org/ */ -}}
+       https://llmstxt.org/
+       A private page is left out. The public pages of a private section move to
+       the last list, because the section cannot be their heading. */ -}}
+{{- $public := where site.RegularPages "Params.private" "!=" true -}}
+{{- $other := where $public "Section" "" -}}
 # {{ site.Title }}
 
 > {{ site.Params.description }}
@@ -7,16 +11,18 @@
 Version: {{ . }}
 {{ end }}
 {{ range site.Sections.ByWeight }}
+{{- $pages := where .RegularPagesRecursive.ByWeight "Params.private" "!=" true }}
+{{- if eq .Params.private true }}{{ $other = $other | append $pages }}{{ continue }}{{ end }}
 ## {{ .LinkTitle }}
 {{ with .Description }}
 {{ . }}
 {{ end }}
-{{ range .RegularPagesRecursive.ByWeight -}}
+{{ range $pages -}}
 - [{{ .LinkTitle }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
 {{ end }}
 {{- end }}
 ## {{ i18n "optional" }}
 
-{{ range where site.RegularPages "Section" "" -}}
+{{ range $other -}}
 - [{{ .LinkTitle }}]({{ .Permalink }})
 {{ end }}

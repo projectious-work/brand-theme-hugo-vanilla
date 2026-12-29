@@ -18,6 +18,6 @@ toc = true                   # Afficher la navigation des titres.
 cards = true                 # Générer les cartes des pages enfants.
 hidden = false               # Inclure cette page dans les cartes.
 math = false                 # Charger KaTeX sur cette page.
-private = false              # Inclure la page dans recherche et sitemap.
+private = false              # Inclure la page dans recherche et aperçus.
 +++
 ```

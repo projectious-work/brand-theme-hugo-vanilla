@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- A page with `private = true` is no longer in `llms.txt`, RSS feeds and the print view
+  of its section. Before, only search, sitemap, sidebar and command palette left it
+  out. The page is still published. In `llms.txt`, the public pages of a private
+  section are listed under "Optional".
+
+### Fixed
+
+- A `plot` draws data with numbers, booleans or empty values from JSON, YAML and
+  TOML. Before, it stayed empty, and so did all later plots of the page.
+
 ## [v0.6.1] — 2026-12-29
 
 ### Changed

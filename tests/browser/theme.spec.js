@@ -1171,6 +1171,31 @@ test("a heat map of numbers keeps its scale without a colour column or first val
   expect(new Set(await fills()).size).toBeGreaterThan(3);
 });
 
+test("a plot draws numbers, booleans and gaps from JSON", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("desktop"));
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("docs/features/diagrams/");
+  const draw = (step) => page.locator(".plot[data-type='scatter']").evaluate((figure, name) => {
+    const source = figure.querySelector(".plot__data");
+    const rows = JSON.parse(source.textContent);
+    source.textContent = JSON.stringify(name === "numbers"
+      ? rows.map((row) => ({ ...row, latency: Number(row.latency), throughput: Number(row.throughput) }))
+      : rows.map((row, index) => ({ ...row, latency: index ? row.latency : null, team: index > 1 })));
+    document.dispatchEvent(new Event("pw:mode"));
+    return [...figure.querySelectorAll("g[aria-label='dot'] circle")]
+      .map((dot) => [dot.getAttribute("cx"), dot.getAttribute("cy")].map(Number));
+  }, step);
+  const dots = page.locator(".plot[data-type='scatter'] g[aria-label='dot'] circle");
+  await expect(dots.first()).toBeVisible();
+  const original = await dots.evaluateAll((nodes) => nodes
+    .map((dot) => [dot.getAttribute("cx"), dot.getAttribute("cy")].map(Number)));
+  // The file is CSV, so the same values are text there.
+  expect(await draw("numbers")).toEqual(original);
+  expect(await draw("gaps")).toHaveLength(original.length - 1);
+  expect(errors).toEqual([]);
+});
+
 test("the default focus ring uses the brand ring", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith("desktop"));
   await page.goto("docs/getting-started/");
