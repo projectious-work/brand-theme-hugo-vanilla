@@ -16,12 +16,16 @@
     && [...value.matchAll(/([\w-]*)\s*\(/g)]
       .every(([, name]) => COLOR_FUNCTIONS.has(name.toLowerCase()));
 
+  // A heat map without a colour column uses "value".
+  const colorColumn = ({ dataset }) => dataset.color
+    || (dataset.type === "heatmap" ? "value" : "");
+
   function marks(figure, data, single) {
     const type = figure.dataset.type;
     const x = figure.dataset.x;
     const y = figure.dataset.y;
     // Other values are names of groups, which the scale turns into colours.
-    const column = figure.dataset.color;
+    const column = colorColumn(figure);
     const color = column && data.some((row) => !isHarmless(row[column]))
       ? { value: column, scale: "color" } : column;
     const fill = color || single;
@@ -43,7 +47,7 @@
       Plot.ruleY([0]),
     ];
     if (type === "heatmap") return [
-      Plot.cell(data, { x, y, fill: color || "value", inset: 1,
+      Plot.cell(data, { x, y, fill: color, inset: 1,
         stroke: token("--slate-4", "#dadce0"), tip }),
     ];
     return [Plot.boxY(data, { x, y, fill, tip })];
@@ -61,9 +65,7 @@
     const text = token("--color-text-primary", "#142438");
     // Numbers get the brand's scale of one family, from low to high; groups get
     // the chart series.
-    // A heat map without a colour column uses "value", as in marks().
-    const column = figure.dataset.color
-      || (figure.dataset.type === "heatmap" ? "value" : "");
+    const column = colorColumn(figure);
     const sample = data.map((row) => row[column]).find((value) => value != null);
     const range = typeof sample === "number" || sample instanceof Date
       ? [token("--midnight-3", "#e2e9f2"), token("--midnight-8", "#7490b2")]

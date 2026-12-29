@@ -94,6 +94,13 @@ test("a generated diagram with active content stops the build", (t) => {
     '<svg><g a=x" onload=run(1) b=x"></g></svg>',
     '<svg><a xlink:href="javascript:run(1)"><text>x</text></a></svg>',
     '<svg><a href="java&#115;cript:run(1)"><text>x</text></a></svg>',
+    '<svg><foreignObject><meta http-equiv="refresh" content="0;url=https://example.org/"/></foreignObject></svg>',
+    '<svg><foreignObject><BASE href="https://example.org/"/></foreignObject></svg>',
+    '<svg><foreignObject><link rel="stylesheet" href="https://example.org/"/></foreignObject></svg>',
+    '<svg><foreignObject><form action="https://example.org/"></form></foreignObject></svg>',
+    '<svg><foreignObject><div data-jsxgraph=""></div></foreignObject></svg>',
+    '<svg><foreignObject><div title="a"data-plot></div></foreignObject></svg>',
+    '<svg data-d2-version="1" data-cast=""></svg>',
     '<svg><foreignObject><iframe src="https://example.org/"/></foreignObject></svg>',
   ];
   for (const svg of active) {
@@ -102,8 +109,8 @@ test("a generated diagram with active content stops the build", (t) => {
     assert.match(output, /creates active content/, svg);
   }
   const html = diagram(t,
-    '<svg><a href="https://example.org/"><text>javascript: onload="x"</text></a></svg>').html();
-  assert.match(html, /<svg><a href="https:\/\/example\.org\/">/);
+    '<svg data-d2-version="1"><a href="https://example.org/"><text>javascript: onload="x"</text></a></svg>').html();
+  assert.match(html, /<svg data-d2-version="1"><a href="https:\/\/example\.org\/">/);
 });
 
 test("an address in Markdown is escaped once", (t) => {
@@ -133,8 +140,9 @@ test("every CDN file has the hash of its exact address", (t) => {
     assert.match(tag, /crossorigin="anonymous" integrity="sha384-[\w+/]{64}"/);
   }
   const other = tags(build(t, graphics, {
-    "data/cdn.yaml": 'd3:\n  base: "https://cdn.jsdelivr.net/npm/d3@7.8.5/dist"\n',
-  }).html()).filter((tag) => tag.includes("d3@7.8.5"));
+    "data/cdn.yaml": 'd3:\n  base: "https://cdn.jsdelivr.net/npm/d3@7.8.5/dist"\n'
+      + '  files:\n    js: "d3.min.js"\n',
+  }).html()).filter((tag) => tag.includes("d3@7.8.5/dist/d3.min.js"));
   assert.equal(other.length, 1);
   assert.match(other[0], /crossorigin="anonymous"/);
   assert.doesNotMatch(other[0], /integrity/);

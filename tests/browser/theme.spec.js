@@ -1346,6 +1346,16 @@ test.describe("without a policy", () => {
       expect(fills.length, value).toBeGreaterThan(0);
       expect(fills.filter((fill) => !/^(#|rgb)/.test(fill)), value).toEqual([]);
     }
+    // A heat map without a colour column uses "value".
+    const cells = await page.locator(".plot[data-type='heatmap']").evaluate((figure) => {
+      const source = figure.querySelector(".plot__data");
+      source.textContent = JSON.stringify(JSON.parse(source.textContent)
+        .map((row) => ({ ...row, value: "url(https://plot.invalid/e.svg#a)" })));
+      figure.dataset.color = "";
+      document.dispatchEvent(new Event("pw:mode"));
+      return figure.querySelector("g[aria-label='cell']").outerHTML;
+    });
+    expect(cells).not.toContain("plot.invalid");
     // Real colours still work as they are.
     expect(new Set(await draw(["red", "#00ff00", "var(--chart-1)"])))
       .toEqual(new Set(["red", "#00ff00", "var(--chart-1)"]));

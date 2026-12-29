@@ -3,10 +3,13 @@
 {{- $svg := os.ReadFile $path -}}
 {{- if not $svg }}{{ errorf "Generated %s SVG %q is missing; run the project graphics build before Hugo" .backend $path }}{{ end -}}
 {{- /* D2 and Graphviz copy links and HTML from their source into the SVG, and the
-       source can come from another host. Stop the build at anything that runs. */ -}}
-{{- if findRE `(?i)<(script|iframe|object|embed)[\s/>]` $svg 1 }}{{ errorf "The %s source of %q creates active content: %s" .backend $path "script or embedded page" }}{{ end -}}
+       source can come from another host. Stop the build at anything that runs,
+       that acts on the whole page, or that carries a data- attribute: the theme's scripts
+       find their figures by those. D2 itself writes data-d2-version. */ -}}
+{{- if findRE `(?i)<(script|iframe|frame|frameset|object|embed|applet|meta|base|link|form|button|textarea|select)[\s/>]` $svg 1 }}{{ errorf "The %s source of %q creates active content: %s" .backend $path "script, embedded page, form or page setting" }}{{ end -}}
 {{- range findRE `(?i)<[a-z](?:[^>"']|"[^"]*"|'[^']*')*>` $svg -}}
   {{- if findRE `(?i)[\s/"']on[a-z]+\s*=|=\s*[^"\s]` (replaceRE `"[^"]*"|'[^']*'` `""` .) 1 }}{{ errorf "The %s source of %q creates active content: %s" $.backend $path . }}{{ end -}}
+  {{- if findRE `(?i)[\s/"']data-` (replaceRE `(?i)([\s/"'])data-d2-` "${1}" (replaceRE `"[^"]*"|'[^']*'` `""` .)) 1 }}{{ errorf "The %s source of %q creates active content: %s" $.backend $path . }}{{ end -}}
   {{- if findRE `(?i)(java|vb)script:` (replaceRE `[\s\x00-\x1f]` "" (htmlUnescape .)) 1 }}{{ errorf "The %s source of %q creates active content: %s" $.backend $path . }}{{ end -}}
 {{- end -}}
 <figure class="graphic graphic--generated" data-graphic-backend="{{ .backend }}">
