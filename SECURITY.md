@@ -21,7 +21,9 @@ may vary with complexity, but reporters will receive progress updates.
 ## Surfaces and protections
 
 The theme has no server. Its external surface is the page in the reader's browser.
-Content, configuration and layouts come from the site's authors, who are trusted.
+Content, configuration and layouts come from the site's authors, who are trusted. This
+includes the text inside shortcodes such as `mermaid` and `steps`, which can hold HTML
+even when raw HTML in Markdown is off.
 
 | Surface | Threat (*STRIDE*) | Protection | State |
 |---|---|---|---|
