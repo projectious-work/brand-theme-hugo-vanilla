@@ -264,6 +264,9 @@ Wed,17:00,29
     x="hour" y="day" color="value" title="Requests by time slot" */>}}{{</* /plot */>}}
 ```
 
+A colour column of numbers uses one blue scale of the brand. The strongest cell has
+the highest value.
+
 ### Inline and remote data
 
 Inline data is useful for a small chart that belongs to one paragraph:

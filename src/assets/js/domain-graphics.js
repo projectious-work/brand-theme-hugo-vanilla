@@ -93,8 +93,14 @@
   // property is a string. Inline SVG elements can expose SVGAnimatedString
   // values instead, so render only the theme-owned WaveDrom sources.
   if (window.WaveDrom) {
+    let index = -1;
     document.querySelectorAll('[data-wavedrom] script[type="WaveDrom"]')
-      .forEach((source, index) => {
+      .forEach((source) => {
+        // WaveDrom finds its elements by id and may run the text it finds as
+        // code. Skip each number that an inline drawing of the page uses.
+        do index += 1;
+        while (document.getElementById(`InputJSON_${index}`)
+          || document.getElementById(`WaveDrom_Display_${index}`));
         source.textContent = sourceText(source);
         source.id = `InputJSON_${index}`;
         const display = document.createElement("div");

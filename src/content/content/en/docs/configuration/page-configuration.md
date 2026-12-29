@@ -38,7 +38,7 @@ coverAlt = "API response"      # Required alternative text for the cover.
 | `cards` | boolean, `true` | Generate cards for children of a section |
 | `hidden` | boolean, `false` | Exclude a child from generated cards |
 | `math` | boolean, `false` | Load KaTeX on this page |
-| `private` | boolean, `false` | Exclude from search and sitemap when true |
+| `private` | boolean, `false` | Exclude from search and sitemap when true; the page stays in `llms.txt`, RSS and the print view |
 | `cover` | path, unset | Article cover image |
 | `coverAlt` | string, empty | Alternative text for the cover image |
 

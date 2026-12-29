@@ -4,8 +4,8 @@
 {{- $src := .src -}}
 {{- with $page.Resources.GetMatch $src }}{{ $src = .RelPermalink }}{{ else }}{{ $src = partial "asset-url.html" $src }}{{ end -}}
 {{- if not ($page.Store.Get "castLoaded") }}{{ $page.Store.Set "castLoaded" true -}}
-<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "asciinema" "file" "css") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "asciinema" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "asciinema" "file" "css") }}"{{ partial "cdn-attrs.html" (dict "pkg" "asciinema" "file" "css") }}>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "asciinema" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "asciinema" "file" "js") }}></script>
 {{ partial "script.html" (dict "src" "asciinema.js" "defer" true) }}
 {{ end -}}
 {{- $opts := dict

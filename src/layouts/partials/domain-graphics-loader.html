@@ -1,19 +1,23 @@
 {{- if .Store.Get "needsJSXGraph" -}}
-<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "jsxgraph" "file" "css") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "jsxgraph" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "jsxgraph" "file" "css") }}"{{ partial "cdn-attrs.html" (dict "pkg" "jsxgraph" "file" "css") }}>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "jsxgraph" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "jsxgraph" "file" "js") }}></script>
 {{- end -}}
 {{- if .Store.Get "needsWaveDrom" -}}
-<script src="{{ partial "cdn-url.html" (dict "pkg" "wavedrom" "file" "skin") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "wavedrom" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "wavedrom" "file" "skin") }}"{{ partial "cdn-attrs.html" (dict "pkg" "wavedrom" "file" "skin") }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "wavedrom" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "wavedrom" "file" "js") }}></script>
 {{- end -}}
 {{- if .Store.Get "needsSmiles" -}}
-<script src="{{ partial "cdn-url.html" (dict "pkg" "smilesDrawer" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "smilesDrawer" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "smilesDrawer" "file" "js") }}></script>
 {{- end -}}
 {{- if .Store.Get "needsPseudocode" -}}
-<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "pseudocode" "file" "css") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}>
-<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "css") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "pseudocode" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+{{- /* The theme's copy of the pseudocode.js styles. The published file imports another
+       KaTeX from cdnjs.cloudflare.com, also on a site that hosts the runtimes. */ -}}
+{{- with resources.Get "css/vendor/pseudocode.css" }}{{ $css := . | minify | fingerprint "sha384" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- end }}
+<link rel="stylesheet" href="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "css") }}"{{ partial "cdn-attrs.html" (dict "pkg" "katex" "file" "css") }}>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "katex" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "katex" "file" "js") }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "pseudocode" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "pseudocode" "file" "js") }}></script>
 {{- end -}}
 {{- if or (.Store.Get "needsJSXGraph") (.Store.Get "needsWaveDrom") (.Store.Get "needsSmiles") (.Store.Get "needsPseudocode") -}}
 {{ partial "script.html" (dict "src" "domain-graphics.js" "defer" true) }}

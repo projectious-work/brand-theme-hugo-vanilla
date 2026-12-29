@@ -1,5 +1,5 @@
 {{- if .Store.Get "needsPlot" -}}
-<script src="{{ partial "cdn-url.html" (dict "pkg" "d3" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
-<script src="{{ partial "cdn-url.html" (dict "pkg" "observablePlot" "file" "js") }}"{{ if not site.Params.selfHostAssets }} crossorigin="anonymous"{{ end }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "d3" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "d3" "file" "js") }}></script>
+<script src="{{ partial "cdn-url.html" (dict "pkg" "observablePlot" "file" "js") }}"{{ partial "cdn-attrs.html" (dict "pkg" "observablePlot" "file" "js") }}></script>
 {{ partial "script.html" (dict "src" "plot.js" "defer" true) }}
 {{- end -}}

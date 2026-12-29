@@ -35,6 +35,7 @@ echo "Dependencies"
 npm audit
 uvx -q pip-audit@2.9.0 -r scripts/requirements.txt
 echo "$(grep -c '==' scripts/requirements.txt) Python pins checked"
+node scripts/check-cdn.mjs
 
 echo "Licences"
 node scripts/check-licences.mjs

@@ -2,15 +2,14 @@
 # change under a build that has already been reviewed, so every URL names a full
 # version.
 #
-# No Subresource Integrity: KaTeX and asciinema ship as multi-file bundles that
-# fetch siblings at runtime (fonts, chunks), which a hash on the entry file cannot
-# cover, and jsdelivr does not publish stable per-file digests we could vendor
-# here without fetching at build time. Exact pinning is the guarantee this file
-# makes; if you need cryptographic assurance, use selfHostAssets below and serve
-# the files yourself.
+# cdnIntegrity.yaml holds the hash of each file below, and pages carry it as
+# Subresource Integrity. It does not cover what a file loads itself, such as the
+# fonts of KaTeX. If you need that, use selfHostAssets below and serve the files
+# yourself.
 #
-# Bumping a pin: change version and base together, then re-check rendered output —
-# Mermaid in particular changes diagram defaults between minors.
+# Bumping a pin: change version and base together, run
+# "node scripts/check-cdn.mjs --write", then re-check rendered output — Mermaid in
+# particular changes diagram defaults between minors.
 #
 # selfHostAssets: set params.selfHostAssets = true and place the same files under
 # static/vendor/<name>/ for deployments that prohibit public CDNs. Nothing is
@@ -68,6 +67,7 @@ pseudocode:
   local: "vendor/pseudocode"
   files:
     js: "pseudocode.min.js"
+    # The theme loads its own copy, assets/css/vendor/pseudocode.css, instead.
     css: "pseudocode.min.css"
 asciinema:
   version: "3.17.0"

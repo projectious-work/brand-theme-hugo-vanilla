@@ -58,7 +58,7 @@ as `.standards/specification-layout-and-lifecycle.md` describes. A fix does not.
 | Tokens against the brand export | `check-brand-tokens.mjs` | `node scripts/check-brand-tokens.mjs` |
 | JavaScript lint and static security analysis | ESLint | `node scripts/lint.mjs` |
 | Shell format and lint | shfmt, ShellCheck | see `scripts/verify.sh` |
-| Secrets, vulnerabilities, licences | detect-secrets, npm audit, pip-audit | `./scripts/security-scan.sh` |
+| Secrets, vulnerabilities, licences, CDN hashes | detect-secrets, npm audit, pip-audit, `check-cdn.mjs` | `./scripts/security-scan.sh` |
 | Builds, version archives, output contract | Hugo, ripgrep | `./scripts/build.sh` |
 | Behaviour, accessibility and visual baselines | Playwright | `npm run test:browser` |
 
@@ -76,7 +76,7 @@ accepts it as an exception.
 | Output encoding, cross-site scripting | Rules against code built from strings; Hugo escapes templates; a Content Security Policy without inline scripts | ESLint, Playwright, `tests/active-content.test.mjs` | every pull request |
 | Headers | Policy in a `meta` element, because GitHub Pages sets no headers | Playwright | every pull request |
 | Secrets | Scan of all tracked files | detect-secrets | every pull request |
-| Dependencies and licences | Advisory and licence scan | npm audit, pip-audit, `check-licences.mjs` | every pull request |
+| Dependencies and licences | Advisory and licence scan | npm audit, pip-audit, `check-cdn.mjs`, `check-licences.mjs` | every pull request |
 
 A penetration test belongs to the preparation of each release, because the pages
 take input from the address bar and from other hosts. [SECURITY.md](SECURITY.md)
@@ -106,7 +106,8 @@ These classes do not apply:
 - A new version waits 7 days. `.npmrc` enforces this with npm 11.10 or newer, and
   the scripts pass the same limit to `uv`. For `go.mod`, `scripts/requirements.txt`
   and `src/data/cdn.yaml`, check the release date by hand and name it in the pull
-  request.
+  request. After a change of `src/data/cdn.yaml`, run
+  `node scripts/check-cdn.mjs --write`.
 - A version that fixes a known vulnerability does not wait. Name the advisory.
 
 ## Visual changes

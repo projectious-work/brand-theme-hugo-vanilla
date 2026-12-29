@@ -19,11 +19,8 @@ ARCHIVE="$ARCHIVE_DIR/brand-theme-hugo-vanilla-$VERSION.tar.gz"
 
 rm -rf "$STAGE_DIR"
 mkdir -p "$STAGE_DIR" "$ARCHIVE_DIR"
-cp -a "$ROOT_DIR/src" "$STAGE_DIR/"
-rm -rf "$STAGE_DIR/src/content/public" \
-  "$STAGE_DIR/src/content/resources"
-rm -f "$STAGE_DIR/src/content/.hugo_build.lock" \
-  "$STAGE_DIR/src/content/hugo_stats.json"
+# Only committed files: the working tree can hold files that git ignores.
+git -C "$ROOT_DIR" archive HEAD src | tar -x -C "$STAGE_DIR"
 cp "$ROOT_DIR/LICENSE" "$ROOT_DIR/README.md" "$ROOT_DIR/CHANGELOG.md" \
   "$ROOT_DIR/go.mod" "$ROOT_DIR/hugo.toml" "$ROOT_DIR/theme.toml" \
   "$ROOT_DIR/package.json" "$ROOT_DIR/package-lock.json" "$STAGE_DIR/"

@@ -80,5 +80,8 @@ archive contains it as `sbom.cdx.json`, and the release page offers it as a
 download.
 
 `scripts/security-scan.sh` checks the tracked files for secrets, the npm and Python
-pins for known vulnerabilities, and all npm licences. It cannot see CDN and bundled
-assets, so review their release notes and advisories separately.
+pins for known vulnerabilities, and all npm licences. It calls
+`scripts/check-cdn.mjs`, which looks for known vulnerabilities in the CDN runtimes
+and FlexSearch, and compares the integrity hashes in `data/cdnIntegrity.yaml` with
+the files in the npm packages. The
+bundled fonts have no such check, so review their release notes separately.

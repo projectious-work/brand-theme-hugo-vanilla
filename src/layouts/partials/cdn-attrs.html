@@ -1,0 +1,13 @@
+{{- /* Attributes for a file that cdn-url.html resolves, with the same arguments.
+       A CDN file gets crossorigin and its hash from data/cdnIntegrity.yaml. The hash
+       belongs to the exact address: a site that pins another version in its own
+       data/cdn.yaml gets no hash instead of a wrong one. A self-hosted file gets no
+       attributes. */ -}}
+{{- $attrs := "" -}}
+{{- if not site.Params.selfHostAssets -}}
+  {{- $attrs = ` crossorigin="anonymous"` -}}
+  {{- with index hugo.Data.cdnIntegrity (partial "cdn-url.html" . | string) -}}
+    {{- $attrs = printf `%s integrity="%s"` $attrs . -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($attrs | safeHTMLAttr) -}}

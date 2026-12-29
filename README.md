@@ -112,10 +112,10 @@ and asciinema-player 3.17.0 load from exact version URLs declared in
 `static/vendor/<package>/` for deployments that prohibit public CDNs. Nothing
 is downloaded or locally bundled by the theme build.
 
-These CDN resources do not claim Subresource Integrity: KaTeX and asciinema are
-multi-file runtimes that fetch sibling assets, so hashing only an entry file
-would not provide complete integrity. Theme-owned CSS and JavaScript are
-fingerprinted with integrity metadata by Hugo Pipes.
+Pages load these files with the integrity hashes of `src/data/cdnIntegrity.yaml`. A
+hash does not cover what a file loads itself, such as the fonts of KaTeX. A site that
+pins another version in its own `data/cdn.yaml` loads it without a hash. Theme-owned
+CSS and JavaScript are fingerprinted with integrity metadata by Hugo Pipes.
 
 The bundled icon and font assets do not make third-party requests. Generated D2
 and Graphviz SVG is inserted inline so selectable text and SVG semantics remain

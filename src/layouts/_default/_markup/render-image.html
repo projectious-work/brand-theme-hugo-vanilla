@@ -4,7 +4,8 @@
        MediaType.MainType == "image" is not enough to read .Width/.Height — an
        SVG is an image resource without metadata, so reflect.IsImageResourceWithMeta
        is the guard. A sibling <name>-dark.<ext> is swapped by colour mode. */ -}}
-{{- $src := .Destination -}}
+{{- /* "&amp;" of the author means "&", as in Markdown. */ -}}
+{{- $src := replace .Destination "&amp;" "&" -}}
 {{- $url := $src -}}
 {{- $dark := "" }}{{ $w := 0 }}{{ $h := 0 -}}
 {{- if not (urls.Parse $src).IsAbs -}}
@@ -13,7 +14,7 @@
     {{- $url = .RelPermalink -}}
     {{- if reflect.IsImageResourceWithMeta . }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
   {{- else -}}
-    {{- if hasPrefix $src "/" }}{{ $url = partial "asset-url.html" $src }}{{ end -}}
+    {{- if hasPrefix $src "/" }}{{ $url = partial "asset-url.html" $src | htmlUnescape }}{{ end -}}
   {{- end -}}
   {{- $ext := path.Ext $src -}}
   {{- $darkPath := printf "%s-dark%s" (strings.TrimSuffix $ext $src) $ext -}}
