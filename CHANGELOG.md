@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Page numbers of long lists and long names in inline code wrap on narrow screens.
+  Before, they made the whole page scroll sideways.
+
 ## [v0.7.0] — 2026-12-30
 
 ### Changed
