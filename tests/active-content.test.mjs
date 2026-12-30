@@ -169,7 +169,7 @@ test("a private page is not in llms.txt, a feed or a print view", (t) => {
     "content/docs/b.md": page("DocsHidden", "private: true\ntags: [x]\n"),
     "content/docs/deep/_index.md": page("DeepHidden", "private: true\n"),
     "content/docs/deep/c.md": page("DeepPublic"),
-    "content/inside/_index.md": page("InsideHidden", "private: true\n"),
+    "content/inside/_index.md": page("InsideHidden", "private: yes\n"),
     "content/inside/d.md": page("InsidePublic"),
     "content/inside/e.md": page("InnerHidden", "private: true\n"),
   }, `
@@ -195,10 +195,11 @@ test("a private page is not in llms.txt, a feed or a print view", (t) => {
     ["docs/index.xml", ["DocsPublic"]],
     ["tags/x/index.xml", ["DocsPublic"]],
     ["docs/print.html", ["DocsPublic", "DeepPublic"]],
+    ["sitemap.xml", ["/docs/a/", "/inside/d/"]],
   ]) {
     const text = file(name);
     for (const title of included) assert.ok(text.includes(title), `${title} in ${name}`);
-    assert.doesNotMatch(text, /Hidden/, name);
+    assert.doesNotMatch(text, /Hidden|\/docs\/b\/|\/inside\/</, name);
   }
   // A page of a private section has its own setting.
   assert.match(file("llms.txt"), /## Optional\s[^]*InsidePublic/);

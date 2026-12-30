@@ -10,11 +10,13 @@ All notable changes to this project are documented in this file.
   of its section. Before, only search, sitemap, sidebar and command palette left it
   out. The page is still published. In `llms.txt`, the public pages of a private
   section are listed under "Optional".
+- The sitemap leaves out pages whose `private` is not a boolean, such as `yes`.
 
 ### Fixed
 
 - A `plot` draws data with numbers, booleans or empty values from JSON, YAML and
   TOML. Before, it stayed empty, and so did all later plots of the page.
+- A long text in a colour column of a plot no longer blocks the browser tab.
 
 ## [v0.6.1] — 2026-12-29
 

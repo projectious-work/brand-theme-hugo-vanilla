@@ -8,17 +8,25 @@
 
   // Plot takes a column of colours as it is, also "url(...)", which would make
   // the browser contact the address. Values are safe if they call only functions
-  // that name a colour; a backslash could hide another one.
+  // that name a colour; a backslash could hide another one. A long text is not a
+  // colour and would take the check much time.
   const COLOR_FUNCTIONS = new Set(["var", "rgb", "rgba", "hsl", "hsla", "hwb",
     "lab", "lch", "oklab", "oklch", "color", "color-mix"]);
   const isHarmless = (value) => typeof value !== "string"
-    || !value.includes("\\")
+    || value.length <= 200 && !value.includes("\\")
     && [...value.matchAll(/([\w-]*)\s*\(/g)]
       .every(([, name]) => COLOR_FUNCTIONS.has(name.toLowerCase()));
 
   // A heat map without a colour column uses "value".
   const colorColumn = ({ dataset }) => dataset.color
     || (dataset.type === "heatmap" ? "value" : "");
+
+  // Plot reads more than the column itself, for example the properties of a GeoJSON
+  // feature. Its own function gives the values that it will draw.
+  const colors = (figure, data) => {
+    const column = colorColumn(figure);
+    return column ? [...Plot.valueof(data, column)] : [];
+  };
 
   // CSV has only text, JSON also numbers, booleans and null. d3.autoType finds the
   // type of text and fails on everything else, so that stays as it is.
@@ -35,7 +43,7 @@
     const y = figure.dataset.y;
     // Other values are names of groups, which the scale turns into colours.
     const column = colorColumn(figure);
-    const color = column && data.some((row) => !isHarmless(row[column]))
+    const color = column && !colors(figure, data).every(isHarmless)
       ? { value: column, scale: "color" } : column;
     const fill = color || single;
     const tip = true;
@@ -65,7 +73,9 @@
   function render(figure) {
     const viewport = figure.querySelector(".plot__viewport");
     const raw = JSON.parse(figure.querySelector(".plot__data").textContent);
-    const data = raw.map ? raw.map(typed) : raw;
+    // Plot would unpack an object, for example a GeoJSON collection, after the check
+    // of the colours. Only a list of rows is drawn.
+    const data = Array.isArray(raw) ? raw.map(typed) : [];
     const series = [
       token("--chart-1", "#1d3352"),
       token("--chart-2", "#e05232"),
@@ -74,8 +84,7 @@
     const text = token("--color-text-primary", "#142438");
     // Numbers get the brand's scale of one family, from low to high; groups get
     // the chart series.
-    const column = colorColumn(figure);
-    const sample = data.map((row) => row[column]).find((value) => value != null);
+    const sample = colors(figure, data).find((value) => value != null);
     const range = typeof sample === "number" || sample instanceof Date
       ? [token("--midnight-3", "#e2e9f2"), token("--midnight-8", "#7490b2")]
       : series;
