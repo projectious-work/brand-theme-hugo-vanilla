@@ -8,6 +8,9 @@ All notable changes to this project are documented in this file.
 
 - Page numbers of long lists and long names in inline code wrap on narrow screens.
   Before, they made the whole page scroll sideways.
+- Page titles are smaller below 390 px, and long words in headings wrap. The links to
+  the previous and next page stand below each other when they do not fit. The pages of
+  the example site no longer scroll sideways at 320 px.
 
 ## [v0.7.0] — 2026-12-30
 
