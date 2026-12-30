@@ -10,8 +10,7 @@ All notable changes to this project are documented in this file.
   of its section. Before, only search, sitemap, sidebar and command palette left it
   out. The page is still published. In `llms.txt`, the public pages of a private
   section are listed under "Optional".
-- The sitemap leaves out pages whose `private` is not a boolean, such as `yes`, like
-  the other outputs do.
+- The sitemap leaves out pages whose `private` is not a boolean, such as `yes`.
 
 ### Fixed
 

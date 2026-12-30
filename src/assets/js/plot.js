@@ -73,7 +73,9 @@
   function render(figure) {
     const viewport = figure.querySelector(".plot__viewport");
     const raw = JSON.parse(figure.querySelector(".plot__data").textContent);
-    const data = raw.map ? raw.map(typed) : raw;
+    // Plot would unpack an object, for example a GeoJSON collection, after the check
+    // of the colours. Only a list of rows is drawn.
+    const data = Array.isArray(raw) ? raw.map(typed) : [];
     const series = [
       token("--chart-1", "#1d3352"),
       token("--chart-2", "#e05232"),

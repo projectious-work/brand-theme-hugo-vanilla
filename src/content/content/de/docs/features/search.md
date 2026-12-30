@@ -18,7 +18,7 @@ Die Einstellung gilt nur für diese Seite; für einen ganzen Bereich dient `casc
 von Hugo. Die Seitenleiste blendet auch die Seiten unter einem privaten Bereich aus.
 
 Die Seite wird trotzdem veröffentlicht. Ihr Titel und ihre Adresse bleiben an Stellen,
-die verwandte Seiten nennen: in der Übersicht ihres Bereichs und deren Markdown-Kopie,
-auf Tag-Seiten, in den Links zur vorherigen und nächsten Seite, in den Pfaden der
-Suchergebnisse, im Bereichsfilter der Suchseite und in den Links zwischen
+die verwandte Seiten nennen, zum Beispiel in der Übersicht ihres Bereichs und deren
+Markdown-Kopie, auf Tag-Seiten, in den Links zur vorherigen und nächsten Seite, in den
+Pfaden der Suchergebnisse, im Bereichsfilter der Suchseite und in den Links zwischen
 Übersetzungen. Das ist kein Zugriffsschutz.

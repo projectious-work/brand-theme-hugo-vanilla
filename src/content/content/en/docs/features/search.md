@@ -30,7 +30,7 @@ covers this page only; for a whole section, use Hugo's `cascade`. The sidebar al
 hides the pages below a private section.
 
 The page is still published. Its title and address stay in places that name or link
-related pages: the overview of its section and that page's Markdown copy, tag pages,
-the previous and next links, breadcrumbs in search results, the section filter of the
-search page and links between translations. This is publication control, not access
-control: do not put secrets in a static site.
+related pages, for example the overview of its section and that page's Markdown copy,
+tag pages, the previous and next links, breadcrumbs in search results, the section
+filter of the search page and links between translations. This is publication control,
+not access control: do not put secrets in a static site.

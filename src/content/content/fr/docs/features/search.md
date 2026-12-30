@@ -16,7 +16,7 @@ sa section. Le réglage ne concerne que cette page ; pour une section entière, 
 `cascade` de Hugo. La barre latérale masque aussi les pages d'une section privée.
 
 La page reste publiée. Son titre et son adresse restent aux endroits qui nomment des
-pages voisines : l'aperçu de sa section et sa copie Markdown, les pages de tags, les
+pages voisines, par exemple l'aperçu de sa section et sa copie Markdown, les pages de tags, les
 liens précédent et suivant, les chemins des résultats de recherche, le filtre par
 section de la page de recherche et les liens entre traductions. Ce n'est pas un
 contrôle d'accès.

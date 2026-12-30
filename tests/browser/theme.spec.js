@@ -1397,6 +1397,21 @@ test.describe("without a policy", () => {
     });
     expect(feature).toContain("<circle");
     expect(feature).not.toContain("plot.invalid");
+    // It would unpack a collection after the check of the colours.
+    const collection = await plot.evaluate((figure) => {
+      const source = figure.querySelector(".plot__data");
+      const original = source.textContent;
+      source.textContent = JSON.stringify({ type: "FeatureCollection", features: [{
+        type: "Feature", geometry: null, properties: {
+          latency: 1, throughput: 2, team: "url(https://plot.invalid/f.svg#a)" },
+      }] });
+      document.dispatchEvent(new Event("pw:mode"));
+      const drawn = figure.querySelector(".plot__viewport").innerHTML;
+      source.textContent = original;
+      return drawn;
+    });
+    expect(collection).toContain("<svg");
+    expect(collection).not.toContain("plot.invalid");
     // The check of a long text takes no noticeable time.
     const started = Date.now();
     await draw(["a".repeat(100_000)]);
