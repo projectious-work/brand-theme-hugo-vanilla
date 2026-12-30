@@ -16,7 +16,7 @@ toc = true                   # Rechte Inhaltsnavigation anzeigen.
 cards = true                 # Karten für Unterseiten erzeugen.
 hidden = false               # Seite in Karten anzeigen.
 math = false                 # KaTeX auf dieser Seite laden.
-private = false              # Seite in Suche und Sitemap aufnehmen.
+private = false              # Seite in Suche und Übersichten aufnehmen.
 +++
 ```
 

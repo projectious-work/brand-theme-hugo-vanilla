@@ -53,6 +53,7 @@ Theme installieren, konfigurieren, verwenden, erweitern und aktualisieren.
 
 Theme-Versionen und die jeweils ausgelieferten Änderungen.
 
+- [v0.7.0 — private Seiten verlassen llms.txt, Diagramme lesen JSON](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-7-0/): Eine Seite mit private = true steht nicht mehr in llms.txt, RSS-Feeds und Druckansicht, und Diagramme zeichnen Zahlen aus JSON, YAML und TOML.
 - [v0.6.1 — sicherere Diagramme und eine blaue Heatmap](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-6-1/): Ein Diagramm von einem fremden Server kann eine Seite nicht mehr umleiten oder Code ausführen, Heatmaps nutzen eine Farbskala, und Links mit Und-Zeichen funktionieren.
 - [v0.6.0 — Brand v4.3.0 und die Original-Schriften](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-6-0/): Text, Links, Bedienelemente und Diagramme sind besser lesbar, alle Schriften sind die unveränderten Dateien ihrer Herausgeber, und fünf Sicherheitsprobleme sind behoben.
 - [v0.5.1 — baut mit dem aktuellen Hugo](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/changelog/release-v0-5-1/): Die Dokumentation und ihre Archive bauen mit Hugo ab 0.170, und das Theme verlangt kein Hugo Extended mehr.
@@ -70,5 +71,4 @@ Theme-Versionen und die jeweils ausgelieferten Änderungen.
 
 ## Optional
 
-- [Suche](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/search/)
 - [Über](https://projectious-work.github.io/brand-theme-hugo-vanilla/de/about/)
