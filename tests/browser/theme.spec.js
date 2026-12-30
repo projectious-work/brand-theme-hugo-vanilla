@@ -17,6 +17,15 @@ const contrast = (foreground, background) => {
   return (values[0] + 0.05) / (values[1] + 0.05);
 };
 
+// The footer shows the year of the build. The baselines show 2026.
+const pinFooterYear = async (page) => {
+  const notice = page.locator(".footer > span").first();
+  await expect(notice).toHaveText(/^© \d{4} projectious\.work$/);
+  await notice.evaluate((node) => {
+    node.textContent = node.textContent.replace(/\d{4}/, "2026");
+  });
+};
+
 test("landing page matches the approved theme", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("main")).toBeVisible();
@@ -28,6 +37,7 @@ test("landing page matches the approved theme", async ({ page }) => {
       return image.decode();
     }),
   ));
+  await pinFooterYear(page);
   await expect(page).toHaveScreenshot("landing.png", {
     fullPage: true,
     animations: "disabled",
@@ -43,6 +53,7 @@ test("documentation page matches the approved theme", async ({ page }) => {
   await sections.evaluateAll((titles) => titles.forEach((title) => {
     title.textContent = title.textContent.replace("→", "");
   }));
+  await pinFooterYear(page);
   await expect(page).toHaveScreenshot("docs.png", {
     fullPage: true,
     animations: "disabled",
