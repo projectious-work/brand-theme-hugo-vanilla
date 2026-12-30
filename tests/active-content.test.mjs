@@ -1,5 +1,5 @@
 /* Text from another host or from an author must not become active content in the
-   generated page. Each test builds a small site with the theme.
+   generated page, and a private page must not be in a generated overview. Each test builds a small site with the theme.
 
      node --test tests/active-content.test.mjs */
 import assert from "node:assert/strict";
@@ -49,7 +49,8 @@ function build(t, body, files = {}, settings = "") {
     assert.equal(run.status, 0, output);
     return readFileSync(join(site, "public/page/index.html"), "utf8");
   };
-  return { status: run.status, output, html };
+  const file = (name) => readFileSync(join(site, "public", name), "utf8");
+  return { status: run.status, output, html, file };
 }
 
 function diagram(t, svg) {
@@ -156,4 +157,51 @@ test("a site that hosts the runtimes contacts no other host", (t) => {
   assert.ok(sheet);
   assert.doesNotMatch(readFileSync(join(root, "src/assets/css/vendor/pseudocode.css"), "utf8"),
     /@import (url|")|https?:/);
+});
+
+test("a private page is not in llms.txt, a feed or a print view", (t) => {
+  const page = (title, extra = "") => `---\ntitle: ${title}\n${extra}---\nText of ${title}\n`;
+  const { status, output, file } = build(t, "", {
+    "content/root-public.md": page("RootPublic"),
+    "content/root-private.md": page("RootHidden", "private: true\n"),
+    "content/docs/_index.md": page("Docs"),
+    "content/docs/a.md": page("DocsPublic", "tags: [x]\n"),
+    "content/docs/b.md": page("DocsHidden", "private: true\ntags: [x]\n"),
+    "content/docs/deep/_index.md": page("DeepHidden", "private: true\n"),
+    "content/docs/deep/c.md": page("DeepPublic"),
+    "content/inside/_index.md": page("InsideHidden", "private: true\n"),
+    "content/inside/d.md": page("InsidePublic"),
+    "content/inside/e.md": page("InnerHidden", "private: true\n"),
+  }, `
+[taxonomies]
+  tag = "tags"
+[outputFormats.Print]
+  mediaType = "text/html"
+  baseName = "print"
+  isHTML = true
+  permalinkable = true
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+  section = ["HTML", "RSS", "Print"]
+`);
+  assert.equal(status, 0, output);
+  for (const [name, included] of [
+    ["llms.txt", ["RootPublic", "Docs", "DocsPublic", "DeepPublic", "InsidePublic"]],
+    ["index.xml", ["RootPublic", "Docs"]],
+    ["docs/index.xml", ["DocsPublic"]],
+    ["tags/x/index.xml", ["DocsPublic"]],
+    ["docs/print.html", ["DocsPublic", "DeepPublic"]],
+  ]) {
+    const text = file(name);
+    for (const title of included) assert.ok(text.includes(title), `${title} in ${name}`);
+    assert.doesNotMatch(text, /Hidden/, name);
+  }
+  // A page of a private section has its own setting.
+  assert.match(file("llms.txt"), /## Optional\s[^]*InsidePublic/);
+  assert.match(file("docs/print.html"), /&middot; 2 |· 2 /);
+  assert.ok(file("docs/b/index.html").includes("DocsHidden"), "the page is published");
 });

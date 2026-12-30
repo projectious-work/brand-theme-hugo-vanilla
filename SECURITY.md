@@ -33,7 +33,7 @@ even when raw HTML in Markdown is off.
 | Graphics and data from another host (`url` of a shortcode) | Tampering, elevation of privilege: script in a source | Text and data are escaped; a colour column of a plot cannot name an address; WaveDrom and JSXGraph, which run parts of their source as code, accept no `url`; a D2, Graphviz or Typst drawing with a script, a form, a page setting such as `<meta>` or a `data-` attribute stops the build. Without a policy, a drawing or a Mermaid source can still load an image or a style from another host | met: tested in `tests/active-content.test.mjs` |
 | Runtimes from jsDelivr | Tampering, elevation of privilege | Exact versions with integrity hashes, loaded only on pages that need them; sites can host them | met: `scripts/check-cdn.mjs` compares the hashes with the npm packages and looks for known vulnerabilities. A hash does not cover what a file loads itself, such as fonts |
 | Feedback endpoint (optional) | Spoofing, repudiation, denial of service | Duties of the operator in `CONTRACT-feedback.md` | out of scope: external service |
-| Content of a page | Information disclosure | `private = true` is not access control: the page is published and stays in `llms.txt`, RSS and the print view | out of scope: a static site is public |
+| Content of a page | Information disclosure | `private = true` is not access control: the page is published and its section links to it; only search, sitemap, `llms.txt`, RSS, sidebar and print view leave it out | out of scope: a static site is public |
 | Release archive | Tampering | Checksum and bill of materials | partly met: no signature, see `SSC-013` in `standards.toml` |
 
 A site that uses the theme sets its own Content Security Policy.

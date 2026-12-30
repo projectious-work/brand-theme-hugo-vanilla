@@ -1,3 +1,4 @@
+{{- $pages := where .Pages "Params.private" "!=" true -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 {{- printf "<?xml-stylesheet type=\"text/xsl\" href=\"%s\"?>" (absURL "feed.xsl") | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -7,9 +8,9 @@
     <description>{{ or .Description site.Params.description }}</description>
     <language>{{ .Language.Locale }}</language>
     {{ with site.Copyright }}<copyright>{{ . }}</copyright>{{ end }}
-    {{ range (.Pages.Limit 1) }}<lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    {{ range (first 1 $pages) }}<lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
     <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>
-    {{ range (.Pages.Limit 30) }}
+    {{ range (first 30 $pages) }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
