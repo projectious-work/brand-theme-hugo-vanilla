@@ -1046,6 +1046,42 @@ test("main menu is reachable from the header at 390px on every page", async ({ p
   await expect(page).toHaveURL(/\/docs\/$/);
 });
 
+test("page numbers and inline code wrap on narrow screens", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("mobile"));
+  const overflow = () => page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("changelog/");
+    // A longer list than the example site has.
+    const rows = await page.locator(".pagination").evaluate((list) => {
+      for (let number = 3; number < 9; number += 1) {
+        const item = list.children[3].cloneNode(true);
+        item.firstElementChild.textContent = number;
+        list.insertBefore(item, list.children[list.children.length - 2]);
+      }
+      const boxes = [...list.querySelectorAll(".page-link")]
+        .map((link) => link.getBoundingClientRect());
+      return [...new Set(boxes.map((box) => box.top))]
+        .map((top) => ({ top, bottom: boxes.find((box) => box.top === top).bottom }));
+    });
+    expect(rows.length, `${width}px`).toBeGreaterThan(1);
+    for (let row = 1; row < rows.length; row += 1) {
+      expect(rows[row].top, `${width}px`).toBeGreaterThan(rows[row - 1].bottom);
+    }
+    expect(await overflow(), `changelog at ${width}px`).toBe(0);
+
+    await page.goto("docs/features/editing-feedback/");
+    expect(await overflow(), `inline code at ${width}px`).toBe(0);
+
+    // Tables scroll in their own box, so a short name in a cell stays in one line.
+    await page.goto("docs/configuration/page-configuration/");
+    expect(await page.locator("td > code").evaluateAll((nodes) => nodes
+      .find((node) => node.textContent === "description").getClientRects().length),
+    `table at ${width}px`).toBe(1);
+  }
+});
+
 test("header controls fit narrow screens", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith("mobile"));
   for (const width of [320, 360, 390, 500, 640, 768, 1000]) {
