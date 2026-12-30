@@ -1381,6 +1381,26 @@ test.describe("without a policy", () => {
       return figure.querySelector("g[aria-label='cell']").outerHTML;
     });
     expect(cells).not.toContain("plot.invalid");
+    // Plot also reads the properties of a GeoJSON feature.
+    const feature = await plot.evaluate((figure) => {
+      const source = figure.querySelector(".plot__data");
+      const original = source.textContent;
+      source.textContent = JSON.stringify(JSON.parse(original).map(({ team, ...row }) => ({
+        ...row, type: "Feature",
+        properties: { team: `url(https://plot.invalid/${team}.svg#a)` },
+      })));
+      figure.dataset.color = "team";
+      document.dispatchEvent(new Event("pw:mode"));
+      const drawn = figure.querySelector("g[aria-label='dot']").outerHTML;
+      source.textContent = original;
+      return drawn;
+    });
+    expect(feature).toContain("<circle");
+    expect(feature).not.toContain("plot.invalid");
+    // The check of a long text takes no noticeable time.
+    const started = Date.now();
+    await draw(["a".repeat(100_000)]);
+    expect(Date.now() - started).toBeLessThan(2000);
     // Real colours still work as they are.
     expect(new Set(await draw(["red", "#00ff00", "var(--chart-1)"])))
       .toEqual(new Set(["red", "#00ff00", "var(--chart-1)"]));

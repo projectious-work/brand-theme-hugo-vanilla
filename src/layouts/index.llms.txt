@@ -12,7 +12,7 @@ Version: {{ . }}
 {{ end }}
 {{ range site.Sections.ByWeight }}
 {{- $pages := where .RegularPagesRecursive.ByWeight "Params.private" "!=" true }}
-{{- if eq .Params.private true }}{{ $other = $other | append $pages }}{{ continue }}{{ end }}
+{{- if .Params.private }}{{ $other = $other | append $pages }}{{ continue }}{{ end }}
 ## {{ .LinkTitle }}
 {{ with .Description }}
 {{ . }}
