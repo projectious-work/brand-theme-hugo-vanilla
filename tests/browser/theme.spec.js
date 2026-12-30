@@ -1082,6 +1082,28 @@ test("page numbers and inline code wrap on narrow screens", async ({ page }, tes
   }
 });
 
+test("page titles and pagers fit narrow screens in every language", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith("mobile"));
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const path of [
+    "./", "de/", "fr/", "docs/examples/article/", "docs/features/internationalization/",
+    "de/changelog/", "de/changelog/release-v0-3-5/",
+    "de/docs/features/internationalization/", "de/docs/maintenance/",
+    "fr/docs/features/jupyter-notebooks/",
+  ]) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth
+      - document.documentElement.clientWidth), path).toBe(0);
+  }
+  // "Internationalization" stays in one piece.
+  await page.goto("docs/features/internationalization/");
+  expect(await page.locator("h1").evaluate((title) => {
+    const range = document.createRange();
+    range.selectNodeContents(title.firstChild);
+    return range.getClientRects().length;
+  })).toBe(1);
+});
+
 test("header controls fit narrow screens", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith("mobile"));
   for (const width of [320, 360, 390, 500, 640, 768, 1000]) {
