@@ -39,7 +39,11 @@ The repository follows *GitHub Flow* with *Conventional Commits*, as defined in
 4. Open a pull request linked to its issue. Its title becomes the squash commit,
    so it is a Conventional Commit of at most 72 characters whose type matches the
    branch prefix.
-5. After the owner approves, squash-merge and delete the branch.
+5. After the owner approves, squash-merge and delete the branch. An agent may merge
+   without asking when all checks pass and the change lies entirely in the classes
+   of `approval.pre_approved` in `standards.toml` (`GIT-053` to `GIT-057`,
+   `GIT-079`). It records the class and the check results in the pull request.
+   Releases and changes of these settings always need the owner.
 
 `main` is protected. Do not push directly, bypass hooks, use `--no-verify`, or edit
 the generated `gh-pages` branch. Existing user changes in a working tree must be

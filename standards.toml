@@ -42,7 +42,10 @@ expires = "2027-06-30"
 language = "en"
 
 [approval]
-mode = "owner"
+mode = "pre-approved"
+# An agent may merge these changes without asking when all checks pass (GIT-053).
+# Everything else, and every release, needs the owner.
+pre_approved = ["docs-only", "dependency-patch", "test-only", "formatting", "small-fix"]
 
 [tickets]
 system = "github-issues"
